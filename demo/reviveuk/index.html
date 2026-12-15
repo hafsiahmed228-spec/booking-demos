@@ -3,200 +3,475 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Interactive Booking & Instant Quote Preview</title>
+  <title>Interactive 3D Booking & AI Concierge Preview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #070a12;
-      --card: rgba(17, 24, 39, 0.82);
-      --border: rgba(255, 255, 255, 0.09);
+      --primary: #177b53;
+      --deep: #0b3326;
+      --bg: #070b14;
+      --surface: rgba(16, 23, 38, 0.84);
+      --surface-solid: #101726;
+      --surface-soft: rgba(255, 255, 255, 0.04);
       --text: #f8fafc;
+      --heading: #ffffff;
       --muted: #94a3b8;
-      --accent: #10b981;
+      --border: rgba(255, 255, 255, 0.11);
+      --shadow: 0 22px 50px rgba(0, 0, 0, 0.45);
+      --nav-bg: rgba(7, 11, 20, 0.86);
+      --input-bg: rgba(0, 0, 0, 0.34);
+      --chip-bg: rgba(255, 255, 255, 0.06);
+      --bot-bubble: rgba(255, 255, 255, 0.08);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; }
+
+    body.theme-light {
+      --bg: color-mix(in srgb, var(--primary) 5%, #f8fafc);
+      --surface: rgba(255, 255, 255, 0.96);
+      --surface-solid: #ffffff;
+      --surface-soft: color-mix(in srgb, var(--primary) 7%, #ffffff);
+      --text: #0f172a;
+      --heading: #0b1914;
+      --muted: #475569;
+      --border: color-mix(in srgb, var(--primary) 18%, #e2e8f0);
+      --shadow: 0 18px 42px color-mix(in srgb, var(--deep) 10%, transparent);
+      --nav-bg: rgba(255, 255, 255, 0.94);
+      --input-bg: color-mix(in srgb, var(--primary) 5%, #ffffff);
+      --chip-bg: color-mix(in srgb, var(--primary) 9%, #ffffff);
+      --bot-bubble: #ffffff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    html { scroll-behavior: smooth; }
     body {
-      background: radial-gradient(circle at top right, rgba(16,185,129,0.13), transparent 45%),
-                  radial-gradient(circle at bottom left, rgba(56,189,248,0.08), transparent 45%),
-                  var(--bg);
+      background:
+        radial-gradient(circle at 88% 8%, color-mix(in srgb, var(--primary) 22%, transparent), transparent 42%),
+        radial-gradient(circle at 8% 72%, color-mix(in srgb, var(--primary) 12%, transparent), transparent 45%),
+        var(--bg);
       color: var(--text);
       min-height: 100vh;
-      line-height: 1.5;
-      padding-bottom: 90px;
+      line-height: 1.55;
+      padding-bottom: 96px;
+      overflow-x: hidden;
     }
-    .preview-ribbon {
-      background: linear-gradient(90deg, rgba(16,185,129,0.18), rgba(56,189,248,0.18));
-      border-bottom: 1px solid var(--border);
+
+    /* Top Subtle Branded Bar */
+    .preview-bar {
+      background: var(--deep);
+      color: #e2f5ec;
+      font-size: 12px;
+      font-weight: 600;
       text-align: center;
       padding: 8px 14px;
-      font-size: 12px;
-      color: #cbd5e1;
       letter-spacing: 0.2px;
+      border-bottom: 1px solid rgba(255,255,255,0.09);
     }
-    .preview-ribbon strong { color: #fff; }
-    .container { max-width: 980px; margin: 0 auto; padding: 20px 16px; }
-    header {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 12px 0 24px; border-bottom: 1px solid var(--border); gap: 12px; flex-wrap: wrap;
-    }
-    .brand-name { font-size: 21px; font-weight: 800; letter-spacing: -0.4px; display: flex; align-items: center; gap: 9px; }
-    .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px var(--accent); display: inline-block; }
-    .rating-pill {
-      background: rgba(255,255,255,0.06); border: 1px solid var(--border);
-      padding: 6px 12px; border-radius: 999px; font-size: 13px; color: #fde68a; font-weight: 600;
-    }
-    .hero { padding: 34px 0 26px; }
-    .city-badge {
-      display: inline-flex; align-items: center; gap: 6px;
-      background: rgba(255,255,255,0.05); border: 1px solid var(--border);
-      padding: 5px 12px; border-radius: 999px; font-size: 12.5px; color: var(--muted); margin-bottom: 14px;
-    }
-    h1 { font-size: clamp(26px, 5vw, 42px); line-height: 1.15; font-weight: 850; letter-spacing: -0.8px; margin-bottom: 14px; }
-    .sub { color: var(--muted); font-size: 15.5px; max-width: 680px; margin-bottom: 20px; }
-    .usp-list { display: grid; gap: 8px; margin-bottom: 24px; }
-    .usp-item {
-      display: flex; align-items: center; gap: 9px; font-size: 14px; color: #e2e8f0;
-      background: rgba(255,255,255,0.03); border: 1px solid var(--border); padding: 9px 13px; border-radius: 10px;
-    }
-    .usp-check { color: var(--accent); font-weight: 800; }
+    .preview-bar strong { color: #fff; }
 
-    .grid-2 { display: grid; grid-template-columns: 1.25fr 0.95fr; gap: 20px; align-items: start; }
-    @media (max-width: 820px) { .grid-2 { grid-template-columns: 1fr; } }
+    /* Sticky Navbar matching real brand */
+    nav {
+      position: sticky; top: 0; z-index: 50;
+      background: var(--nav-bg);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1140px; margin: 0 auto; padding: 11px 18px;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    }
+    .brand-lockup { display: flex; align-items: center; gap: 11px; text-decoration: none; color: var(--heading); }
+    .brand-logo-img {
+      height: 36px; max-width: 155px; width: auto; object-fit: contain; display: block;
+      border-radius: 6px;
+    }
+    .logo-pill-bg {
+      background: #ffffff; padding: 4px 10px; border-radius: 8px;
+      display: inline-flex; align-items: center; box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+    }
+    .brand-monogram {
+      width: 38px; height: 38px; border-radius: 11px;
+      background: linear-gradient(135deg, var(--primary), var(--deep));
+      color: #fff; font-weight: 800; font-size: 16px; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 6px 18px color-mix(in srgb, var(--primary) 42%, transparent);
+    }
+    .brand-title-txt { font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 18px; letter-spacing: -0.4px; }
+    .nav-actions { display: flex; align-items: center; gap: 12px; }
+    .nav-phone { font-size: 13px; font-weight: 700; color: var(--heading); text-decoration: none; opacity: 0.9; }
+    @media (max-width: 580px) { .nav-phone { display: none; } }
+    .nav-cta {
+      background: linear-gradient(135deg, var(--primary), color-mix(in srgb, var(--primary) 72%, #000));
+      color: #fff; text-decoration: none; font-weight: 750; font-size: 13px;
+      padding: 9px 16px; border-radius: 999px;
+      box-shadow: 0 8px 20px color-mix(in srgb, var(--primary) 35%, transparent);
+      transition: transform 0.16s ease;
+    }
+    .nav-cta:hover { transform: translateY(-1px); }
+
+    /* HERO WITH REAL PHOTO BACKDROP + 3D PERSPECTIVE STAGE */
+    .hero-wrap {
+      position: relative; overflow: hidden;
+      background: var(--deep);
+      color: #fff;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .hero-backdrop {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+      opacity: 0.34; transform: scale(1.03); filter: saturate(1.1);
+    }
+    .hero-scrim {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(circle at 75% 35%, color-mix(in srgb, var(--primary) 36%, transparent), transparent 55%),
+        linear-gradient(110deg, color-mix(in srgb, var(--deep) 95%, #04070e) 0%, color-mix(in srgb, var(--deep) 78%, #04070e) 58%, rgba(5,9,17,0.58) 100%);
+    }
+    .hero-grid {
+      position: relative; z-index: 2; max-width: 1140px; margin: 0 auto;
+      padding: 46px 18px 66px;
+      display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 34px; align-items: center;
+    }
+    @media (max-width: 880px) {
+      .hero-grid { grid-template-columns: 1fr; padding: 34px 16px 54px; gap: 28px; }
+    }
+
+    .loc-pill {
+      display: inline-flex; align-items: center; gap: 7px;
+      background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);
+      backdrop-filter: blur(8px); padding: 6px 13px; border-radius: 999px;
+      font-size: 12.5px; font-weight: 700; color: #e2e8f0; margin-bottom: 16px;
+    }
+    .live-dot {
+      width: 8px; height: 8px; border-radius: 50%; background: #34d399;
+      box-shadow: 0 0 12px #34d399; animation: pulseDot 1.8s infinite;
+    }
+    @keyframes pulseDot { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(1.35); } }
+
+    .hero-left h1 {
+      font-family: "Space Grotesk", "Plus Jakarta Sans", sans-serif;
+      font-size: clamp(27px, 4.4vw, 45px); font-weight: 700; line-height: 1.13;
+      letter-spacing: -0.9px; margin-bottom: 14px; color: #fff;
+    }
+    .hero-left h1 span {
+      background: linear-gradient(90deg, #fff 0%, color-mix(in srgb, var(--primary) 55%, #ffffff) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero-desc { font-size: 15.5px; color: rgba(241,245,249,0.88); max-width: 570px; margin-bottom: 20px; }
+
+    .usp-pills { display: grid; gap: 8px; margin-bottom: 22px; }
+    .usp-row {
+      display: flex; align-items: center; gap: 9px; font-size: 13.5px; color: #f1f5f9;
+      background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12);
+      backdrop-filter: blur(8px); padding: 8px 13px; border-radius: 11px;
+    }
+    .usp-ic {
+      width: 20px; height: 20px; border-radius: 50%; background: var(--primary); color: #fff;
+      font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+
+    .trust-bar {
+      display: inline-flex; flex-wrap: wrap; align-items: center; gap: 12px;
+      background: rgba(255,255,255,0.96); color: #0f172a; padding: 10px 15px; border-radius: 14px;
+      box-shadow: 0 14px 36px rgba(0,0,0,0.28);
+    }
+    .trust-stars { font-size: 13px; font-weight: 800; display: flex; align-items: center; gap: 6px; }
+    .gold-st { color: #f59e0b; letter-spacing: 1px; font-size: 14.5px; }
+    .trust-img { height: 24px; width: auto; object-fit: contain; }
+
+    /* 3D INTERACTIVE PERSPECTIVE SHOWCASE CARD */
+    .stage-3d { perspective: 1100px; display: flex; justify-content: center; }
+    .tilt-card {
+      width: 100%; max-width: 420px; border-radius: 24px; position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.14s ease-out;
+      animation: float3d 5.5s ease-in-out infinite;
+      cursor: grab;
+    }
+    .tilt-card.interacting { animation: none; }
+    @keyframes float3d {
+      0%,100% { transform: rotateY(-7deg) rotateX(4deg) translateY(0px); }
+      50% { transform: rotateY(5deg) rotateX(-3deg) translateY(-8px); }
+    }
+    .tilt-shell {
+      border-radius: 24px; overflow: hidden; position: relative;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 32px 70px rgba(0, 0, 0, 0.55), 0 0 40px color-mix(in srgb, var(--primary) 28%, transparent);
+    }
+    .tilt-photo {
+      width: 100%; height: 265px; object-fit: cover; display: block;
+      filter: contrast(1.04) saturate(1.08);
+    }
+    .tilt-sheen {
+      position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(circle at var(--mx, 50%) var(--my, 30%), rgba(255,255,255,0.28), transparent 55%);
+    }
+    .tilt-footer {
+      padding: 15px 18px; background: rgba(7, 11, 20, 0.88); backdrop-filter: blur(12px);
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    }
+    .tilt-foot-title { font-weight: 800; font-size: 14.5px; color: #fff; }
+    .tilt-foot-sub { font-size: 12px; color: #cbd5e1; }
+    .tilt-price-tag {
+      background: var(--primary); color: #fff; font-weight: 800; font-size: 14px;
+      padding: 6px 12px; border-radius: 10px; white-space: nowrap;
+      box-shadow: 0 6px 16px color-mix(in srgb, var(--primary) 45%, transparent);
+    }
+
+    /* Floating Z-Depth 3D HUD Badges */
+    .hud-badge {
+      position: absolute; z-index: 6; transform: translateZ(46px);
+      background: rgba(10, 16, 28, 0.88); backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.22); color: #fff;
+      border-radius: 14px; padding: 9px 13px; font-size: 12px; font-weight: 700;
+      box-shadow: 0 18px 34px rgba(0,0,0,0.45);
+      display: flex; align-items: center; gap: 8px;
+    }
+    .hud-top { top: -14px; left: -10px; }
+    .hud-bot { bottom: 62px; right: -10px; background: rgba(255,255,255,0.96); color: #0f172a; }
+    @media (max-width: 520px) {
+      .hud-top { left: 8px; top: 10px; }
+      .hud-bot { right: 8px; bottom: 72px; }
+    }
+
+    /* MAIN INTERACTIVE WORKSPACE */
+    .workspace { max-width: 1140px; margin: -30px auto 0; padding: 0 16px; position: relative; z-index: 6; }
+    .grid-2 { display: grid; grid-template-columns: 1.28fr 0.92fr; gap: 22px; align-items: start; }
+    @media (max-width: 880px) { .grid-2 { grid-template-columns: 1fr; } }
 
     .card {
-      background: var(--card); backdrop-filter: blur(14px);
-      border: 1px solid var(--border); border-radius: 18px; padding: 22px;
-      box-shadow: 0 18px 40px rgba(0,0,0,0.4);
+      background: var(--surface); backdrop-filter: blur(16px);
+      border: 1px solid var(--border); border-radius: 22px; padding: 24px;
+      box-shadow: var(--shadow);
     }
-    .card-title { font-size: 18px; font-weight: 750; margin-bottom: 4px; display: flex; align-items: center; justify-content: space-between; }
-    .card-sub { font-size: 13px; color: var(--muted); margin-bottom: 18px; }
-    .speed-tag { font-size: 11px; padding: 3px 8px; border-radius: 99px; background: rgba(16,185,129,0.16); color: #34d399; font-weight: 600; }
+    .card-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 6px; flex-wrap: wrap; }
+    .card-title { font-family: "Space Grotesk", "Plus Jakarta Sans", sans-serif; font-size: 20px; font-weight: 700; color: var(--heading); letter-spacing: -0.4px; display: flex; align-items: center; gap: 9px; }
+    .pill-tag {
+      font-size: 11.5px; font-weight: 750; padding: 4px 11px; border-radius: 999px;
+      background: color-mix(in srgb, var(--primary) 16%, transparent);
+      color: var(--primary); border: 1px solid color-mix(in srgb, var(--primary) 34%, transparent);
+    }
+    body:not(.theme-light) .pill-tag { color: color-mix(in srgb, var(--primary) 55%, #ffffff); }
+    .card-sub { font-size: 13.5px; color: var(--muted); margin-bottom: 18px; }
 
-    .step-label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.7px; color: var(--muted); font-weight: 700; margin: 14px 0 8px; }
-    .tier-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    @media (max-width: 480px) { .tier-row { grid-template-columns: 1fr; } }
+    .step-lbl {
+      font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.8px;
+      color: var(--primary); margin: 16px 0 9px;
+    }
+    body:not(.theme-light) .step-lbl { color: color-mix(in srgb, var(--primary) 62%, #ffffff); }
+
+    .tier-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
+    @media (max-width: 500px) { .tier-grid { grid-template-columns: 1fr; } }
     .tier-btn {
-      background: rgba(255,255,255,0.04); border: 1px solid var(--border); color: var(--text);
-      padding: 11px 10px; border-radius: 11px; cursor: pointer; font-size: 13px; font-weight: 600;
-      transition: all 0.16s ease; text-align: center;
+      background: var(--surface-soft); border: 1.5px solid var(--border); border-radius: 13px;
+      padding: 12px 10px; color: var(--heading); font-size: 13px; font-weight: 700;
+      cursor: pointer; text-align: center; transition: all 0.16s ease;
     }
+    .tier-btn:hover { border-color: var(--primary); transform: translateY(-1px); }
     .tier-btn.active {
-      border-color: var(--accent); background: rgba(255,255,255,0.09);
-      box-shadow: 0 0 0 1px var(--accent) inset;
+      border-color: var(--primary);
+      background: color-mix(in srgb, var(--primary) 15%, var(--surface-solid));
+      box-shadow: 0 6px 18px color-mix(in srgb, var(--primary) 20%, transparent);
     }
 
-    .svc-list { display: grid; gap: 10px; }
-    .svc-btn {
-      background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 12px;
-      padding: 13px 14px; text-align: left; color: var(--text); cursor: pointer; transition: all 0.16s ease;
+    .svc-list { display: grid; gap: 11px; }
+    .svc-card {
+      display: grid; grid-template-columns: 82px 1fr; gap: 13px; align-items: center;
+      background: var(--surface-soft); border: 1.5px solid var(--border); border-radius: 15px;
+      padding: 10px 13px 10px 10px; text-align: left; color: var(--text);
+      cursor: pointer; transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
     }
-    .svc-btn.active { border-color: var(--accent); background: rgba(255,255,255,0.08); box-shadow: 0 0 0 1px var(--accent) inset; }
-    .svc-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px; }
-    .svc-name { font-weight: 700; font-size: 14.5px; }
-    .svc-price { font-weight: 800; color: var(--accent); font-size: 15px; white-space: nowrap; }
-    .svc-desc { font-size: 12.5px; color: var(--muted); }
+    .svc-card.no-img { grid-template-columns: 1fr; padding: 13px 15px; }
+    .svc-card:hover { border-color: var(--primary); transform: translateY(-2px); }
+    .svc-card.active {
+      border-color: var(--primary);
+      background: color-mix(in srgb, var(--primary) 12%, var(--surface-solid));
+      box-shadow: 0 10px 24px color-mix(in srgb, var(--primary) 18%, transparent);
+      transform: translateY(-1px);
+    }
+    .svc-thumb { width: 82px; height: 66px; border-radius: 11px; object-fit: cover; display: block; background: rgba(0,0,0,0.2); }
+    .svc-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 3px; }
+    .svc-name { font-weight: 800; font-size: 14.5px; color: var(--heading); }
+    .svc-price { font-weight: 800; font-size: 16px; color: var(--primary); white-space: nowrap; }
+    body:not(.theme-light) .svc-price { color: color-mix(in srgb, var(--primary) 62%, #ffffff); }
+    .svc-desc { font-size: 12.4px; color: var(--muted); line-height: 1.4; }
 
-    .input-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 6px; }
-    @media (max-width: 500px) { .input-row { grid-template-columns: 1fr; } }
+    .input-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 520px) { .input-row { grid-template-columns: 1fr; } }
     input, select {
-      width: 100%; background: rgba(0,0,0,0.35); border: 1px solid var(--border);
-      color: #fff; padding: 11px 12px; border-radius: 10px; font-size: 13.5px; outline: none;
+      width: 100%; background: var(--input-bg); border: 1.5px solid var(--border);
+      color: var(--heading); padding: 11px 13px; border-radius: 12px; font-size: 13.5px; font-weight: 600; outline: none;
     }
-    input:focus, select:focus { border-color: var(--accent); }
+    input:focus, select:focus { border-color: var(--primary); }
 
-    .quote-box {
-      margin-top: 18px; padding: 16px; border-radius: 14px;
-      background: linear-gradient(135deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
-      border: 1px solid var(--border);
-      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+    .quote-banner {
+      margin-top: 18px; padding: 18px 20px; border-radius: 16px;
+      background: linear-gradient(135deg, var(--deep), color-mix(in srgb, var(--primary) 42%, var(--deep)));
+      color: #fff; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+      box-shadow: 0 14px 30px color-mix(in srgb, var(--deep) 35%, transparent);
     }
-    .quote-total-lbl { font-size: 12px; color: var(--muted); }
-    .quote-total-val { font-size: 26px; font-weight: 850; color: #fff; letter-spacing: -0.5px; }
+    .q-lbl { font-size: 12px; color: rgba(255,255,255,0.78); font-weight: 600; }
+    .q-val { font-family: "Space Grotesk", sans-serif; font-size: 31px; font-weight: 700; letter-spacing: -0.7px; }
+    .q-meta { text-align: right; font-size: 12.5px; color: rgba(255,255,255,0.88); }
+
     .wa-cta {
-      width: 100%; margin-top: 14px; padding: 15px 18px; border-radius: 12px; border: none;
-      background: var(--accent); color: #04130d; font-weight: 800; font-size: 15px;
-      cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;
-      text-decoration: none; transition: transform 0.14s ease, opacity 0.14s ease;
+      width: 100%; margin-top: 14px; padding: 16px 18px; border-radius: 14px; border: none;
+      background: linear-gradient(135deg, var(--primary), color-mix(in srgb, var(--primary) 78%, #047857));
+      color: #fff; font-weight: 800; font-size: 15.5px; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 9px; text-decoration: none;
+      box-shadow: 0 12px 26px color-mix(in srgb, var(--primary) 38%, transparent);
+      transition: transform 0.16s ease, filter 0.16s ease;
     }
-    .wa-cta:hover { opacity: 0.94; transform: translateY(-1px); }
+    .wa-cta:hover { transform: translateY(-2px); filter: brightness(1.05); }
 
-    /* AI Concierge Card */
+    /* NEURAL AI CONCIERGE WITH ANIMATED 3D ORB */
+    .ai-orb {
+      width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0;
+      background: conic-gradient(from 0deg, var(--primary), #38bdf8, #a78bfa, var(--primary));
+      animation: spinOrb 4s linear infinite;
+      box-shadow: 0 0 16px color-mix(in srgb, var(--primary) 55%, transparent);
+      position: relative;
+    }
+    .ai-orb::after {
+      content: ""; position: absolute; inset: 4px; border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #fff, var(--primary));
+    }
+    @keyframes spinOrb { to { transform: rotate(360deg); } }
+
     .chat-log {
-      background: rgba(0,0,0,0.32); border: 1px solid var(--border); border-radius: 13px;
-      padding: 13px; height: 260px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px;
+      background: var(--input-bg); border: 1px solid var(--border); border-radius: 16px;
+      padding: 14px; height: 300px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px;
       margin-bottom: 12px;
     }
-    .msg { max-width: 88%; padding: 10px 13px; border-radius: 12px; font-size: 13.5px; line-height: 1.45; }
-    .msg.bot { background: rgba(255,255,255,0.07); align-self: flex-start; border-bottom-left-radius: 3px; }
-    .msg.user { background: var(--accent); color: #05160f; font-weight: 600; align-self: flex-end; border-bottom-right-radius: 3px; }
-    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .msg { max-width: 88%; padding: 10px 14px; border-radius: 14px; font-size: 13.4px; line-height: 1.45; }
+    .msg.bot { background: var(--bot-bubble); color: var(--heading); border: 1px solid var(--border); align-self: flex-start; border-bottom-left-radius: 4px; }
+    .msg.user { background: var(--primary); color: #fff; font-weight: 650; align-self: flex-end; border-bottom-right-radius: 4px; }
+    .typing { display: inline-flex; gap: 4px; align-items: center; padding: 11px 14px; }
+    .typing span { width: 6px; height: 6px; border-radius: 50%; background: var(--primary); animation: bounceDot 1.1s infinite ease-in-out; }
+    .typing span:nth-child(2) { animation-delay: 0.16s; }
+    .typing span:nth-child(3) { animation-delay: 0.32s; }
+    @keyframes bounceDot { 0%,80%,100% { transform: scale(0.5); opacity: 0.4; } 40% { transform: scale(1.1); opacity: 1; } }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 11px; }
     .chip {
-      background: rgba(255,255,255,0.05); border: 1px solid var(--border); color: #cbd5e1;
-      padding: 6px 10px; border-radius: 999px; font-size: 12px; cursor: pointer;
+      background: var(--chip-bg); border: 1px solid var(--border); color: var(--heading);
+      padding: 6px 11px; border-radius: 999px; font-size: 12px; font-weight: 650; cursor: pointer;
+      transition: all 0.14s ease;
     }
-    .chip:hover { border-color: var(--accent); color: #fff; }
+    .chip:hover { border-color: var(--primary); transform: translateY(-1px); }
     .chat-form { display: flex; gap: 8px; }
     .chat-send {
-      background: rgba(255,255,255,0.12); border: 1px solid var(--border); color: #fff;
-      padding: 0 16px; border-radius: 10px; font-weight: 700; cursor: pointer;
+      background: var(--deep); color: #fff; border: none; padding: 0 18px;
+      border-radius: 12px; font-weight: 750; font-size: 13.5px; cursor: pointer;
     }
+
+    /* Footer */
     footer {
-      margin-top: 34px; padding-top: 18px; border-top: 1px solid var(--border);
-      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 12.5px; color: var(--muted);
+      max-width: 1140px; margin: 28px auto 0; padding: 18px 18px 0;
+      border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+      font-size: 12.5px; color: var(--muted);
+    }
+
+    /* Floating Interactive Widget Preview Pill */
+    .fab-demo {
+      position: fixed; bottom: 18px; right: 18px; z-index: 60;
+      background: linear-gradient(135deg, var(--primary), var(--deep));
+      color: #fff; border: 1px solid rgba(255,255,255,0.22); border-radius: 999px;
+      padding: 12px 18px; font-weight: 800; font-size: 13px; cursor: pointer;
+      box-shadow: 0 14px 34px rgba(0,0,0,0.38); display: flex; align-items: center; gap: 8px;
+      text-decoration: none;
     }
   </style>
 </head>
 <body>
-  <div class="preview-ribbon" id="ribbon">
-    ✨ Interactive Instant-Quote & 24/7 AI Concierge Preview Crafted for <strong id="rib-name">Your Business</strong>
+  <div class="preview-bar" id="top-ribbon">
+    ✨ Brand-Matched 3D Instant Quote &amp; 24/7 AI Concierge Preview — <strong id="rib-name">Studio</strong>
   </div>
 
-  <div class="container">
-    <header>
-      <div class="brand-name"><span class="dot"></span> <span id="brand-title">Loading...</span></div>
-      <div class="rating-pill">★ <span id="brand-rating">4.9</span> (<span id="brand-reviews">120+</span> Verified Reviews)</div>
-    </header>
+  <nav>
+    <div class="nav-inner">
+      <a class="brand-lockup" href="#quote" id="brand-lockup"></a>
+      <div class="nav-actions">
+        <a class="nav-phone" id="nav-phone" href="#">📞 Phone</a>
+        <a class="nav-cta" id="nav-cta-lbl" href="#quote">Instant Quote</a>
+      </div>
+    </div>
+  </nav>
 
-    <section class="hero">
-      <div class="city-badge">📍 <span id="brand-address">Location</span></div>
-      <h1 id="brand-tagline">Instant Quote & Priority Slot Booking</h1>
-      <p class="sub" id="hero-sub">Get an instant transparent estimate in 15 seconds and lock in your preferred appointment directly on WhatsApp—no waiting for callbacks.</p>
-      <div class="usp-list" id="usp-list"></div>
-    </section>
-
-    <div class="grid-2">
-      <!-- Left: Interactive Price & Slot Calculator -->
-      <div class="card">
-        <div class="card-title">
-          <span id="calc-heading">⚡ Instant Price & Slot Estimator</span>
-          <span class="speed-tag">0.2s Live Quote</span>
+  <section class="hero-wrap">
+    <img class="hero-backdrop" id="hero-bg" alt="" />
+    <div class="hero-scrim"></div>
+    <div class="hero-grid">
+      <div class="hero-left">
+        <div class="loc-pill"><span class="live-dot"></span> <span id="brand-address">Location</span></div>
+        <h1 id="brand-tagline"><span>Instant Quote &amp; 24/7 Booking</span></h1>
+        <p class="hero-desc" id="hero-sub">Select your option below to get a transparent estimate in 15 seconds and confirm directly on WhatsApp—day or night.</p>
+        <div class="usp-pills" id="usp-list"></div>
+        <div class="trust-bar" id="trust-bar">
+          <div class="trust-stars">
+            <span class="gold-st">★★★★★</span>
+            <span><span id="brand-rating">4.9</span> (<span id="brand-reviews">150+</span> Verified Reviews)</span>
+          </div>
+          <div id="extra-badges" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;"></div>
         </div>
-        <div class="card-sub" id="calc-sub">Select your option below to calculate your tailored estimate and reserve via WhatsApp.</div>
+      </div>
 
-        <div class="step-label" id="step1-lbl">1. Select Category / Option</div>
-        <div class="tier-row" id="tier-row"></div>
+      <!-- INTERACTIVE 3D TILT CARD -->
+      <div class="stage-3d">
+        <div class="tilt-card" id="tilt-card">
+          <div class="hud-badge hud-top"><span class="live-dot"></span> <span id="hud-top-txt">0.2s Live Quote Engine</span></div>
+          <div class="tilt-shell">
+            <img class="tilt-photo" id="tilt-photo" alt="Featured Service" />
+            <div class="tilt-sheen" id="tilt-sheen"></div>
+            <div class="tilt-footer">
+              <div>
+                <div class="tilt-foot-title" id="tilt-name">Brand</div>
+                <div class="tilt-foot-sub" id="tilt-city">City</div>
+              </div>
+              <div class="tilt-price-tag" id="tilt-from">From —</div>
+            </div>
+          </div>
+          <div class="hud-badge hud-bot">🤖 <span id="hud-bot-txt">24/7 AI Concierge Active</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-        <div class="step-label" id="step2-lbl">2. Choose Package / Treatment</div>
+  <main class="workspace" id="quote">
+    <div class="grid-2">
+      <!-- Left: 3D Photo Calculator -->
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title" id="calc-heading">⚡ Instant Price &amp; Slot Estimator</div>
+          <span class="pill-tag" id="calc-pill">Live Interactive Quote</span>
+        </div>
+        <div class="card-sub" id="calc-sub">Choose your tier and service package to see your instant estimate and send a pre-filled WhatsApp booking.</div>
+
+        <div class="step-lbl" id="step1-lbl">1. Select Option / Size</div>
+        <div class="tier-grid" id="tier-row"></div>
+
+        <div class="step-lbl" id="step2-lbl">2. Choose Your Package</div>
         <div class="svc-list" id="svc-list"></div>
 
-        <div class="step-label" id="step3-lbl">3. Preferred Day & Area / Note</div>
+        <div class="step-lbl" id="step3-lbl">3. Preferred Slot &amp; Note</div>
         <div class="input-row">
           <select id="slot-day">
-            <option value="Today / ASAP">Today / Next Available Slot</option>
+            <option value="Next Available Slot">Next Available Slot</option>
             <option value="Tomorrow Morning">Tomorrow Morning</option>
             <option value="Tomorrow Afternoon">Tomorrow Afternoon</option>
             <option value="This Weekend">This Weekend</option>
           </select>
-          <input type="text" id="client-note" placeholder="Model / Postcode / Note (optional)" />
+          <input type="text" id="client-note" placeholder="Car model / Area / Note (optional)" />
         </div>
 
-        <div class="quote-box">
+        <div class="quote-banner">
           <div>
-            <div class="quote-total-lbl" id="est-lbl">Estimated Package Total</div>
-            <div class="quote-total-val" id="est-val">—</div>
+            <div class="q-lbl" id="est-lbl">Estimated Package Total</div>
+            <div class="q-val" id="est-val">—</div>
           </div>
-          <div style="text-align:right;font-size:12px;color:var(--muted);">
-            <div id="dur-val">⏱ 2–3 hrs</div>
-            <div id="no-prepay">No upfront card charge to inquire</div>
+          <div class="q-meta">
+            <div id="dur-val">⏱ Fast Turnaround</div>
+            <div id="no-prepay" style="opacity:0.85;">Direct WhatsApp confirmation · No prepayment</div>
           </div>
         </div>
 
@@ -205,85 +480,181 @@
         </a>
       </div>
 
-      <!-- Right: 24/7 AI Receptionist -->
+      <!-- Right: Neural 24/7 AI Concierge -->
       <div class="card">
-        <div class="card-title">
-          <span id="ai-heading">🤖 24/7 AI Concierge</span>
-          <span class="speed-tag">Online 24/7</span>
+        <div class="card-head">
+          <div class="card-title"><span class="ai-orb"></span> <span id="ai-heading">24/7 AI Concierge</span></div>
+          <span class="pill-tag" id="ai-pill">● Online 24/7</span>
         </div>
-        <div class="card-sub" id="ai-sub">Answers client questions at 2 AM and captures ready-to-book WhatsApp leads automatically.</div>
+        <div class="card-sub" id="ai-sub">Trained specifically on your services, areas &amp; pricing—captures night &amp; weekend leads automatically.</div>
 
         <div class="chat-log" id="chat-log"></div>
         <div class="chips" id="faq-chips"></div>
         <form class="chat-form" id="chat-form">
-          <input type="text" id="chat-input" placeholder="Ask about pricing, location, availability..." />
+          <input type="text" id="chat-input" placeholder="Ask about pricing, areas, availability..." />
           <button type="submit" class="chat-send" id="chat-send-btn">Ask</button>
         </form>
       </div>
     </div>
+  </main>
 
-    <footer>
-      <div><strong id="foot-name">Business</strong> • <span id="foot-addr"></span></div>
-      <div>Direct WhatsApp Dispatch: <strong id="foot-phone"></strong></div>
-    </footer>
-  </div>
+  <footer>
+    <div><strong id="foot-name">Brand</strong> • <span id="foot-addr">City</span></div>
+    <div>Direct WhatsApp: <strong id="foot-phone"></strong></div>
+  </footer>
+
+  <a class="fab-demo" href="#quote" id="fab-btn">⚡ <span id="fab-lbl">Instant Quote &amp; AI</span></a>
 
   <script>
-    const DATA = {"slug":"reviveuk","region":"uk","hot":true,"lang":"en","name":"Revive Automotive","tagline":"Mobile Car Valeting, Paint Protection & Full Vehicle Resets Across Birmingham & West Midlands","city":"Birmingham, UK","address":"Fully Mobile Across Birmingham, Solihull & West Midlands","whatsapp":"447431960415","phoneDisplay":"07431 960415","currentSite":"https://reviveautomotiveuk.com","niche":"auto","currency":"£","currencyPos":"prefix","accent":"#10b981","rating":"5.0","reviewsCount":"150+","auditAr":"🔥 صيدة ذهبية #1! موقعهم الحالي تجمّد 31.38 ثانية باش يتحل على التليفون! وما فيهش حاسبة أسعار ولا AI. أي مالك كرهبة يهرب قبل ما يتحل الموقع!","auditHookEn":"I just checked reviveautomotiveuk.com on mobile and it took over 30 seconds to load—plus there's no instant vehicle-size price calculator or 24/7 booking concierge, so mobile visitors bounce before messaging.","uspBullets":["0.2s Blazing-Fast Mobile Instant Quote (vs 30s+ Wait)","Fully Mobile Across Birmingham, Solihull & West Midlands","Deep Vehicle Resets, Paint Correction & Ceramic Protection"],"tiers":[{"label":"Hatchback / Coupe","mult":1},{"label":"Saloon / Estate","mult":1.15},{"label":"SUV / 4x4 / Supercar","mult":1.35}],"services":[{"name":"Full Interior & Exterior Reset Valet","basePrice":90,"duration":"2.5 hrs","desc":"Deep steam interior extraction, safe snow-foam wash & hydrophobic paint sealant."},{"name":"Machine Paint Enhancement & Gloss Detail","basePrice":215,"duration":"4–5 hrs","desc":"Decontamination, single-stage swirl removal & 12-month durable paint protection."},{"name":"Multi-Year Ceramic Protection Package","basePrice":395,"duration":"Full Day","desc":"Full paint correction + 9H ceramic shield for bodywork, glass & alloys."}],"faq":[{"q":"Do you cover Birmingham & Solihull?","a":"Yes! Revive Automotive comes directly to your driveway or workplace across Birmingham, Solihull & the West Midlands."},{"q":"How do I lock in a slot?","a":"Select your car size and package above and tap Confirm on WhatsApp (07431 960415)—instant confirmation!"}]};
+    const DATA = {"slug": "reviveuk", "region": "uk", "hot": true, "lang": "en", "name": "Revive Automotive", "tagline": "Mobile Car Valeting, Paint Protection & Full Vehicle Resets Across Birmingham & West Midlands", "city": "Birmingham, UK", "address": "Fully Mobile Across Birmingham, Solihull & West Midlands", "whatsapp": "447431960415", "phoneDisplay": "07431 960415", "currentSite": "https://reviveautomotiveuk.com", "niche": "auto", "currency": "£", "currencyPos": "prefix", "accent": "#10b981", "rating": "5.0", "reviewsCount": "150+", "auditAr": "🔥 صيدة ذهبية #1! موقعهم الحالي تجمّد 31.38 ثانية باش يتحل على التليفون! وما فيهش حاسبة أسعار ولا AI. أي مالك كرهبة يهرب قبل ما يتحل الموقع!", "auditHookEn": "I just checked reviveautomotiveuk.com on mobile and it took over 30 seconds to load—plus there's no instant vehicle-size price calculator or 24/7 booking concierge, so mobile visitors bounce before messaging.", "uspBullets": ["0.2s Blazing-Fast Mobile Instant Quote (vs 30s+ Wait)", "Fully Mobile Across Birmingham, Solihull & West Midlands", "Deep Vehicle Resets, Paint Correction & Ceramic Protection"], "tiers": [{"label": "Hatchback / Coupe", "mult": 1.0}, {"label": "Saloon / Estate", "mult": 1.15}, {"label": "SUV / 4x4 / Supercar", "mult": 1.35}], "services": [{"name": "Full Interior & Exterior Reset Valet", "basePrice": 90, "duration": "2.5 hrs", "desc": "Deep steam interior extraction, safe snow-foam wash & hydrophobic paint sealant."}, {"name": "Machine Paint Enhancement & Gloss Detail", "basePrice": 215, "duration": "4–5 hrs", "desc": "Decontamination, single-stage swirl removal & 12-month durable paint protection."}, {"name": "Multi-Year Ceramic Protection Package", "basePrice": 395, "duration": "Full Day", "desc": "Full paint correction + 9H ceramic shield for bodywork, glass & alloys."}], "faq": [{"q": "Do you cover Birmingham & Solihull?", "a": "Yes! Revive Automotive comes directly to your driveway or workplace across Birmingham, Solihull & the West Midlands."}, {"q": "How do I lock in a slot?", "a": "Select your car size and package above and tap Confirm on WhatsApp (07431 960415)—instant confirmation!"}], "brand": {"slug": "reviveuk", "theme": "dark", "primary": "#10b981", "deep": "#081713", "logo": "./assets/logo.png", "hero": "./assets/hero.png", "photos": []}};
+    const BRAND = DATA.brand || {};
     const isFr = DATA.lang === "fr";
-    document.documentElement.lang = isFr ? "fr" : "en";
-    document.documentElement.style.setProperty("--accent", DATA.accent || "#10b981");
-    document.title = `${DATA.name} — ${isFr ? "Devis Instantané & Réservation" : "Instant Quote & Priority Booking"}`;
+    const isLight = BRAND.theme === "light";
 
+    if (isLight) document.body.classList.add("theme-light");
+    document.documentElement.lang = isFr ? "fr" : "en";
+    document.documentElement.style.setProperty("--primary", BRAND.primary || DATA.accent || "#177b53");
+    document.documentElement.style.setProperty("--deep", BRAND.deep || "#0b1a2a");
+    document.title = `${DATA.name} — ${isFr ? "Devis Instantané 3D & Assistant IA 24/7" : "Instant Quote & 24/7 AI Concierge"}`;
+
+    // Brand Logo Lockup (real logo if available + clean fallback monogram)
+    const lockup = document.getElementById("brand-lockup");
+    const initials = DATA.name.split(" ").map(w => w[0]).join("").slice(0, 2).toUpperCase();
+    if (BRAND.logo) {
+      const wrapCls = isLight ? "" : "logo-pill-bg";
+      lockup.innerHTML = `<span class="${wrapCls}"><img class="brand-logo-img" src="${BRAND.logo}" alt="${DATA.name}" onerror="this.parentElement.outerHTML='<div class=brand-monogram>${initials}</div>'" /></span><span class="brand-title-txt">${DATA.name}</span>`;
+    } else {
+      lockup.innerHTML = `<div class="brand-monogram">${initials}</div><span class="brand-title-txt">${DATA.name}</span>`;
+    }
+
+    // Hero & 3D Showcase Photo
+    const heroImg = BRAND.hero || BRAND.fallbackHero || "";
+    const heroBg = document.getElementById("hero-bg");
+    const tiltPhoto = document.getElementById("tilt-photo");
+    if (heroImg) {
+      heroBg.src = heroImg;
+      tiltPhoto.src = heroImg;
+      heroBg.onerror = () => { heroBg.style.display = "none"; };
+      tiltPhoto.onerror = () => { tiltPhoto.style.display = "none"; };
+    } else {
+      heroBg.style.display = "none";
+      tiltPhoto.style.display = "none";
+    }
+
+    // French UI Localization
     if (isFr) {
-      document.getElementById("ribbon").innerHTML = `✨ Aperçu Interactif (Devis Instantané & Assistant IA 24/7) conçu pour <strong>${DATA.name}</strong>`;
-      document.getElementById("hero-sub").textContent = "Obtenez une estimation immédiate en 15 secondes et réservez votre créneau prioritaire directement sur WhatsApp — sans attente.";
+      document.getElementById("top-ribbon").innerHTML = `✨ Aperçu 3D &amp; Assistant IA 24/7 — <strong>Conçu à l'image de ${DATA.name}</strong>`;
+      document.getElementById("nav-cta-lbl").textContent = "Devis Instantané";
+      document.getElementById("hero-sub").textContent = "Sélectionnez votre option ci-dessous pour obtenir un tarif immédiat en 15 secondes et confirmer sur WhatsApp 24h/24.";
+      document.getElementById("hud-top-txt").textContent = "Simulateur 0.2s en Direct";
+      document.getElementById("hud-bot-txt").textContent = "Assistant IA 24/7 Actif";
       document.getElementById("calc-heading").textContent = "⚡ Simulateur de Tarif & Créneau";
-      document.getElementById("calc-sub").textContent = "Sélectionnez votre formule ci-dessous pour calculer votre tarif et confirmer sur WhatsApp.";
+      document.getElementById("calc-pill").textContent = "Devis Instantané";
+      document.getElementById("calc-sub").textContent = "Choisissez votre formule pour calculer votre estimation et bloquer votre créneau sur WhatsApp.";
       document.getElementById("step1-lbl").textContent = "1. Choisissez votre catégorie";
-      document.getElementById("step2-lbl").textContent = "2. Choisissez la prestation";
+      document.getElementById("step2-lbl").textContent = "2. Choisissez votre prestation";
       document.getElementById("step3-lbl").textContent = "3. Créneau souhaité & Précisions";
       document.getElementById("slot-day").innerHTML = `
-        <option value="Aujourd'hui / Dès que possible">Aujourd'hui / Prochain créneau</option>
+        <option value="Prochain créneau disponible">Prochain créneau disponible</option>
         <option value="Demain Matin">Demain Matin</option>
         <option value="Demain Après-midi">Demain Après-midi</option>
         <option value="Ce Week-end">Ce Week-end</option>`;
-      document.getElementById("client-note").placeholder = "Modèle / Quartier / Note (optionnel)";
+      document.getElementById("client-note").placeholder = "Modèle / Ville / Précision (optionnel)";
       document.getElementById("est-lbl").textContent = "Estimation Tarifaire";
-      document.getElementById("no-prepay").textContent = "Réservation rapide sans prépaiement";
-      document.getElementById("wa-book-btn").textContent = "💬 Confirmer mon créneau sur WhatsApp →";
-      document.getElementById("ai-heading").textContent = "🤖 Réceptionniste IA 24h/24";
-      document.getElementById("ai-sub").textContent = "Répond instantanément aux clients jour et nuit et qualifie vos rendez-vous WhatsApp.";
-      document.getElementById("chat-input").placeholder = "Posez une question (tarifs, adresse, horaires)...";
+      document.getElementById("no-prepay").textContent = "Confirmation directe WhatsApp · Sans prépaiement";
+      document.getElementById("wa-book-btn").textContent = `💬 Confirmer sur WhatsApp (${DATA.phoneDisplay}) →`;
+      document.getElementById("ai-heading").textContent = "Assistant IA 24/7";
+      document.getElementById("ai-pill").textContent = "● En ligne 24h/24";
+      document.getElementById("ai-sub").textContent = "Entraîné sur vos prestations, zones & tarifs — qualifie vos clients jour et nuit.";
+      document.getElementById("chat-input").placeholder = "Posez une question (tarifs, zone, durée)...";
       document.getElementById("chat-send-btn").textContent = "Envoyer";
+      document.getElementById("fab-lbl").textContent = "Devis Instantané & IA";
     } else {
       document.getElementById("rib-name").textContent = DATA.name;
+      document.getElementById("wa-book-btn").textContent = `💬 Confirm Priority Slot on WhatsApp (${DATA.phoneDisplay}) →`;
     }
 
-    document.getElementById("brand-title").textContent = DATA.name;
-    document.getElementById("brand-rating").textContent = DATA.rating || "4.9";
-    document.getElementById("brand-reviews").textContent = DATA.reviewsCount || "120+";
+    document.getElementById("nav-phone").textContent = "📞 " + (DATA.phoneDisplay || "+" + DATA.whatsapp);
+    document.getElementById("nav-phone").href = "tel:+" + (DATA.whatsapp || "").replace(/[^0-9]/g, "");
     document.getElementById("brand-address").textContent = DATA.address || DATA.city;
-    document.getElementById("brand-tagline").textContent = DATA.tagline;
+    document.getElementById("brand-tagline").innerHTML = `<span>${DATA.tagline}</span>`;
+    document.getElementById("brand-rating").textContent = DATA.rating || "4.9";
+    document.getElementById("brand-reviews").textContent = DATA.reviewsCount || "140+";
+    document.getElementById("tilt-name").textContent = DATA.name;
+    document.getElementById("tilt-city").textContent = DATA.city;
     document.getElementById("foot-name").textContent = DATA.name;
-    document.getElementById("foot-addr").textContent = DATA.city;
+    document.getElementById("foot-addr").textContent = DATA.address || DATA.city;
     document.getElementById("foot-phone").textContent = DATA.phoneDisplay || ("+" + DATA.whatsapp);
+
+    // Extra verified trust badges (e.g. Ecoverde Checkatrade & Chambers)
+    const extraBadges = document.getElementById("extra-badges");
+    (BRAND.badges || []).forEach(src => {
+      const im = document.createElement("img");
+      im.src = src; im.className = "trust-img"; im.alt = "Verified Partner";
+      im.onerror = () => im.remove();
+      extraBadges.appendChild(im);
+    });
 
     const uspEl = document.getElementById("usp-list");
     (DATA.uspBullets || []).forEach(b => {
-      const d = document.createElement("div");
-      d.className = "usp-item";
-      d.innerHTML = `<span class="usp-check">✓</span> <span>${b}</span>`;
-      uspEl.appendChild(d);
+      const r = document.createElement("div");
+      r.className = "usp-row";
+      r.innerHTML = `<span class="usp-ic">✓</span><span>${b}</span>`;
+      uspEl.appendChild(r);
     });
 
-    let selectedTier = 0;
-    let selectedSvc = 0;
+    // 3D Mouse & Touch Perspective Tilt Engine
+    const tiltCard = document.getElementById("tilt-card");
+    const tiltSheen = document.getElementById("tilt-sheen");
+    function applyTilt(clientX, clientY) {
+      const rect = tiltCard.getBoundingClientRect();
+      const x = (clientX - rect.left) / rect.width;
+      const y = (clientY - rect.top) / rect.height;
+      const rx = (0.5 - y) * 18;
+      const ry = (x - 0.5) * 20;
+      tiltCard.classList.add("interacting");
+      tiltCard.style.transform = `rotateX(${rx.toFixed(1)}deg) rotateY(${ry.toFixed(1)}deg) scale(1.02)`;
+      tiltSheen.style.setProperty("--mx", `${(x * 100).toFixed(0)}%`);
+      tiltSheen.style.setProperty("--my", `${(y * 100).toFixed(0)}%`);
+    }
+    function resetTilt() {
+      tiltCard.classList.remove("interacting");
+      tiltCard.style.transform = "";
+    }
+    tiltCard.addEventListener("mousemove", e => applyTilt(e.clientX, e.clientY));
+    tiltCard.addEventListener("mouseleave", resetTilt);
+    tiltCard.addEventListener("touchmove", e => {
+      if (e.touches[0]) applyTilt(e.touches[0].clientX, e.touches[0].clientY);
+    }, { passive: true });
+    tiltCard.addEventListener("touchend", resetTilt);
+
+    // Calculator State + Smooth Animated Counter
+    let selectedTier = 0, selectedSvc = 0, lastRenderedPrice = 0;
+    const photosPool = [...(BRAND.photos || [])];
+    if (heroImg && photosPool.length < 3) photosPool.push(heroImg);
 
     function fmtPrice(val) {
-      const rounded = Math.round(val);
-      const formatted = rounded.toLocaleString();
-      return DATA.currencyPos === "suffix" ? `${formatted} ${DATA.currency}` : `${DATA.currency}${formatted}`;
+      const rounded = Math.round(val).toLocaleString();
+      return DATA.currencyPos === "suffix" ? `${rounded} ${DATA.currency}` : `${DATA.currency}${rounded}`;
+    }
+
+    document.getElementById("tilt-from").textContent =
+      (isFr ? "Dès " : "From ") + fmtPrice(Math.min(...DATA.services.map(s => s.basePrice)));
+
+    function animatePrice(targetVal) {
+      const el = document.getElementById("est-val");
+      const start = lastRenderedPrice || targetVal;
+      const diff = targetVal - start;
+      const startTs = performance.now();
+      const dur = 240;
+      function step(now) {
+        const p = Math.min(1, (now - startTs) / dur);
+        const ease = 1 - Math.pow(1 - p, 3);
+        el.textContent = fmtPrice(start + diff * ease);
+        if (p < 1) requestAnimationFrame(step);
+        else lastRenderedPrice = targetVal;
+      }
+      requestAnimationFrame(step);
     }
 
     function renderCalculator() {
@@ -303,15 +674,18 @@
       const mult = DATA.tiers[selectedTier].mult;
       DATA.services.forEach((s, idx) => {
         const p = fmtPrice(s.basePrice * mult);
+        const imgSrc = s.img || photosPool[idx % photosPool.length] || "";
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = "svc-btn" + (idx === selectedSvc ? " active" : "");
-        btn.innerHTML = `
-          <div class="svc-top">
-            <span class="svc-name">${s.name}</span>
-            <span class="svc-price">${p}</span>
+        btn.className = "svc-card" + (idx === selectedSvc ? " active" : "") + (imgSrc ? "" : " no-img");
+        btn.innerHTML = (imgSrc ? `<img class="svc-thumb" src="${imgSrc}" alt="${s.name}" onerror="this.remove()" />` : "") + `
+          <div>
+            <div class="svc-top">
+              <span class="svc-name">${s.name}</span>
+              <span class="svc-price">${p}</span>
+            </div>
+            <div class="svc-desc">${s.desc} · <strong>${s.duration}</strong></div>
           </div>
-          <div class="svc-desc">${s.desc} • ⏱ ${s.duration}</div>
         `;
         btn.onclick = () => { selectedSvc = idx; renderCalculator(); };
         svcList.appendChild(btn);
@@ -323,15 +697,16 @@
     function updateSummary() {
       const tier = DATA.tiers[selectedTier];
       const svc = DATA.services[selectedSvc];
-      const priceStr = fmtPrice(svc.basePrice * tier.mult);
-      document.getElementById("est-val").textContent = priceStr;
+      const rawTotal = Math.round(svc.basePrice * tier.mult);
+      const priceStr = fmtPrice(rawTotal);
+      animatePrice(rawTotal);
       document.getElementById("dur-val").textContent = "⏱ " + svc.duration;
 
       const day = document.getElementById("slot-day").value;
       const note = document.getElementById("client-note").value.trim();
       const msg = isFr
-        ? `Bonjour ${DATA.name}, je souhaite réserver un créneau :\n• Prestation : ${svc.name}\n• Option : ${tier.label}\n• Estimation : ${priceStr}\n• Créneau : ${day}${note ? "\n• Précision : " + note : ""}`
-        : `Hi ${DATA.name}, I'd like to book a priority slot:\n• Package: ${svc.name}\n• Option: ${tier.label}\n• Estimated Quote: ${priceStr}\n• Preferred Time: ${day}${note ? "\n• Details: " + note : ""}`;
+        ? `Bonjour ${DATA.name}, je souhaite réserver un créneau :\n• Prestation : ${svc.name}\n• Option : ${tier.label}\n• Estimation : ${priceStr}\n• Créneau : ${day}${note ? "\n• Détails : " + note : ""}`
+        : `Hi ${DATA.name} team, I'd like to book a priority slot:\n• Package: ${svc.name}\n• Option: ${tier.label}\n• Estimated Quote: ${priceStr}\n• Preferred Time: ${day}${note ? "\n• Details: " + note : ""}`;
       const cleanWa = (DATA.whatsapp || "").replace(/[^0-9]/g, "");
       document.getElementById("wa-book-btn").href = `https://wa.me/${cleanWa}?text=${encodeURIComponent(msg)}`;
     }
@@ -339,7 +714,7 @@
     document.getElementById("slot-day").onchange = updateSummary;
     document.getElementById("client-note").oninput = updateSummary;
 
-    // AI Concierge Logic
+    // Neural AI Concierge with Real Typing Indicator
     const chatLog = document.getElementById("chat-log");
     function addMsg(text, who) {
       const m = document.createElement("div");
@@ -348,11 +723,22 @@
       chatLog.appendChild(m);
       chatLog.scrollTop = chatLog.scrollHeight;
     }
+    function botRespond(reply) {
+      const t = document.createElement("div");
+      t.className = "msg bot typing";
+      t.innerHTML = "<span></span><span></span><span></span>";
+      chatLog.appendChild(t);
+      chatLog.scrollTop = chatLog.scrollHeight;
+      setTimeout(() => {
+        t.remove();
+        addMsg(reply, "bot");
+      }, 460);
+    }
 
     addMsg(
       isFr
-        ? `Bonjour ! Je suis l'assistant IA 24/7 de ${DATA.name} (${DATA.city}). Posez-moi une question sur nos tarifs, prestations ou disponibilités !`
-        : `Welcome to ${DATA.name} (${DATA.city})! Ask me anything about our packages, pricing, location, or same-week availability.`,
+        ? `Bonjour ! Je suis l'assistant IA 24/7 de ${DATA.name} (${DATA.city}). Posez-moi vos questions sur nos tarifs, zones ou créneaux disponibles !`
+        : `Welcome to ${DATA.name} (${DATA.city})! I'm your 24/7 AI Concierge—ask me anything about packages, pricing, coverage area or same-week slots.`,
       "bot"
     );
 
@@ -362,14 +748,11 @@
       c.type = "button";
       c.className = "chip";
       c.textContent = item.q;
-      c.onclick = () => {
-        addMsg(item.q, "user");
-        setTimeout(() => addMsg(item.a, "bot"), 260);
-      };
+      c.onclick = () => { addMsg(item.q, "user"); botRespond(item.a); };
       chipsEl.appendChild(c);
     });
 
-    document.getElementById("chat-form").onsubmit = (e) => {
+    document.getElementById("chat-form").onsubmit = e => {
       e.preventDefault();
       const inp = document.getElementById("chat-input");
       const q = inp.value.trim();
@@ -377,25 +760,24 @@
       inp.value = "";
       addMsg(q, "user");
       const ql = q.toLowerCase();
-      let reply = "";
       const matchFaq = (DATA.faq || []).find(f => ql.split(" ").some(w => w.length > 3 && f.q.toLowerCase().includes(w)));
-      if (matchFaq) {
-        reply = matchFaq.a;
-      } else if (ql.includes("price") || ql.includes("cost") || ql.includes("how much") || ql.includes("tarif") || ql.includes("prix")) {
+      let reply = "";
+      if (matchFaq) reply = matchFaq.a;
+      else if (ql.includes("price") || ql.includes("cost") || ql.includes("how much") || ql.includes("tarif") || ql.includes("prix")) {
         const s0 = DATA.services[0];
         reply = isFr
-          ? `Nos prestations commencent à partir de ${fmtPrice(s0.basePrice)} (${s0.name}). Sélectionnez votre option dans le simulateur à gauche pour voir le tarif exact et réserver sur WhatsApp !`
-          : `Our packages start from ${fmtPrice(s0.basePrice)} for ${s0.name}. Use the instant calculator on this page to see exact pricing for your option and lock in a slot on WhatsApp!`;
+          ? `Nos formules démarrent à ${fmtPrice(s0.basePrice)} (${s0.name}). Sélectionnez votre catégorie dans le simulateur pour voir votre devis exact instantanément !`
+          : `Packages start from ${fmtPrice(s0.basePrice)} for ${s0.name}. Tap your option in the live estimator to see your exact quote and lock in a slot on WhatsApp!`;
       } else if (ql.includes("where") || ql.includes("location") || ql.includes("address") || ql.includes("area") || ql.includes("adresse") || ql.includes("où")) {
         reply = isFr
-          ? `Nous intervenons à : ${DATA.address || DATA.city}. Réservez votre créneau en 1 clic via le bouton WhatsApp !`
-          : `Location / Coverage: ${DATA.address || DATA.city}. You can confirm your preferred time slot in one tap via the WhatsApp button!`;
+          ? `Zone d'intervention : ${DATA.address || DATA.city}. Réservez votre créneau en 1 clic sur WhatsApp !`
+          : `Location / Coverage: ${DATA.address || DATA.city}. Tap the WhatsApp button above to lock in your priority time slot!`;
       } else {
         reply = isFr
-          ? `Merci ! Chez ${DATA.name}, notre équipe vous répond directement sur WhatsApp (${DATA.phoneDisplay || "+" + DATA.whatsapp}) avec votre devis pré-rempli. Cliquez sur le bouton vert pour confirmer votre créneau !`
-          : `Great question! At ${DATA.name}, you can select your package in the calculator and tap "Confirm Priority Slot on WhatsApp" (${DATA.phoneDisplay || "+" + DATA.whatsapp}) for immediate priority confirmation.`;
+          ? `Merci ! Sélectionnez votre prestation à gauche et cliquez sur le bouton WhatsApp (${DATA.phoneDisplay}) — l'équipe ${DATA.name} vous confirme votre créneau immédiatement.`
+          : `Great question! Pick your package on the calculator and tap Confirm on WhatsApp (${DATA.phoneDisplay})—the ${DATA.name} team confirms slots right away.`;
       }
-      setTimeout(() => addMsg(reply, "bot"), 320);
+      botRespond(reply);
     };
 
     renderCalculator();
