@@ -3,402 +3,476 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Interactive Booking & Instant Quote Preview</title>
+  <title>Ecoverde Valeting & Detailing — Instant Quote & 24/7 Booking Preview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #070a12;
-      --card: rgba(17, 24, 39, 0.82);
-      --border: rgba(255, 255, 255, 0.09);
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #10b981;
+      --text: #0c201a;
+      --heading: #10241c;
+      --muted: #4c6359;
+      --green: #1f8f5f;
+      --green-bright: #2ca56f;
+      --brand: #177b53;
+      --brand-hover: #12663f;
+      --deep: #0b3326;
+      --deep-2: #08231a;
+      --teal: #147c71;
+      --mint: #f4faf6;
+      --mint-2: #eef7f2;
+      --border: #d7e8df;
+      --grad: linear-gradient(90deg, #26a06a 0%, #147b72 100%);
+      --grad-cta: linear-gradient(100deg, #157452 0%, #208588 100%);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; }
-    body {
-      background: radial-gradient(circle at top right, rgba(16,185,129,0.13), transparent 45%),
-                  radial-gradient(circle at bottom left, rgba(56,189,248,0.08), transparent 45%),
-                  var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      line-height: 1.5;
-      padding-bottom: 90px;
-    }
-    .preview-ribbon {
-      background: linear-gradient(90deg, rgba(16,185,129,0.18), rgba(56,189,248,0.18));
-      border-bottom: 1px solid var(--border);
-      text-align: center;
-      padding: 8px 14px;
-      font-size: 12px;
-      color: #cbd5e1;
-      letter-spacing: 0.2px;
-    }
-    .preview-ribbon strong { color: #fff; }
-    .container { max-width: 980px; margin: 0 auto; padding: 20px 16px; }
-    header {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 12px 0 24px; border-bottom: 1px solid var(--border); gap: 12px; flex-wrap: wrap;
-    }
-    .brand-name { font-size: 21px; font-weight: 800; letter-spacing: -0.4px; display: flex; align-items: center; gap: 9px; }
-    .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px var(--accent); display: inline-block; }
-    .rating-pill {
-      background: rgba(255,255,255,0.06); border: 1px solid var(--border);
-      padding: 6px 12px; border-radius: 999px; font-size: 13px; color: #fde68a; font-weight: 600;
-    }
-    .hero { padding: 34px 0 26px; }
-    .city-badge {
-      display: inline-flex; align-items: center; gap: 6px;
-      background: rgba(255,255,255,0.05); border: 1px solid var(--border);
-      padding: 5px 12px; border-radius: 999px; font-size: 12.5px; color: var(--muted); margin-bottom: 14px;
-    }
-    h1 { font-size: clamp(26px, 5vw, 42px); line-height: 1.15; font-weight: 850; letter-spacing: -0.8px; margin-bottom: 14px; }
-    .sub { color: var(--muted); font-size: 15.5px; max-width: 680px; margin-bottom: 20px; }
-    .usp-list { display: grid; gap: 8px; margin-bottom: 24px; }
-    .usp-item {
-      display: flex; align-items: center; gap: 9px; font-size: 14px; color: #e2e8f0;
-      background: rgba(255,255,255,0.03); border: 1px solid var(--border); padding: 9px 13px; border-radius: 10px;
-    }
-    .usp-check { color: var(--accent); font-weight: 800; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    body { background: var(--mint); color: var(--text); line-height: 1.55; padding-bottom: 60px; }
 
-    .grid-2 { display: grid; grid-template-columns: 1.25fr 0.95fr; gap: 20px; align-items: start; }
-    @media (max-width: 820px) { .grid-2 { grid-template-columns: 1fr; } }
+    /* Top Preview Bar matching Ecoverde deep emerald */
+    .top-bar {
+      background: var(--deep); color: #d1fae5; font-size: 12px; text-align: center;
+      padding: 8px 14px; font-weight: 600; letter-spacing: 0.2px;
+    }
+    .top-bar span { color: #6fdc9f; }
+
+    /* Real Ecoverde Clean White Navbar */
+    nav {
+      background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 40;
+    }
+    .nav-inner {
+      max-width: 1120px; margin: 0 auto; padding: 12px 18px;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    }
+    .logo-wrap { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .logo-wrap img { height: 38px; width: auto; display: block; }
+    .nav-right { display: flex; align-items: center; gap: 12px; }
+    .nav-phone { font-size: 13.5px; font-weight: 700; color: var(--deep); text-decoration: none; }
+    @media (max-width: 520px) { .nav-phone { display: none; } }
+    .nav-cta {
+      background: var(--grad-cta); color: #fff; text-decoration: none; font-weight: 700;
+      font-size: 13px; padding: 9px 16px; border-radius: 999px; box-shadow: 0 4px 14px rgba(21,116,82,0.28);
+    }
+
+    /* Full-Bleed Real Ecoverde Green BMW Hero */
+    .hero {
+      position: relative; overflow: hidden; color: #fff;
+      background: var(--deep-2);
+    }
+    .hero-bg {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center;
+      opacity: 0.42; filter: saturate(1.08);
+    }
+    .hero-grad {
+      position: absolute; inset: 0;
+      background: linear-gradient(105deg, rgba(8,35,26,0.92) 0%, rgba(11,51,38,0.72) 55%, rgba(11,51,38,0.45) 100%);
+    }
+    .hero-inner {
+      position: relative; z-index: 2; max-width: 1120px; margin: 0 auto;
+      padding: 46px 18px 42px;
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(111,220,159,0.16); border: 1px solid rgba(111,220,159,0.38);
+      color: #a7f3d0; padding: 6px 13px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-size: clamp(26px, 4.6vw, 44px); font-weight: 800; line-height: 1.15;
+      letter-spacing: -0.7px; max-width: 720px; margin-bottom: 14px;
+    }
+    .hero h1 em { font-style: normal; color: #6fdc9f; }
+    .hero p { font-size: 15.5px; color: #e2f5ec; max-width: 610px; margin-bottom: 22px; }
+
+    .trust-strip {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 14px;
+      background: rgba(255,255,255,0.96); color: var(--heading);
+      padding: 12px 18px; border-radius: 14px; max-width: 760px;
+      box-shadow: 0 14px 36px rgba(8,35,26,0.28);
+    }
+    .trust-stars { display: flex; align-items: center; gap: 7px; font-size: 13.5px; font-weight: 800; color: var(--deep); }
+    .stars-gold { color: #f5b301; font-size: 15px; letter-spacing: 1px; }
+    .trust-div { width: 1px; height: 26px; background: var(--border); }
+    @media (max-width: 600px) { .trust-div { display: none; } }
+    .trust-logos { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .trust-logos img { height: 28px; width: auto; object-fit: contain; }
+    .insured-pill {
+      font-size: 12px; font-weight: 700; color: var(--brand); background: var(--mint-2);
+      border: 1px solid var(--border); padding: 4px 10px; border-radius: 999px;
+    }
+
+    /* Main Workspace Grid */
+    .main { max-width: 1120px; margin: -22px auto 0; padding: 0 16px; position: relative; z-index: 5; }
+    .grid { display: grid; grid-template-columns: 1.3fr 0.9fr; gap: 22px; align-items: start; }
+    @media (max-width: 880px) { .grid { grid-template-columns: 1fr; } }
 
     .card {
-      background: var(--card); backdrop-filter: blur(14px);
-      border: 1px solid var(--border); border-radius: 18px; padding: 22px;
-      box-shadow: 0 18px 40px rgba(0,0,0,0.4);
+      background: #ffffff; border: 1px solid var(--border); border-radius: 20px;
+      padding: 24px; box-shadow: 0 12px 34px rgba(11, 51, 38, 0.07);
     }
-    .card-title { font-size: 18px; font-weight: 750; margin-bottom: 4px; display: flex; align-items: center; justify-content: space-between; }
-    .card-sub { font-size: 13px; color: var(--muted); margin-bottom: 18px; }
-    .speed-tag { font-size: 11px; padding: 3px 8px; border-radius: 99px; background: rgba(16,185,129,0.16); color: #34d399; font-weight: 600; }
+    .card-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 6px; flex-wrap: wrap; }
+    .card-title { font-size: 20px; font-weight: 800; color: var(--heading); letter-spacing: -0.3px; }
+    .badge-eco {
+      font-size: 11.5px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+      background: var(--mint-2); color: var(--brand); border: 1px solid var(--border);
+    }
+    .card-sub { font-size: 13.5px; color: var(--muted); margin-bottom: 18px; }
 
-    .step-label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.7px; color: var(--muted); font-weight: 700; margin: 14px 0 8px; }
-    .tier-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    @media (max-width: 480px) { .tier-row { grid-template-columns: 1fr; } }
-    .tier-btn {
-      background: rgba(255,255,255,0.04); border: 1px solid var(--border); color: var(--text);
-      padding: 11px 10px; border-radius: 11px; cursor: pointer; font-size: 13px; font-weight: 600;
-      transition: all 0.16s ease; text-align: center;
-    }
-    .tier-btn.active {
-      border-color: var(--accent); background: rgba(255,255,255,0.09);
-      box-shadow: 0 0 0 1px var(--accent) inset;
+    .step-lbl {
+      font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.7px;
+      color: var(--brand); margin: 16px 0 9px;
     }
 
-    .svc-list { display: grid; gap: 10px; }
-    .svc-btn {
-      background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 12px;
-      padding: 13px 14px; text-align: left; color: var(--text); cursor: pointer; transition: all 0.16s ease;
+    .size-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
+    @media (max-width: 480px) { .size-grid { grid-template-columns: 1fr; } }
+    .size-btn {
+      background: var(--mint); border: 1.5px solid var(--border); border-radius: 12px;
+      padding: 12px 10px; cursor: pointer; text-align: center; transition: all 0.15s ease;
+      color: var(--heading); font-weight: 700; font-size: 13px;
     }
-    .svc-btn.active { border-color: var(--accent); background: rgba(255,255,255,0.08); box-shadow: 0 0 0 1px var(--accent) inset; }
-    .svc-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px; }
-    .svc-name { font-weight: 700; font-size: 14.5px; }
-    .svc-price { font-weight: 800; color: var(--accent); font-size: 15px; white-space: nowrap; }
-    .svc-desc { font-size: 12.5px; color: var(--muted); }
+    .size-btn small { display: block; font-weight: 500; font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .size-btn.active {
+      background: #e6f6ee; border-color: var(--brand); color: var(--deep);
+      box-shadow: 0 0 0 2px rgba(23,123,83,0.16);
+    }
 
-    .input-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 6px; }
-    @media (max-width: 500px) { .input-row { grid-template-columns: 1fr; } }
+    .svc-grid { display: grid; gap: 11px; }
+    .svc-card {
+      display: grid; grid-template-columns: 78px 1fr; gap: 13px; align-items: center;
+      background: #fff; border: 1.5px solid var(--border); border-radius: 14px;
+      padding: 10px 13px 10px 10px; cursor: pointer; text-align: left; transition: all 0.16s ease;
+    }
+    .svc-card:hover { border-color: var(--green-bright); }
+    .svc-card.active {
+      background: var(--mint); border-color: var(--brand);
+      box-shadow: 0 4px 16px rgba(23,123,83,0.12);
+    }
+    .svc-thumb {
+      width: 78px; height: 64px; border-radius: 10px; object-fit: cover; display: block;
+      background: var(--mint-2);
+    }
+    .svc-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 3px; }
+    .svc-name { font-weight: 800; font-size: 14.5px; color: var(--heading); }
+    .svc-price { font-weight: 800; font-size: 16px; color: var(--brand); white-space: nowrap; }
+    .svc-desc { font-size: 12.3px; color: var(--muted); line-height: 1.4; }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 520px) { .form-row { grid-template-columns: 1fr; } }
     input, select {
-      width: 100%; background: rgba(0,0,0,0.35); border: 1px solid var(--border);
-      color: #fff; padding: 11px 12px; border-radius: 10px; font-size: 13.5px; outline: none;
+      width: 100%; background: var(--mint); border: 1.5px solid var(--border);
+      color: var(--heading); padding: 11px 12px; border-radius: 11px; font-size: 13.5px; font-weight: 600; outline: none;
     }
-    input:focus, select:focus { border-color: var(--accent); }
+    input:focus, select:focus { border-color: var(--brand); background: #fff; }
 
-    .quote-box {
-      margin-top: 18px; padding: 16px; border-radius: 14px;
-      background: linear-gradient(135deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
-      border: 1px solid var(--border);
-      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+    .summary-bar {
+      margin-top: 18px; background: var(--deep); color: #fff; border-radius: 16px;
+      padding: 18px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
     }
-    .quote-total-lbl { font-size: 12px; color: var(--muted); }
-    .quote-total-val { font-size: 26px; font-weight: 850; color: #fff; letter-spacing: -0.5px; }
-    .wa-cta {
-      width: 100%; margin-top: 14px; padding: 15px 18px; border-radius: 12px; border: none;
-      background: var(--accent); color: #04130d; font-weight: 800; font-size: 15px;
-      cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;
-      text-decoration: none; transition: transform 0.14s ease, opacity 0.14s ease;
-    }
-    .wa-cta:hover { opacity: 0.94; transform: translateY(-1px); }
+    .sum-lbl { font-size: 12px; color: #a7f3d0; font-weight: 600; }
+    .sum-val { font-size: 30px; font-weight: 800; letter-spacing: -0.6px; }
+    .sum-meta { text-align: right; font-size: 12.5px; color: #d1fae5; }
 
-    /* AI Concierge Card */
-    .chat-log {
-      background: rgba(0,0,0,0.32); border: 1px solid var(--border); border-radius: 13px;
-      padding: 13px; height: 260px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px;
+    .wa-btn {
+      margin-top: 14px; width: 100%; padding: 16px 20px; border-radius: 14px; border: none;
+      background: var(--grad-cta); color: #fff; font-size: 15.5px; font-weight: 800;
+      text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 9px;
+      box-shadow: 0 10px 24px rgba(21,116,82,0.3); transition: transform 0.15s ease;
+    }
+    .wa-btn:hover { transform: translateY(-1px); }
+
+    /* 24/7 AI Concierge styled in Ecoverde Mint & Forest Green */
+    .chat-box {
+      background: var(--mint); border: 1px solid var(--border); border-radius: 15px;
+      padding: 14px; height: 295px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px;
       margin-bottom: 12px;
     }
-    .msg { max-width: 88%; padding: 10px 13px; border-radius: 12px; font-size: 13.5px; line-height: 1.45; }
-    .msg.bot { background: rgba(255,255,255,0.07); align-self: flex-start; border-bottom-left-radius: 3px; }
-    .msg.user { background: var(--accent); color: #05160f; font-weight: 600; align-self: flex-end; border-bottom-right-radius: 3px; }
-    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .bubble { max-width: 88%; padding: 10px 13px; border-radius: 13px; font-size: 13.3px; line-height: 1.45; }
+    .bubble.bot { background: #ffffff; color: var(--heading); border: 1px solid var(--border); align-self: flex-start; border-bottom-left-radius: 4px; }
+    .bubble.user { background: var(--deep); color: #fff; align-self: flex-end; border-bottom-right-radius: 4px; font-weight: 600; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 11px; }
     .chip {
-      background: rgba(255,255,255,0.05); border: 1px solid var(--border); color: #cbd5e1;
-      padding: 6px 10px; border-radius: 999px; font-size: 12px; cursor: pointer;
+      background: var(--mint-2); border: 1px solid var(--border); color: var(--deep);
+      padding: 6px 11px; border-radius: 999px; font-size: 12px; font-weight: 700; cursor: pointer;
     }
-    .chip:hover { border-color: var(--accent); color: #fff; }
+    .chip:hover { border-color: var(--brand); background: #dff4e9; }
     .chat-form { display: flex; gap: 8px; }
-    .chat-send {
-      background: rgba(255,255,255,0.12); border: 1px solid var(--border); color: #fff;
-      padding: 0 16px; border-radius: 10px; font-weight: 700; cursor: pointer;
+    .chat-go {
+      background: var(--deep); color: #fff; border: none; padding: 0 18px;
+      border-radius: 11px; font-weight: 700; font-size: 13.5px; cursor: pointer;
     }
-    footer {
-      margin-top: 34px; padding-top: 18px; border-top: 1px solid var(--border);
-      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 12.5px; color: var(--muted);
+
+    .areas-bar {
+      margin-top: 22px; background: #fff; border: 1px solid var(--border); border-radius: 16px;
+      padding: 18px 20px; font-size: 13px; color: var(--muted);
+    }
+    .areas-bar strong { color: var(--heading); display: block; margin-bottom: 6px; font-size: 14px; }
+    .area-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .area-tag {
+      background: var(--mint); border: 1px solid var(--border); color: var(--deep);
+      font-size: 11.5px; font-weight: 700; padding: 4px 9px; border-radius: 999px;
     }
   </style>
 </head>
 <body>
-  <div class="preview-ribbon" id="ribbon">
-    ✨ Interactive Instant-Quote & 24/7 AI Concierge Preview Crafted for <strong id="rib-name">Your Business</strong>
+  <div class="top-bar">
+    ✨ Interactive Quote Calculator &amp; 24/7 AI Booking Add-On — <span>Brand-Matched Preview for Ecoverde Valeting &amp; Detailing</span>
   </div>
 
-  <div class="container">
-    <header>
-      <div class="brand-name"><span class="dot"></span> <span id="brand-title">Loading...</span></div>
-      <div class="rating-pill">★ <span id="brand-rating">4.9</span> (<span id="brand-reviews">120+</span> Verified Reviews)</div>
-    </header>
+  <nav>
+    <div class="nav-inner">
+      <a class="logo-wrap" href="#quote">
+        <img src="./assets/logo.png" alt="Ecoverde Valeting & Detailing" />
+      </a>
+      <div class="nav-right">
+        <a class="nav-phone" href="tel:07495400369">📞 07495 400369</a>
+        <a class="nav-cta" href="#quote">Get Instant Quote</a>
+      </div>
+    </div>
+  </nav>
 
-    <section class="hero">
-      <div class="city-badge">📍 <span id="brand-address">Location</span></div>
-      <h1 id="brand-tagline">Instant Quote & Priority Slot Booking</h1>
-      <p class="sub" id="hero-sub">Get an instant transparent estimate in 15 seconds and lock in your preferred appointment directly on WhatsApp—no waiting for callbacks.</p>
-      <div class="usp-list" id="usp-list"></div>
-    </section>
+  <section class="hero">
+    <img class="hero-bg" src="./assets/hero-green-bmw-valeted-west-london-1440.webp" alt="Valeted Green BMW in West London" />
+    <div class="hero-grad"></div>
+    <div class="hero-inner">
+      <div class="eyebrow">🌿 West London · Fully Mobile · 100% Eco-Friendly · Est. 2019</div>
+      <h1>Instant Price Quote &amp; <em>24/7 Mobile Booking</em> for West London Drivers</h1>
+      <p>Select your vehicle size and Ecoverde package below for an immediate transparent estimate—then lock in your home or workplace slot on WhatsApp in 15 seconds.</p>
 
-    <div class="grid-2">
-      <!-- Left: Interactive Price & Slot Calculator -->
-      <div class="card">
-        <div class="card-title">
-          <span id="calc-heading">⚡ Instant Price & Slot Estimator</span>
-          <span class="speed-tag">0.2s Live Quote</span>
+      <div class="trust-strip">
+        <div class="trust-stars">
+          <span class="stars-gold">★★★★★</span>
+          <span>5.0 from 600+ Five-Star Reviews</span>
         </div>
-        <div class="card-sub" id="calc-sub">Select your option below to calculate your tailored estimate and reserve via WhatsApp.</div>
+        <div class="trust-div"></div>
+        <div class="trust-logos">
+          <img src="./assets/checkatrade-approved-member.webp" alt="Checkatrade Approved" />
+          <img src="./assets/west-london-chambers-of-commerce-member.webp" alt="West London Chambers of Commerce" />
+          <span class="insured-pill">🛡️ £1m Public Liability Insured</span>
+        </div>
+      </div>
+    </div>
+  </section>
 
-        <div class="step-label" id="step1-lbl">1. Select Category / Option</div>
-        <div class="tier-row" id="tier-row"></div>
+  <main class="main" id="quote">
+    <div class="grid">
+      <!-- Left: Brand-Matched Ecoverde Calculator -->
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">⚡ Instant Valet &amp; Detailing Estimator</div>
+          <span class="badge-eco">7 Days a Week · We Come to You</span>
+        </div>
+        <div class="card-sub">Transparent estimate tailored to your vehicle size—pre-fills a complete booking straight to Ecoverde WhatsApp.</div>
 
-        <div class="step-label" id="step2-lbl">2. Choose Package / Treatment</div>
-        <div class="svc-list" id="svc-list"></div>
+        <div class="step-lbl">1. Choose Your Vehicle Size</div>
+        <div class="size-grid" id="size-grid"></div>
 
-        <div class="step-label" id="step3-lbl">3. Preferred Day & Area / Note</div>
-        <div class="input-row">
+        <div class="step-lbl">2. Select Your Ecoverde Service</div>
+        <div class="svc-grid" id="svc-grid"></div>
+
+        <div class="step-lbl">3. Preferred Slot &amp; West London Postcode</div>
+        <div class="form-row">
           <select id="slot-day">
-            <option value="Today / ASAP">Today / Next Available Slot</option>
-            <option value="Tomorrow Morning">Tomorrow Morning</option>
-            <option value="Tomorrow Afternoon">Tomorrow Afternoon</option>
+            <option value="Next Available Slot">Next Available Slot</option>
+            <option value="Tomorrow Morning (8am–12pm)">Tomorrow Morning (8am–12pm)</option>
+            <option value="Tomorrow Afternoon (12pm–5pm)">Tomorrow Afternoon (12pm–5pm)</option>
             <option value="This Weekend">This Weekend</option>
           </select>
-          <input type="text" id="client-note" placeholder="Model / Postcode / Note (optional)" />
+          <input type="text" id="postcode" placeholder="Postcode & Car Model (e.g. W10, BMW X5)" />
         </div>
 
-        <div class="quote-box">
+        <div class="summary-bar">
           <div>
-            <div class="quote-total-lbl" id="est-lbl">Estimated Package Total</div>
-            <div class="quote-total-val" id="est-val">—</div>
+            <div class="sum-lbl">Estimated Ecoverde Total</div>
+            <div class="sum-val" id="est-price">£95</div>
           </div>
-          <div style="text-align:right;font-size:12px;color:var(--muted);">
-            <div id="dur-val">⏱ 2–3 hrs</div>
-            <div id="no-prepay">No upfront card charge to inquire</div>
+          <div class="sum-meta">
+            <div id="est-dur">⏱ 2.5–3 hrs at your door</div>
+            <div style="opacity:0.85;">Biodegradable products · No prepayment</div>
           </div>
         </div>
 
-        <a id="wa-book-btn" class="wa-cta" href="#" target="_blank" rel="noopener">
-          💬 Confirm Priority Slot on WhatsApp →
+        <a id="wa-cta" class="wa-btn" href="#" target="_blank" rel="noopener">
+          💬 Book This Slot on WhatsApp (07495 400369) →
         </a>
       </div>
 
-      <!-- Right: 24/7 AI Receptionist -->
+      <!-- Right: Ecoverde 24/7 AI Concierge -->
       <div class="card">
-        <div class="card-title">
-          <span id="ai-heading">🤖 24/7 AI Concierge</span>
-          <span class="speed-tag">Online 24/7</span>
+        <div class="card-head">
+          <div class="card-title">🌿 Ecoverde 24/7 AI Advisor</div>
+          <span class="badge-eco">● Online Now</span>
         </div>
-        <div class="card-sub" id="ai-sub">Answers client questions at 2 AM and captures ready-to-book WhatsApp leads automatically.</div>
+        <div class="card-sub">Answers West London drivers at night &amp; weekends—turning website visitors into qualified WhatsApp leads automatically.</div>
 
-        <div class="chat-log" id="chat-log"></div>
+        <div class="chat-box" id="chat-box"></div>
         <div class="chips" id="faq-chips"></div>
         <form class="chat-form" id="chat-form">
-          <input type="text" id="chat-input" placeholder="Ask about pricing, location, availability..." />
-          <button type="submit" class="chat-send" id="chat-send-btn">Ask</button>
+          <input type="text" id="chat-in" placeholder="Ask about areas, water/power, ceramic, insurance..." />
+          <button type="submit" class="chat-go">Ask</button>
         </form>
       </div>
     </div>
 
-    <footer>
-      <div><strong id="foot-name">Business</strong> • <span id="foot-addr"></span></div>
-      <div>Direct WhatsApp Dispatch: <strong id="foot-phone"></strong></div>
-    </footer>
-  </div>
+    <div class="areas-bar">
+      <strong>📍 Fully Mobile Service Across West London — Home or Workplace (7 Days a Week)</strong>
+      <span>Serving busy professionals, families and luxury car owners since 2019 across:</span>
+      <div class="area-tags">
+        <span class="area-tag">Ladbroke Grove (W10)</span>
+        <span class="area-tag">Chelsea</span>
+        <span class="area-tag">Kensington</span>
+        <span class="area-tag">Notting Hill</span>
+        <span class="area-tag">Chiswick</span>
+        <span class="area-tag">Fulham</span>
+        <span class="area-tag">Richmond</span>
+        <span class="area-tag">Holland Park</span>
+        <span class="area-tag">St John's Wood</span>
+        <span class="area-tag">Hammersmith</span>
+        <span class="area-tag">Brentford (TW8)</span>
+        <span class="area-tag">Ealing</span>
+        <span class="area-tag">Wimbledon</span>
+        <span class="area-tag">Battersea</span>
+      </div>
+    </div>
+  </main>
 
   <script>
-    const DATA = {"slug":"ecoverde","region":"uk","hot":false,"lang":"en","name":"Ecoverde Valeting & Detailing","tagline":"Eco-Friendly Mobile Car Valeting, Detailing & Restoration Across West London — 7 Days a Week","city":"West London, UK","address":"Fully Mobile Across Chelsea, Kensington, Notting Hill, Chiswick, Fulham, Richmond & W10–TW8","whatsapp":"447495400369","phoneDisplay":"07495 400369","currentSite":"https://ecoverdevaleting.co.uk","niche":"auto","currency":"£","currencyPos":"prefix","accent":"#22c55e","rating":"5.0","reviewsCount":"600+ (Google · Checkatrade · Bark)","auditAr":"✅ هذا الكليون اللي جاوبك توّا في لندن! رابطو الخاص: https://ecoverde-booking.surge.sh","auditHookEn":"I looked at ecoverdevaleting.co.uk—amazing 5.0★ (600+ reviews) West London brand, but visitors currently have no instant vehicle-size price calculator or 24/7 AI booking widget.","uspBullets":["5.0★ Rated (600+ Verified Reviews on Google, Checkatrade & Bark) · Est. 2019","Fully Insured (£1m Public Liability & Treatment Risk Cover) · 100% Biodegradable","We Come to You 7 Days a Week — Home or Office Across West London"],"tiers":[{"label":"Hatchback / Coupe","mult":1},{"label":"Saloon / Crossover","mult":1.15},{"label":"Range Rover / Large SUV / Supercar","mult":1.35}],"services":[{"name":"Full Interior & Exterior Deep Valet","basePrice":95,"duration":"2.5–3 hrs","desc":"Snow-foam hand wash, steam sanitization, upholstery shampoo & biodegradable protective finish."},{"name":"Lease Return / Pre-Sale Restoration Valet","basePrice":165,"duration":"3.5–4 hrs","desc":"Inspection-ready full cabin deep clean, stain/odour removal & exterior gloss revival."},{"name":"Paint Correction & Ceramic Coating","basePrice":360,"duration":"5–6 hrs","desc":"Machine swirl removal & showroom hydrophobic ceramic shield for lasting paint protection."},{"name":"Mobile Alloy Wheel Refurb / Bumper Scuff Repair","basePrice":140,"duration":"2–3 hrs","desc":"On-site smart cosmetic repair for kerbed alloys, bumper scuffs & panel scratches."}],"faq":[{"q":"Which West London areas do you cover?","a":"Chelsea, Kensington, Notting Hill, Paddington, Chiswick, Fulham, Richmond, Hammersmith, Ealing, Wimbledon & W10–TW8."},{"q":"Are you insured for luxury & supercar detailing?","a":"Yes—established in 2019 with full £1m Public Liability & Treatment Risk insurance."}]};
-    const isFr = DATA.lang === "fr";
-    document.documentElement.lang = isFr ? "fr" : "en";
-    document.documentElement.style.setProperty("--accent", DATA.accent || "#10b981");
-    document.title = `${DATA.name} — ${isFr ? "Devis Instantané & Réservation" : "Instant Quote & Priority Booking"}`;
+    const SIZES = [
+      { label: "Small / Coupe", sub: "Mini, Golf, 911", mult: 1.0 },
+      { label: "Saloon / Estate", sub: "BMW 3/5, C-Class", mult: 1.15 },
+      { label: "SUV / 4x4 / Supercar", sub: "Range Rover, X5, Urus", mult: 1.35 }
+    ];
 
-    if (isFr) {
-      document.getElementById("ribbon").innerHTML = `✨ Aperçu Interactif (Devis Instantané & Assistant IA 24/7) conçu pour <strong>${DATA.name}</strong>`;
-      document.getElementById("hero-sub").textContent = "Obtenez une estimation immédiate en 15 secondes et réservez votre créneau prioritaire directement sur WhatsApp — sans attente.";
-      document.getElementById("calc-heading").textContent = "⚡ Simulateur de Tarif & Créneau";
-      document.getElementById("calc-sub").textContent = "Sélectionnez votre formule ci-dessous pour calculer votre tarif et confirmer sur WhatsApp.";
-      document.getElementById("step1-lbl").textContent = "1. Choisissez votre catégorie";
-      document.getElementById("step2-lbl").textContent = "2. Choisissez la prestation";
-      document.getElementById("step3-lbl").textContent = "3. Créneau souhaité & Précisions";
-      document.getElementById("slot-day").innerHTML = `
-        <option value="Aujourd'hui / Dès que possible">Aujourd'hui / Prochain créneau</option>
-        <option value="Demain Matin">Demain Matin</option>
-        <option value="Demain Après-midi">Demain Après-midi</option>
-        <option value="Ce Week-end">Ce Week-end</option>`;
-      document.getElementById("client-note").placeholder = "Modèle / Quartier / Note (optionnel)";
-      document.getElementById("est-lbl").textContent = "Estimation Tarifaire";
-      document.getElementById("no-prepay").textContent = "Réservation rapide sans prépaiement";
-      document.getElementById("wa-book-btn").textContent = "💬 Confirmer mon créneau sur WhatsApp →";
-      document.getElementById("ai-heading").textContent = "🤖 Réceptionniste IA 24h/24";
-      document.getElementById("ai-sub").textContent = "Répond instantanément aux clients jour et nuit et qualifie vos rendez-vous WhatsApp.";
-      document.getElementById("chat-input").placeholder = "Posez une question (tarifs, adresse, horaires)...";
-      document.getElementById("chat-send-btn").textContent = "Envoyer";
-    } else {
-      document.getElementById("rib-name").textContent = DATA.name;
-    }
+    const SERVICES = [
+      {
+        name: "Full Interior & Exterior Deep Valet",
+        base: 95,
+        dur: "2.5–3 hrs",
+        img: "./assets/menu-valeting-clean-car-interior.webp",
+        desc: "Safe snow-foam hand wash, steam clean, wet-vac shampoo & eco-protective wax finish."
+      },
+      {
+        name: "Lease Return / Pre-Sale Full Valet",
+        base: 165,
+        dur: "3.5–4 hrs",
+        img: "./assets/menu-valeting-clean-car-interior.webp",
+        desc: "Inspection-ready deep cabin restoration, odour/mould removal & showroom exterior polish."
+      },
+      {
+        name: "Paint Correction & Ceramic Coating",
+        base: 360,
+        dur: "5–6 hrs",
+        img: "./assets/menu-car-detailing-machine-polish.webp",
+        desc: "Machine swirl & scratch removal + multi-year hydrophobic ceramic shield."
+      },
+      {
+        name: "Alloy Wheel Refurb & Bumper Scuff Repair",
+        base: 140,
+        dur: "2–3 hrs",
+        img: "./assets/menu-alloy-wheel-restoration.webp",
+        desc: "Mobile cosmetic restoration for kerbed alloy wheels, bumper scuffs & panel scratches."
+      }
+    ];
 
-    document.getElementById("brand-title").textContent = DATA.name;
-    document.getElementById("brand-rating").textContent = DATA.rating || "4.9";
-    document.getElementById("brand-reviews").textContent = DATA.reviewsCount || "120+";
-    document.getElementById("brand-address").textContent = DATA.address || DATA.city;
-    document.getElementById("brand-tagline").textContent = DATA.tagline;
-    document.getElementById("foot-name").textContent = DATA.name;
-    document.getElementById("foot-addr").textContent = DATA.city;
-    document.getElementById("foot-phone").textContent = DATA.phoneDisplay || ("+" + DATA.whatsapp);
+    const FAQS = [
+      { q: "Do you cover Chelsea, Kensington & Chiswick?", a: "Yes! Ecoverde is fully mobile 7 days a week across Chelsea, Kensington, Notting Hill, Chiswick, Fulham, Richmond, Ladbroke Grove (W10), Brentford (TW8), Ealing, Hammersmith & Wimbledon." },
+      { q: "Are you insured for luxury cars & supercars?", a: "100%—we carry full £1m Public Liability & Treatment Risk insurance (est. 2019) with 600+ five-star reviews across Google, Checkatrade & Bark." },
+      { q: "What eco-friendly products do you use?", a: "We use biodegradable, pH-neutral formulas kinder to fine Nappa leather, Alcantara, convertible soft-tops, matte paintwork, and the environment." },
+      { q: "Can you remove mould or tough odours?", a: "Yes! Our Steam Cleaning & Mould/Odour Removal treatment sanitizes carpets, upholstery, and vents deeply right on your driveway." }
+    ];
 
-    const uspEl = document.getElementById("usp-list");
-    (DATA.uspBullets || []).forEach(b => {
-      const d = document.createElement("div");
-      d.className = "usp-item";
-      d.innerHTML = `<span class="usp-check">✓</span> <span>${b}</span>`;
-      uspEl.appendChild(d);
-    });
+    let selSize = 0, selSvc = 0;
 
-    let selectedTier = 0;
-    let selectedSvc = 0;
-
-    function fmtPrice(val) {
-      const rounded = Math.round(val);
-      const formatted = rounded.toLocaleString();
-      return DATA.currencyPos === "suffix" ? `${formatted} ${DATA.currency}` : `${DATA.currency}${formatted}`;
-    }
-
-    function renderCalculator() {
-      const tierRow = document.getElementById("tier-row");
-      tierRow.innerHTML = "";
-      DATA.tiers.forEach((t, idx) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "tier-btn" + (idx === selectedTier ? " active" : "");
-        btn.textContent = t.label;
-        btn.onclick = () => { selectedTier = idx; renderCalculator(); };
-        tierRow.appendChild(btn);
+    function render() {
+      const sg = document.getElementById("size-grid");
+      sg.innerHTML = "";
+      SIZES.forEach((s, i) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "size-btn" + (i === selSize ? " active" : "");
+        b.innerHTML = `${s.label}<small>${s.sub}</small>`;
+        b.onclick = () => { selSize = i; render(); };
+        sg.appendChild(b);
       });
 
-      const svcList = document.getElementById("svc-list");
-      svcList.innerHTML = "";
-      const mult = DATA.tiers[selectedTier].mult;
-      DATA.services.forEach((s, idx) => {
-        const p = fmtPrice(s.basePrice * mult);
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "svc-btn" + (idx === selectedSvc ? " active" : "");
-        btn.innerHTML = `
-          <div class="svc-top">
-            <span class="svc-name">${s.name}</span>
-            <span class="svc-price">${p}</span>
+      const vg = document.getElementById("svc-grid");
+      vg.innerHTML = "";
+      const mult = SIZES[selSize].mult;
+      SERVICES.forEach((sv, i) => {
+        const price = Math.round(sv.base * mult);
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "svc-card" + (i === selSvc ? " active" : "");
+        b.innerHTML = `
+          <img class="svc-thumb" src="${sv.img}" alt="${sv.name}" />
+          <div>
+            <div class="svc-top">
+              <span class="svc-name">${sv.name}</span>
+              <span class="svc-price">£${price}</span>
+            </div>
+            <div class="svc-desc">${sv.desc} · <strong>${sv.dur}</strong></div>
           </div>
-          <div class="svc-desc">${s.desc} • ⏱ ${s.duration}</div>
         `;
-        btn.onclick = () => { selectedSvc = idx; renderCalculator(); };
-        svcList.appendChild(btn);
+        b.onclick = () => { selSvc = i; render(); };
+        vg.appendChild(b);
       });
-
-      updateSummary();
+      updateQuote();
     }
 
-    function updateSummary() {
-      const tier = DATA.tiers[selectedTier];
-      const svc = DATA.services[selectedSvc];
-      const priceStr = fmtPrice(svc.basePrice * tier.mult);
-      document.getElementById("est-val").textContent = priceStr;
-      document.getElementById("dur-val").textContent = "⏱ " + svc.duration;
+    function updateQuote() {
+      const sz = SIZES[selSize];
+      const sv = SERVICES[selSvc];
+      const price = Math.round(sv.base * sz.mult);
+      document.getElementById("est-price").textContent = "£" + price;
+      document.getElementById("est-dur").textContent = "⏱ " + sv.dur + " at your home or workplace";
 
       const day = document.getElementById("slot-day").value;
-      const note = document.getElementById("client-note").value.trim();
-      const msg = isFr
-        ? `Bonjour ${DATA.name}, je souhaite réserver un créneau :\n• Prestation : ${svc.name}\n• Option : ${tier.label}\n• Estimation : ${priceStr}\n• Créneau : ${day}${note ? "\n• Précision : " + note : ""}`
-        : `Hi ${DATA.name}, I'd like to book a priority slot:\n• Package: ${svc.name}\n• Option: ${tier.label}\n• Estimated Quote: ${priceStr}\n• Preferred Time: ${day}${note ? "\n• Details: " + note : ""}`;
-      const cleanWa = (DATA.whatsapp || "").replace(/[^0-9]/g, "");
-      document.getElementById("wa-book-btn").href = `https://wa.me/${cleanWa}?text=${encodeURIComponent(msg)}`;
+      const pc = document.getElementById("postcode").value.trim();
+      const text = `Hi Ecoverde team, I'd like to book a mobile slot:\n• Service: ${sv.name}\n• Vehicle Size: ${sz.label}\n• Estimated Quote: £${price}\n• Preferred Time: ${day}${pc ? "\n• Postcode / Car: " + pc : ""}`;
+      document.getElementById("wa-cta").href = `https://wa.me/447495400369?text=${encodeURIComponent(text)}`;
     }
 
-    document.getElementById("slot-day").onchange = updateSummary;
-    document.getElementById("client-note").oninput = updateSummary;
+    document.getElementById("slot-day").onchange = updateQuote;
+    document.getElementById("postcode").oninput = updateQuote;
 
-    // AI Concierge Logic
-    const chatLog = document.getElementById("chat-log");
-    function addMsg(text, who) {
-      const m = document.createElement("div");
-      m.className = "msg " + who;
-      m.textContent = text;
-      chatLog.appendChild(m);
-      chatLog.scrollTop = chatLog.scrollHeight;
+    const chatBox = document.getElementById("chat-box");
+    function pushMsg(txt, who) {
+      const d = document.createElement("div");
+      d.className = "bubble " + who;
+      d.textContent = txt;
+      chatBox.appendChild(d);
+      chatBox.scrollTop = chatBox.scrollHeight;
     }
+    pushMsg("Hi! I'm Ecoverde's 24/7 West London assistant 🌿 Ask me about packages, eco-friendly care, postcodes, ceramic coating or insurance—or pick a quick question below!", "bot");
 
-    addMsg(
-      isFr
-        ? `Bonjour ! Je suis l'assistant IA 24/7 de ${DATA.name} (${DATA.city}). Posez-moi une question sur nos tarifs, prestations ou disponibilités !`
-        : `Welcome to ${DATA.name} (${DATA.city})! Ask me anything about our packages, pricing, location, or same-week availability.`,
-      "bot"
-    );
-
-    const chipsEl = document.getElementById("faq-chips");
-    (DATA.faq || []).forEach(item => {
+    const chips = document.getElementById("faq-chips");
+    FAQS.forEach(f => {
       const c = document.createElement("button");
       c.type = "button";
       c.className = "chip";
-      c.textContent = item.q;
+      c.textContent = f.q;
       c.onclick = () => {
-        addMsg(item.q, "user");
-        setTimeout(() => addMsg(item.a, "bot"), 260);
+        pushMsg(f.q, "user");
+        setTimeout(() => pushMsg(f.a, "bot"), 240);
       };
-      chipsEl.appendChild(c);
+      chips.appendChild(c);
     });
 
-    document.getElementById("chat-form").onsubmit = (e) => {
+    document.getElementById("chat-form").onsubmit = e => {
       e.preventDefault();
-      const inp = document.getElementById("chat-input");
+      const inp = document.getElementById("chat-in");
       const q = inp.value.trim();
       if (!q) return;
       inp.value = "";
-      addMsg(q, "user");
+      pushMsg(q, "user");
       const ql = q.toLowerCase();
-      let reply = "";
-      const matchFaq = (DATA.faq || []).find(f => ql.split(" ").some(w => w.length > 3 && f.q.toLowerCase().includes(w)));
-      if (matchFaq) {
-        reply = matchFaq.a;
-      } else if (ql.includes("price") || ql.includes("cost") || ql.includes("how much") || ql.includes("tarif") || ql.includes("prix")) {
-        const s0 = DATA.services[0];
-        reply = isFr
-          ? `Nos prestations commencent à partir de ${fmtPrice(s0.basePrice)} (${s0.name}). Sélectionnez votre option dans le simulateur à gauche pour voir le tarif exact et réserver sur WhatsApp !`
-          : `Our packages start from ${fmtPrice(s0.basePrice)} for ${s0.name}. Use the instant calculator on this page to see exact pricing for your option and lock in a slot on WhatsApp!`;
-      } else if (ql.includes("where") || ql.includes("location") || ql.includes("address") || ql.includes("area") || ql.includes("adresse") || ql.includes("où")) {
-        reply = isFr
-          ? `Nous intervenons à : ${DATA.address || DATA.city}. Réservez votre créneau en 1 clic via le bouton WhatsApp !`
-          : `Location / Coverage: ${DATA.address || DATA.city}. You can confirm your preferred time slot in one tap via the WhatsApp button!`;
-      } else {
-        reply = isFr
-          ? `Merci ! Chez ${DATA.name}, notre équipe vous répond directement sur WhatsApp (${DATA.phoneDisplay || "+" + DATA.whatsapp}) avec votre devis pré-rempli. Cliquez sur le bouton vert pour confirmer votre créneau !`
-          : `Great question! At ${DATA.name}, you can select your package in the calculator and tap "Confirm Priority Slot on WhatsApp" (${DATA.phoneDisplay || "+" + DATA.whatsapp}) for immediate priority confirmation.`;
-      }
-      setTimeout(() => addMsg(reply, "bot"), 320);
+      let ans = "Great question! Select your vehicle size & package on the left and tap the green WhatsApp button (07495 400369)—the Ecoverde team confirms West London slots rapidly 7 days a week.";
+      const found = FAQS.find(f => ql.split(" ").some(w => w.length > 3 && f.q.toLowerCase().includes(w)));
+      if (found) ans = found.a;
+      else if (ql.includes("price") || ql.includes("cost") || ql.includes("much")) ans = "Full Deep Valets start from £95, Lease Return Valets from £165, Alloy/Scuff Repair from £140, and Paint Correction & Ceramic Coating from £360—tap your car size on the left for your exact estimate!";
+      setTimeout(() => pushMsg(ans, "bot"), 260);
     };
 
-    renderCalculator();
+    render();
   </script>
 </body>
 </html>
