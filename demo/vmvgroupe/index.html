@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interactive Booking & Instant Quote Preview</title>
+  <style>
+    :root {
+      --bg: #070a12;
+      --card: rgba(17, 24, 39, 0.82);
+      --border: rgba(255, 255, 255, 0.09);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #10b981;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; }
+    body {
+      background: radial-gradient(circle at top right, rgba(16,185,129,0.13), transparent 45%),
+                  radial-gradient(circle at bottom left, rgba(56,189,248,0.08), transparent 45%),
+                  var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+      padding-bottom: 90px;
+    }
+    .preview-ribbon {
+      background: linear-gradient(90deg, rgba(16,185,129,0.18), rgba(56,189,248,0.18));
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+      padding: 8px 14px;
+      font-size: 12px;
+      color: #cbd5e1;
+      letter-spacing: 0.2px;
+    }
+    .preview-ribbon strong { color: #fff; }
+    .container { max-width: 980px; margin: 0 auto; padding: 20px 16px; }
+    header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 12px 0 24px; border-bottom: 1px solid var(--border); gap: 12px; flex-wrap: wrap;
+    }
+    .brand-name { font-size: 21px; font-weight: 800; letter-spacing: -0.4px; display: flex; align-items: center; gap: 9px; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px var(--accent); display: inline-block; }
+    .rating-pill {
+      background: rgba(255,255,255,0.06); border: 1px solid var(--border);
+      padding: 6px 12px; border-radius: 999px; font-size: 13px; color: #fde68a; font-weight: 600;
+    }
+    .hero { padding: 34px 0 26px; }
+    .city-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(255,255,255,0.05); border: 1px solid var(--border);
+      padding: 5px 12px; border-radius: 999px; font-size: 12.5px; color: var(--muted); margin-bottom: 14px;
+    }
+    h1 { font-size: clamp(26px, 5vw, 42px); line-height: 1.15; font-weight: 850; letter-spacing: -0.8px; margin-bottom: 14px; }
+    .sub { color: var(--muted); font-size: 15.5px; max-width: 680px; margin-bottom: 20px; }
+    .usp-list { display: grid; gap: 8px; margin-bottom: 24px; }
+    .usp-item {
+      display: flex; align-items: center; gap: 9px; font-size: 14px; color: #e2e8f0;
+      background: rgba(255,255,255,0.03); border: 1px solid var(--border); padding: 9px 13px; border-radius: 10px;
+    }
+    .usp-check { color: var(--accent); font-weight: 800; }
+
+    .grid-2 { display: grid; grid-template-columns: 1.25fr 0.95fr; gap: 20px; align-items: start; }
+    @media (max-width: 820px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--card); backdrop-filter: blur(14px);
+      border: 1px solid var(--border); border-radius: 18px; padding: 22px;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.4);
+    }
+    .card-title { font-size: 18px; font-weight: 750; margin-bottom: 4px; display: flex; align-items: center; justify-content: space-between; }
+    .card-sub { font-size: 13px; color: var(--muted); margin-bottom: 18px; }
+    .speed-tag { font-size: 11px; padding: 3px 8px; border-radius: 99px; background: rgba(16,185,129,0.16); color: #34d399; font-weight: 600; }
+
+    .step-label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.7px; color: var(--muted); font-weight: 700; margin: 14px 0 8px; }
+    .tier-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    @media (max-width: 480px) { .tier-row { grid-template-columns: 1fr; } }
+    .tier-btn {
+      background: rgba(255,255,255,0.04); border: 1px solid var(--border); color: var(--text);
+      padding: 11px 10px; border-radius: 11px; cursor: pointer; font-size: 13px; font-weight: 600;
+      transition: all 0.16s ease; text-align: center;
+    }
+    .tier-btn.active {
+      border-color: var(--accent); background: rgba(255,255,255,0.09);
+      box-shadow: 0 0 0 1px var(--accent) inset;
+    }
+
+    .svc-list { display: grid; gap: 10px; }
+    .svc-btn {
+      background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 12px;
+      padding: 13px 14px; text-align: left; color: var(--text); cursor: pointer; transition: all 0.16s ease;
+    }
+    .svc-btn.active { border-color: var(--accent); background: rgba(255,255,255,0.08); box-shadow: 0 0 0 1px var(--accent) inset; }
+    .svc-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .svc-name { font-weight: 700; font-size: 14.5px; }
+    .svc-price { font-weight: 800; color: var(--accent); font-size: 15px; white-space: nowrap; }
+    .svc-desc { font-size: 12.5px; color: var(--muted); }
+
+    .input-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 6px; }
+    @media (max-width: 500px) { .input-row { grid-template-columns: 1fr; } }
+    input, select {
+      width: 100%; background: rgba(0,0,0,0.35); border: 1px solid var(--border);
+      color: #fff; padding: 11px 12px; border-radius: 10px; font-size: 13.5px; outline: none;
+    }
+    input:focus, select:focus { border-color: var(--accent); }
+
+    .quote-box {
+      margin-top: 18px; padding: 16px; border-radius: 14px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+      border: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+    }
+    .quote-total-lbl { font-size: 12px; color: var(--muted); }
+    .quote-total-val { font-size: 26px; font-weight: 850; color: #fff; letter-spacing: -0.5px; }
+    .wa-cta {
+      width: 100%; margin-top: 14px; padding: 15px 18px; border-radius: 12px; border: none;
+      background: var(--accent); color: #04130d; font-weight: 800; font-size: 15px;
+      cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;
+      text-decoration: none; transition: transform 0.14s ease, opacity 0.14s ease;
+    }
+    .wa-cta:hover { opacity: 0.94; transform: translateY(-1px); }
+
+    /* AI Concierge Card */
+    .chat-log {
+      background: rgba(0,0,0,0.32); border: 1px solid var(--border); border-radius: 13px;
+      padding: 13px; height: 260px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px;
+      margin-bottom: 12px;
+    }
+    .msg { max-width: 88%; padding: 10px 13px; border-radius: 12px; font-size: 13.5px; line-height: 1.45; }
+    .msg.bot { background: rgba(255,255,255,0.07); align-self: flex-start; border-bottom-left-radius: 3px; }
+    .msg.user { background: var(--accent); color: #05160f; font-weight: 600; align-self: flex-end; border-bottom-right-radius: 3px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .chip {
+      background: rgba(255,255,255,0.05); border: 1px solid var(--border); color: #cbd5e1;
+      padding: 6px 10px; border-radius: 999px; font-size: 12px; cursor: pointer;
+    }
+    .chip:hover { border-color: var(--accent); color: #fff; }
+    .chat-form { display: flex; gap: 8px; }
+    .chat-send {
+      background: rgba(255,255,255,0.12); border: 1px solid var(--border); color: #fff;
+      padding: 0 16px; border-radius: 10px; font-weight: 700; cursor: pointer;
+    }
+    footer {
+      margin-top: 34px; padding-top: 18px; border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 12.5px; color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="preview-ribbon" id="ribbon">
+    ✨ Interactive Instant-Quote & 24/7 AI Concierge Preview Crafted for <strong id="rib-name">Your Business</strong>
+  </div>
+
+  <div class="container">
+    <header>
+      <div class="brand-name"><span class="dot"></span> <span id="brand-title">Loading...</span></div>
+      <div class="rating-pill">★ <span id="brand-rating">4.9</span> (<span id="brand-reviews">120+</span> Verified Reviews)</div>
+    </header>
+
+    <section class="hero">
+      <div class="city-badge">📍 <span id="brand-address">Location</span></div>
+      <h1 id="brand-tagline">Instant Quote & Priority Slot Booking</h1>
+      <p class="sub" id="hero-sub">Get an instant transparent estimate in 15 seconds and lock in your preferred appointment directly on WhatsApp—no waiting for callbacks.</p>
+      <div class="usp-list" id="usp-list"></div>
+    </section>
+
+    <div class="grid-2">
+      <!-- Left: Interactive Price & Slot Calculator -->
+      <div class="card">
+        <div class="card-title">
+          <span id="calc-heading">⚡ Instant Price & Slot Estimator</span>
+          <span class="speed-tag">0.2s Live Quote</span>
+        </div>
+        <div class="card-sub" id="calc-sub">Select your option below to calculate your tailored estimate and reserve via WhatsApp.</div>
+
+        <div class="step-label" id="step1-lbl">1. Select Category / Option</div>
+        <div class="tier-row" id="tier-row"></div>
+
+        <div class="step-label" id="step2-lbl">2. Choose Package / Treatment</div>
+        <div class="svc-list" id="svc-list"></div>
+
+        <div class="step-label" id="step3-lbl">3. Preferred Day & Area / Note</div>
+        <div class="input-row">
+          <select id="slot-day">
+            <option value="Today / ASAP">Today / Next Available Slot</option>
+            <option value="Tomorrow Morning">Tomorrow Morning</option>
+            <option value="Tomorrow Afternoon">Tomorrow Afternoon</option>
+            <option value="This Weekend">This Weekend</option>
+          </select>
+          <input type="text" id="client-note" placeholder="Model / Postcode / Note (optional)" />
+        </div>
+
+        <div class="quote-box">
+          <div>
+            <div class="quote-total-lbl" id="est-lbl">Estimated Package Total</div>
+            <div class="quote-total-val" id="est-val">—</div>
+          </div>
+          <div style="text-align:right;font-size:12px;color:var(--muted);">
+            <div id="dur-val">⏱ 2–3 hrs</div>
+            <div id="no-prepay">No upfront card charge to inquire</div>
+          </div>
+        </div>
+
+        <a id="wa-book-btn" class="wa-cta" href="#" target="_blank" rel="noopener">
+          💬 Confirm Priority Slot on WhatsApp →
+        </a>
+      </div>
+
+      <!-- Right: 24/7 AI Receptionist -->
+      <div class="card">
+        <div class="card-title">
+          <span id="ai-heading">🤖 24/7 AI Concierge</span>
+          <span class="speed-tag">Online 24/7</span>
+        </div>
+        <div class="card-sub" id="ai-sub">Answers client questions at 2 AM and captures ready-to-book WhatsApp leads automatically.</div>
+
+        <div class="chat-log" id="chat-log"></div>
+        <div class="chips" id="faq-chips"></div>
+        <form class="chat-form" id="chat-form">
+          <input type="text" id="chat-input" placeholder="Ask about pricing, location, availability..." />
+          <button type="submit" class="chat-send" id="chat-send-btn">Ask</button>
+        </form>
+      </div>
+    </div>
+
+    <footer>
+      <div><strong id="foot-name">Business</strong> • <span id="foot-addr"></span></div>
+      <div>Direct WhatsApp Dispatch: <strong id="foot-phone"></strong></div>
+    </footer>
+  </div>
+
+  <script>
+    const DATA = {"slug":"vmvgroupe","region":"fr","hot":true,"lang":"fr","name":"VMV Groupe Riviera","tagline":"Detailing Automobile à Domicile & Céramique — Cannes, Nice, Monaco & Saint-Tropez","city":"Cannes / Nice / Monaco","address":"Intervention à Domicile — Nice, Cannes, Monaco & Côte d'Azur","whatsapp":"33759464456","phoneDisplay":"07 59 46 44 56","currentSite":"https://vmvdetail.fr","niche":"auto","currency":"€","currencyPos":"suffix","accent":"#f59e0b","rating":"5.0","reviewsCount":"130+","auditAr":"🇫🇷 بالفرنسي في كان وموناكو وسان تروبيز (كليونات سوبركارز ويخوت!) وما عندهمش حاسبة أسعار ولا مساعد AI 24/7.","auditHookEn":"Bonjour l'équipe VMV Groupe 👋 Super positionnement sur Cannes/Nice/Monaco, mais vos visiteurs sur vmvdetail.fr n'ont pas encore de simulateur de tarif instantané ni d'assistant IA 24h/24 relié à votre WhatsApp.","uspBullets":["Intervention VIP à Domicile : Cannes, Nice, Monaco & Saint-Tropez","Devis Instantané selon votre Véhicule & Protection Céramique 1 à 5 Ans","Réservation Prioritaire Directe sur WhatsApp (07 59 46 44 56)"],"tiers":[{"label":"Coupé / Citadine","mult":1},{"label":"Berline / Cabriolet","mult":1.15},{"label":"SUV / Supercar","mult":1.35}],"services":[{"name":"Lavage Prestige & Soin Intérieur Complet","basePrice":140,"duration":"2h30","desc":"Lavage sans micro-rayures, pressing vapeur habitacle, cuirs & cire brillante."},{"name":"Polissage Lustrage & Protection 1–2 Ans","basePrice":390,"duration":"1 Journée","desc":"Décontamination, polissage machine & scellant céramique haute brillance."},{"name":"Traitement Céramique Intégral 5 Ans","basePrice":890,"duration":"2 Jours","desc":"Correction carrosserie + bouclier céramique carrosserie, jantes & vitres."}],"faq":[{"q":"Intervenez-vous directement à Monaco, Cannes et Saint-Tropez ?","a":"Oui ! VMV Groupe intervient à domicile ou en atelier sur toute la Côte d'Azur (Nice, Cannes, Monaco, Saint-Tropez)."},{"q":"Comment bloquer un créneau rapidement ?","a":"Sélectionnez votre gabarit et formule ci-dessus puis cliquez sur le bouton vert WhatsApp !"}]};
+    const isFr = DATA.lang === "fr";
+    document.documentElement.lang = isFr ? "fr" : "en";
+    document.documentElement.style.setProperty("--accent", DATA.accent || "#10b981");
+    document.title = `${DATA.name} — ${isFr ? "Devis Instantané & Réservation" : "Instant Quote & Priority Booking"}`;
+
+    if (isFr) {
+      document.getElementById("ribbon").innerHTML = `✨ Aperçu Interactif (Devis Instantané & Assistant IA 24/7) conçu pour <strong>${DATA.name}</strong>`;
+      document.getElementById("hero-sub").textContent = "Obtenez une estimation immédiate en 15 secondes et réservez votre créneau prioritaire directement sur WhatsApp — sans attente.";
+      document.getElementById("calc-heading").textContent = "⚡ Simulateur de Tarif & Créneau";
+      document.getElementById("calc-sub").textContent = "Sélectionnez votre formule ci-dessous pour calculer votre tarif et confirmer sur WhatsApp.";
+      document.getElementById("step1-lbl").textContent = "1. Choisissez votre catégorie";
+      document.getElementById("step2-lbl").textContent = "2. Choisissez la prestation";
+      document.getElementById("step3-lbl").textContent = "3. Créneau souhaité & Précisions";
+      document.getElementById("slot-day").innerHTML = `
+        <option value="Aujourd'hui / Dès que possible">Aujourd'hui / Prochain créneau</option>
+        <option value="Demain Matin">Demain Matin</option>
+        <option value="Demain Après-midi">Demain Après-midi</option>
+        <option value="Ce Week-end">Ce Week-end</option>`;
+      document.getElementById("client-note").placeholder = "Modèle / Quartier / Note (optionnel)";
+      document.getElementById("est-lbl").textContent = "Estimation Tarifaire";
+      document.getElementById("no-prepay").textContent = "Réservation rapide sans prépaiement";
+      document.getElementById("wa-book-btn").textContent = "💬 Confirmer mon créneau sur WhatsApp →";
+      document.getElementById("ai-heading").textContent = "🤖 Réceptionniste IA 24h/24";
+      document.getElementById("ai-sub").textContent = "Répond instantanément aux clients jour et nuit et qualifie vos rendez-vous WhatsApp.";
+      document.getElementById("chat-input").placeholder = "Posez une question (tarifs, adresse, horaires)...";
+      document.getElementById("chat-send-btn").textContent = "Envoyer";
+    } else {
+      document.getElementById("rib-name").textContent = DATA.name;
+    }
+
+    document.getElementById("brand-title").textContent = DATA.name;
+    document.getElementById("brand-rating").textContent = DATA.rating || "4.9";
+    document.getElementById("brand-reviews").textContent = DATA.reviewsCount || "120+";
+    document.getElementById("brand-address").textContent = DATA.address || DATA.city;
+    document.getElementById("brand-tagline").textContent = DATA.tagline;
+    document.getElementById("foot-name").textContent = DATA.name;
+    document.getElementById("foot-addr").textContent = DATA.city;
+    document.getElementById("foot-phone").textContent = DATA.phoneDisplay || ("+" + DATA.whatsapp);
+
+    const uspEl = document.getElementById("usp-list");
+    (DATA.uspBullets || []).forEach(b => {
+      const d = document.createElement("div");
+      d.className = "usp-item";
+      d.innerHTML = `<span class="usp-check">✓</span> <span>${b}</span>`;
+      uspEl.appendChild(d);
+    });
+
+    let selectedTier = 0;
+    let selectedSvc = 0;
+
+    function fmtPrice(val) {
+      const rounded = Math.round(val);
+      const formatted = rounded.toLocaleString();
+      return DATA.currencyPos === "suffix" ? `${formatted} ${DATA.currency}` : `${DATA.currency}${formatted}`;
+    }
+
+    function renderCalculator() {
+      const tierRow = document.getElementById("tier-row");
+      tierRow.innerHTML = "";
+      DATA.tiers.forEach((t, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "tier-btn" + (idx === selectedTier ? " active" : "");
+        btn.textContent = t.label;
+        btn.onclick = () => { selectedTier = idx; renderCalculator(); };
+        tierRow.appendChild(btn);
+      });
+
+      const svcList = document.getElementById("svc-list");
+      svcList.innerHTML = "";
+      const mult = DATA.tiers[selectedTier].mult;
+      DATA.services.forEach((s, idx) => {
+        const p = fmtPrice(s.basePrice * mult);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "svc-btn" + (idx === selectedSvc ? " active" : "");
+        btn.innerHTML = `
+          <div class="svc-top">
+            <span class="svc-name">${s.name}</span>
+            <span class="svc-price">${p}</span>
+          </div>
+          <div class="svc-desc">${s.desc} • ⏱ ${s.duration}</div>
+        `;
+        btn.onclick = () => { selectedSvc = idx; renderCalculator(); };
+        svcList.appendChild(btn);
+      });
+
+      updateSummary();
+    }
+
+    function updateSummary() {
+      const tier = DATA.tiers[selectedTier];
+      const svc = DATA.services[selectedSvc];
+      const priceStr = fmtPrice(svc.basePrice * tier.mult);
+      document.getElementById("est-val").textContent = priceStr;
+      document.getElementById("dur-val").textContent = "⏱ " + svc.duration;
+
+      const day = document.getElementById("slot-day").value;
+      const note = document.getElementById("client-note").value.trim();
+      const msg = isFr
+        ? `Bonjour ${DATA.name}, je souhaite réserver un créneau :\n• Prestation : ${svc.name}\n• Option : ${tier.label}\n• Estimation : ${priceStr}\n• Créneau : ${day}${note ? "\n• Précision : " + note : ""}`
+        : `Hi ${DATA.name}, I'd like to book a priority slot:\n• Package: ${svc.name}\n• Option: ${tier.label}\n• Estimated Quote: ${priceStr}\n• Preferred Time: ${day}${note ? "\n• Details: " + note : ""}`;
+      const cleanWa = (DATA.whatsapp || "").replace(/[^0-9]/g, "");
+      document.getElementById("wa-book-btn").href = `https://wa.me/${cleanWa}?text=${encodeURIComponent(msg)}`;
+    }
+
+    document.getElementById("slot-day").onchange = updateSummary;
+    document.getElementById("client-note").oninput = updateSummary;
+
+    // AI Concierge Logic
+    const chatLog = document.getElementById("chat-log");
+    function addMsg(text, who) {
+      const m = document.createElement("div");
+      m.className = "msg " + who;
+      m.textContent = text;
+      chatLog.appendChild(m);
+      chatLog.scrollTop = chatLog.scrollHeight;
+    }
+
+    addMsg(
+      isFr
+        ? `Bonjour ! Je suis l'assistant IA 24/7 de ${DATA.name} (${DATA.city}). Posez-moi une question sur nos tarifs, prestations ou disponibilités !`
+        : `Welcome to ${DATA.name} (${DATA.city})! Ask me anything about our packages, pricing, location, or same-week availability.`,
+      "bot"
+    );
+
+    const chipsEl = document.getElementById("faq-chips");
+    (DATA.faq || []).forEach(item => {
+      const c = document.createElement("button");
+      c.type = "button";
+      c.className = "chip";
+      c.textContent = item.q;
+      c.onclick = () => {
+        addMsg(item.q, "user");
+        setTimeout(() => addMsg(item.a, "bot"), 260);
+      };
+      chipsEl.appendChild(c);
+    });
+
+    document.getElementById("chat-form").onsubmit = (e) => {
+      e.preventDefault();
+      const inp = document.getElementById("chat-input");
+      const q = inp.value.trim();
+      if (!q) return;
+      inp.value = "";
+      addMsg(q, "user");
+      const ql = q.toLowerCase();
+      let reply = "";
+      const matchFaq = (DATA.faq || []).find(f => ql.split(" ").some(w => w.length > 3 && f.q.toLowerCase().includes(w)));
+      if (matchFaq) {
+        reply = matchFaq.a;
+      } else if (ql.includes("price") || ql.includes("cost") || ql.includes("how much") || ql.includes("tarif") || ql.includes("prix")) {
+        const s0 = DATA.services[0];
+        reply = isFr
+          ? `Nos prestations commencent à partir de ${fmtPrice(s0.basePrice)} (${s0.name}). Sélectionnez votre option dans le simulateur à gauche pour voir le tarif exact et réserver sur WhatsApp !`
+          : `Our packages start from ${fmtPrice(s0.basePrice)} for ${s0.name}. Use the instant calculator on this page to see exact pricing for your option and lock in a slot on WhatsApp!`;
+      } else if (ql.includes("where") || ql.includes("location") || ql.includes("address") || ql.includes("area") || ql.includes("adresse") || ql.includes("où")) {
+        reply = isFr
+          ? `Nous intervenons à : ${DATA.address || DATA.city}. Réservez votre créneau en 1 clic via le bouton WhatsApp !`
+          : `Location / Coverage: ${DATA.address || DATA.city}. You can confirm your preferred time slot in one tap via the WhatsApp button!`;
+      } else {
+        reply = isFr
+          ? `Merci ! Chez ${DATA.name}, notre équipe vous répond directement sur WhatsApp (${DATA.phoneDisplay || "+" + DATA.whatsapp}) avec votre devis pré-rempli. Cliquez sur le bouton vert pour confirmer votre créneau !`
+          : `Great question! At ${DATA.name}, you can select your package in the calculator and tap "Confirm Priority Slot on WhatsApp" (${DATA.phoneDisplay || "+" + DATA.whatsapp}) for immediate priority confirmation.`;
+      }
+      setTimeout(() => addMsg(reply, "bot"), 320);
+    };
+
+    renderCalculator();
+  </script>
+</body>
+</html>
