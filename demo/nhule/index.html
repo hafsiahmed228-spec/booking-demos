@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nhu Le Aesthetics — Consultation-Led Skin Treatments &amp; Lip Blush · Manchester &amp; Birmingham</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --noir: #140709;
+      --oxblood: #6f0f14;
+      --oxblood-dark: #2a0a0d;
+      --crimson: #ad1f1f;
+      --crimson-bright: #cf2e2e;
+      --champagne: #cbb68a;
+      --champagne-soft: #e6d7b7;
+      --champagne-deep: #9c8251;
+      --marble: #faf6f1;
+      --cream: #f2eae1;
+      --white: #ffffff;
+      --ink: #1e1113;
+      --muted: #665356;
+      --border-light: rgba(111, 15, 20, 0.14);
+      --border-gold: rgba(203, 182, 138, 0.34);
+      --grad-crimson: linear-gradient(135deg, #cf2e2e 0%, #8f161b 55%, #6f0f14 100%);
+      --grad-champagne: linear-gradient(135deg, #e7d8b8 0%, #cbb68a 52%, #a88f5d 100%);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--marble);
+      color: var(--ink);
+      line-height: 1.6;
+      overflow-x: hidden;
+      padding-bottom: 84px;
+    }
+
+    /* Subtle Editorial Preview Ribbon */
+    .preview-ribbon {
+      background: #0d0406;
+      color: #d8c7c2;
+      font-size: 11.5px;
+      letter-spacing: 0.4px;
+      text-align: center;
+      padding: 8px 14px;
+      border-bottom: 1px solid rgba(203, 182, 138, 0.2);
+    }
+    .preview-ribbon strong { color: var(--champagne-soft); font-weight: 700; }
+
+    /* Velvet Oxblood-Noir Navbar so Transparent Crimson Script + White Monogram Logo Pops Seamlessly */
+    nav {
+      position: sticky; top: 0; z-index: 60;
+      background: rgba(20, 7, 9, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(203, 182, 138, 0.24);
+    }
+    .nav-inner {
+      max-width: 1180px; margin: 0 auto; padding: 10px 20px;
+      display: flex; justify-content: space-between; align-items: center; gap: 14px;
+    }
+    .nav-logo {
+      display: inline-flex; align-items: center; gap: 10px; text-decoration: none;
+    }
+    .nav-logo img {
+      height: 48px; width: auto; display: block; object-fit: contain;
+    }
+    .nav-logo-fallback {
+      display: none; font-family: "Cormorant Garamond", serif; font-size: 24px;
+      font-weight: 700; color: #fff; letter-spacing: 0.4px;
+    }
+    .nav-links { display: flex; align-items: center; gap: 22px; }
+    .nav-links a {
+      color: #eadfd9; text-decoration: none; font-size: 13px; font-weight: 600;
+      letter-spacing: 0.25px; transition: color 0.16s;
+    }
+    .nav-links a:hover { color: var(--champagne-soft); }
+    @media (max-width: 820px) { .nav-links { display: none; } }
+
+    .nav-right { display: flex; align-items: center; gap: 14px; }
+    .nav-cities { font-size: 12px; color: #ccb8b4; display: flex; align-items: center; gap: 6px; }
+    @media (max-width: 580px) { .nav-cities { display: none; } }
+
+    .btn-champagne {
+      background: var(--grad-champagne); color: #1a0b0d; text-decoration: none;
+      font-weight: 700; font-size: 12.8px; letter-spacing: 0.25px;
+      padding: 10px 19px; border-radius: 999px; border: none; cursor: pointer;
+      box-shadow: 0 8px 22px rgba(203, 182, 138, 0.28);
+      transition: transform 0.16s ease, filter 0.16s ease;
+      display: inline-flex; align-items: center; gap: 7px;
+    }
+    .btn-champagne:hover { transform: translateY(-1px); filter: brightness(1.05); }
+
+    .btn-crimson {
+      background: var(--grad-crimson); color: #fff; text-decoration: none;
+      font-weight: 700; font-size: 13.5px; letter-spacing: 0.25px;
+      padding: 12px 22px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.15);
+      cursor: pointer; box-shadow: 0 12px 28px rgba(173, 31, 31, 0.34);
+      transition: transform 0.16s ease, filter 0.16s ease;
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+    .btn-crimson:hover { transform: translateY(-1px); filter: brightness(1.08); }
+
+    /* EDITORIAL LUXURY HERO WITH 3D PERSPECTIVE SHOWCASE */
+    .hero {
+      position: relative; overflow: hidden;
+      background: var(--noir);
+      color: #fff;
+    }
+    .hero-bg {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+      object-position: center 35%;
+      opacity: 0.34; filter: saturate(0.95) contrast(1.04);
+    }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(circle at 76% 24%, rgba(207, 46, 46, 0.24), transparent 50%),
+        radial-gradient(circle at 18% 82%, rgba(203, 182, 138, 0.16), transparent 48%),
+        linear-gradient(108deg, rgba(18, 6, 8, 0.96) 0%, rgba(36, 10, 14, 0.85) 54%, rgba(20, 7, 9, 0.64) 100%);
+    }
+    .hero-inner {
+      position: relative; z-index: 2; max-width: 1180px; margin: 0 auto;
+      padding: 56px 20px 76px;
+      display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 40px; align-items: center;
+    }
+    @media (max-width: 900px) {
+      .hero-inner { grid-template-columns: 1fr; padding: 38px 18px 56px; gap: 32px; }
+    }
+
+    .brand-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      border: 1px solid var(--border-gold);
+      background: rgba(203, 182, 138, 0.1);
+      color: var(--champagne-soft);
+      padding: 6px 14px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+      letter-spacing: 0.9px; text-transform: uppercase; margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(38px, 5.4vw, 60px);
+      font-weight: 600; line-height: 1.06; letter-spacing: -0.4px;
+      color: #fff; margin-bottom: 16px;
+    }
+    .hero h1 em {
+      font-style: italic; color: var(--champagne-soft); font-weight: 500;
+    }
+    .hero-p {
+      font-size: 15.5px; color: #e2d5d1; max-width: 550px; margin-bottom: 24px;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.06); color: #faf3ef; border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 12px 20px; border-radius: 999px; text-decoration: none; font-size: 13px; font-weight: 700;
+      backdrop-filter: blur(8px); transition: all 0.16s;
+      display: inline-flex; align-items: center; gap: 7px;
+    }
+    .btn-ghost:hover { border-color: var(--champagne-soft); color: var(--champagne-soft); }
+
+    .cred-row {
+      display: flex; flex-wrap: wrap; gap: 20px; align-items: center;
+      padding-top: 18px; border-top: 1px solid rgba(203, 182, 138, 0.22);
+      font-size: 12.8px; color: #e6dad5;
+    }
+    .cred-item { display: flex; align-items: center; gap: 8px; font-weight: 600; }
+    .cred-num {
+      font-family: "Cormorant Garamond", serif; font-size: 22px; font-weight: 700;
+      color: var(--champagne-soft); line-height: 1;
+    }
+
+    /* 3D INTERACTIVE PERSPECTIVE CLINIC SHOWCASE CARD */
+    .stage-3d { perspective: 1200px; display: flex; justify-content: center; }
+    .tilt-card {
+      width: 100%; max-width: 445px; position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.15s ease-out;
+      animation: luxuryFloat 6.2s ease-in-out infinite;
+      cursor: grab;
+    }
+    .tilt-card.active { animation: none; }
+    @keyframes luxuryFloat {
+      0%, 100% { transform: rotateY(-6deg) rotateX(3deg) translateY(0px); }
+      50% { transform: rotateY(5deg) rotateX(-3deg) translateY(-8px); }
+    }
+    .tilt-frame {
+      border-radius: 26px; overflow: hidden; position: relative;
+      border: 1.5px solid rgba(203, 182, 138, 0.44);
+      background: #1a090c;
+      box-shadow: 0 34px 72px rgba(0, 0, 0, 0.62), 0 0 44px rgba(173, 31, 31, 0.2);
+    }
+    .tilt-img {
+      width: 100%; height: 295px; object-fit: cover; object-position: center 22%; display: block;
+    }
+    .tilt-sheen {
+      position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(circle at var(--mx, 50%) var(--my, 28%), rgba(230, 215, 183, 0.3), transparent 56%);
+    }
+    .tilt-caption {
+      padding: 16px 20px; background: linear-gradient(180deg, rgba(24, 9, 11, 0.94), #120608);
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    }
+    .cap-title { font-family: "Cormorant Garamond", serif; font-size: 22px; font-weight: 700; color: #fff; line-height: 1.1; }
+    .cap-sub { font-size: 12px; color: #cbb9b4; margin-top: 2px; }
+    .cap-badge {
+      background: rgba(207, 46, 46, 0.2); border: 1px solid rgba(207, 46, 46, 0.5);
+      color: #ffd5d5; font-size: 11px; font-weight: 700; padding: 6px 11px; border-radius: 999px; white-space: nowrap;
+    }
+
+    /* Z-Axis Floating 3D HUD Badges */
+    .z-pill {
+      position: absolute; z-index: 8; transform: translateZ(48px);
+      border-radius: 14px; padding: 9px 14px; font-size: 12px; font-weight: 700;
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.45); display: flex; align-items: center; gap: 8px;
+    }
+    .z-top {
+      top: -14px; left: -12px;
+      background: rgba(20, 7, 9, 0.94); color: var(--champagne-soft);
+      border: 1px solid rgba(203, 182, 138, 0.45); backdrop-filter: blur(10px);
+    }
+    .z-bot {
+      bottom: 74px; right: -12px;
+      background: rgba(250, 246, 241, 0.97); color: var(--ink);
+      border: 1px solid rgba(111, 15, 20, 0.25);
+    }
+    @media (max-width: 520px) {
+      .z-top { left: 8px; top: 10px; }
+      .z-bot { right: 8px; bottom: 82px; }
+    }
+    .pulse {
+      width: 8px; height: 8px; border-radius: 50%; background: var(--crimson-bright);
+      box-shadow: 0 0 12px var(--crimson-bright); animation: pGlow 1.9s infinite;
+    }
+    @keyframes pGlow { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(1.4); } }
+
+    /* SECTION WRAPPER */
+    .section { max-width: 1180px; margin: 0 auto; padding: 56px 18px 0; }
+    .sec-head { text-align: center; max-width: 700px; margin: 0 auto 30px; }
+    .sec-kicker {
+      font-size: 11.5px; text-transform: uppercase; letter-spacing: 1.6px;
+      color: var(--oxblood); font-weight: 700; margin-bottom: 6px;
+    }
+    .sec-title {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(29px, 4.1vw, 44px); font-weight: 700; color: var(--ink); line-height: 1.13; margin-bottom: 8px;
+    }
+    .sec-sub { font-size: 14.5px; color: var(--muted); }
+
+    /* SIGNATURE TREATMENTS GALLERY */
+    .treat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    @media (max-width: 900px) { .treat-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px) { .treat-grid { grid-template-columns: 1fr; } }
+
+    .treat-card {
+      background: var(--white); border: 1px solid var(--border-light); border-radius: 20px;
+      overflow: hidden; transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      cursor: pointer; display: flex; flex-direction: column;
+      box-shadow: 0 10px 28px rgba(30, 17, 19, 0.05);
+    }
+    .treat-card:hover {
+      transform: translateY(-4px); border-color: var(--crimson);
+      box-shadow: 0 20px 44px rgba(111, 15, 20, 0.13);
+    }
+    .treat-img-wrap { height: 185px; overflow: hidden; position: relative; background: var(--cream); }
+    .treat-img-wrap img {
+      width: 100%; height: 100%; object-fit: cover; object-position: center 25%;
+      display: block; transition: transform 0.35s ease;
+    }
+    .treat-card:hover .treat-img-wrap img { transform: scale(1.05); }
+    .treat-tag {
+      position: absolute; top: 11px; left: 11px;
+      background: rgba(20, 7, 9, 0.84); color: var(--champagne-soft); backdrop-filter: blur(6px);
+      font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+      border: 1px solid rgba(203, 182, 138, 0.38);
+    }
+    .treat-body { padding: 18px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+    .treat-name {
+      font-family: "Cormorant Garamond", serif; font-size: 23px; font-weight: 700;
+      color: var(--ink); line-height: 1.15; margin-bottom: 6px;
+    }
+    .treat-desc { font-size: 13.2px; color: var(--muted); margin-bottom: 14px; }
+    .treat-foot {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-top: 10px; border-top: 1px solid var(--cream);
+      font-size: 12.5px; font-weight: 700; color: var(--oxblood);
+    }
+
+    /* TWO CITY-CENTRE CLINICS SPOTLIGHT */
+    .clinics-banner {
+      margin-top: 44px; border-radius: 26px; overflow: hidden;
+      background: linear-gradient(125deg, #16070a 0%, #2c0b10 52%, #481016 100%);
+      border: 1px solid rgba(203, 182, 138, 0.34); color: #fff;
+      padding: 34px 32px;
+      box-shadow: 0 24px 54px rgba(24, 8, 10, 0.22);
+    }
+    .clinics-top {
+      display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px;
+      margin-bottom: 24px;
+    }
+    .clinics-top h2 {
+      font-family: "Cormorant Garamond", serif; font-size: clamp(27px, 3.6vw, 38px);
+      font-weight: 600; line-height: 1.12; color: #fff;
+    }
+    .clinics-top h2 em { color: var(--champagne-soft); font-style: italic; }
+    .clinics-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    @media (max-width: 720px) { .clinics-grid { grid-template-columns: 1fr; } }
+
+    .clinic-loc {
+      background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(203, 182, 138, 0.26);
+      border-radius: 18px; padding: 20px 22px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+      transition: border-color 0.16s, background 0.16s;
+    }
+    .clinic-loc:hover { border-color: var(--champagne-soft); background: rgba(255, 255, 255, 0.09); }
+    .clinic-num { font-size: 11px; font-weight: 700; letter-spacing: 1.3px; text-transform: uppercase; color: var(--champagne-soft); }
+    .clinic-city { font-family: "Cormorant Garamond", serif; font-size: 28px; font-weight: 700; color: #fff; line-height: 1.1; }
+    .clinic-addr { font-size: 13.8px; color: #e8dad6; }
+    .clinic-meta { font-size: 12.2px; color: #cbb6b1; }
+
+    /* INTERACTIVE PLANNER + 24/7 AI CONCIERGE */
+    .booking-grid { display: grid; grid-template-columns: 1.24fr 0.96fr; gap: 22px; align-items: start; }
+    @media (max-width: 920px) { .booking-grid { grid-template-columns: 1fr; } }
+
+    .lux-card {
+      background: var(--white); border: 1px solid var(--border-light); border-radius: 24px;
+      padding: 26px; box-shadow: 0 16px 40px rgba(30, 17, 19, 0.06);
+    }
+    .lux-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 6px; flex-wrap: wrap; }
+    .lux-title {
+      font-family: "Cormorant Garamond", serif; font-size: 28px; font-weight: 700;
+      color: var(--ink); display: flex; align-items: center; gap: 10px; line-height: 1.1;
+    }
+    .lux-badge {
+      font-size: 11px; font-weight: 700; padding: 4px 11px; border-radius: 999px;
+      background: var(--marble); color: var(--oxblood); border: 1px solid var(--border-light);
+    }
+    .lux-sub { font-size: 13.5px; color: var(--muted); margin-bottom: 18px; }
+
+    .step-kicker {
+      font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.1px;
+      color: var(--oxblood); margin: 16px 0 9px;
+    }
+    .loc-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 520px) { .loc-row { grid-template-columns: 1fr; } }
+    .loc-btn {
+      background: var(--marble); border: 1.5px solid var(--border-light); border-radius: 14px;
+      padding: 13px 14px; cursor: pointer; text-align: left; transition: all 0.16s ease;
+    }
+    .loc-btn:hover { border-color: var(--crimson); }
+    .loc-btn.active {
+      background: #1a080b; color: #fff; border-color: var(--champagne);
+      box-shadow: 0 10px 22px rgba(26, 8, 11, 0.22);
+    }
+    .loc-btn-title { font-weight: 700; font-size: 14px; color: var(--ink); }
+    .loc-btn-sub { font-size: 11.8px; color: var(--muted); margin-top: 2px; }
+    .loc-btn.active .loc-btn-title { color: var(--champagne-soft); }
+    .loc-btn.active .loc-btn-sub { color: #d8c7c3; }
+
+    .plan-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    @media (max-width: 500px) { .plan-row { grid-template-columns: 1fr; } }
+    .plan-btn {
+      background: var(--marble); border: 1.5px solid var(--border-light); border-radius: 12px;
+      padding: 10px 10px; font-size: 12.6px; font-weight: 700; color: var(--ink);
+      cursor: pointer; transition: all 0.16s ease; text-align: center;
+    }
+    .plan-btn.active {
+      background: var(--oxblood); color: #fff; border-color: var(--oxblood);
+      box-shadow: 0 8px 18px rgba(111, 15, 20, 0.22);
+    }
+
+    .opt-list { display: grid; gap: 8px; }
+    .opt-btn {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      background: var(--marble); border: 1.5px solid var(--border-light); border-radius: 14px;
+      padding: 12px 15px; cursor: pointer; text-align: left; transition: all 0.16s ease;
+    }
+    .opt-btn:hover { border-color: var(--crimson); }
+    .opt-btn.active {
+      background: #fff8f6; border-color: var(--crimson);
+      box-shadow: 0 6px 20px rgba(173, 31, 31, 0.12);
+    }
+    .opt-name { font-weight: 700; font-size: 14px; color: var(--ink); }
+    .opt-meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .opt-badge {
+      font-size: 11.5px; font-weight: 700; color: var(--oxblood);
+      background: rgba(111, 15, 20, 0.08); padding: 5px 10px; border-radius: 999px; white-space: nowrap;
+    }
+
+    .form-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 520px) { .form-2 { grid-template-columns: 1fr; } }
+    input, select {
+      width: 100%; background: var(--marble); border: 1.5px solid var(--border-light);
+      color: var(--ink); padding: 11px 13px; border-radius: 12px; font-size: 13.5px; font-weight: 500; outline: none;
+      font-family: inherit;
+    }
+    input:focus, select:focus { border-color: var(--crimson); background: #fff; }
+
+    .summary-box {
+      margin-top: 18px; background: #16070a; color: #fff; border-radius: 16px;
+      padding: 18px 20px; border: 1px solid rgba(203, 182, 138, 0.34);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+    }
+    .sum-lbl { font-size: 11px; color: var(--champagne-soft); font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; }
+    .sum-val { font-family: "Cormorant Garamond", serif; font-size: 27px; font-weight: 700; line-height: 1.15; margin-top: 3px; color: #fff; }
+    .sum-note { text-align: right; font-size: 12px; color: #d8c7c3; max-width: 260px; }
+    @media (max-width: 520px) { .sum-note { text-align: left; } }
+
+    .policy-note {
+      margin-top: 10px; font-size: 11.8px; color: var(--muted); line-height: 1.45;
+      background: var(--marble); border: 1px solid var(--border-light); border-radius: 12px; padding: 10px 13px;
+    }
+
+    .wa-luxury {
+      width: 100%; margin-top: 14px; padding: 15px 20px; border-radius: 14px;
+      background: var(--grad-crimson); color: #fff; font-weight: 700; font-size: 14.8px;
+      text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 9px;
+      box-shadow: 0 12px 26px rgba(173, 31, 31, 0.3); transition: transform 0.16s, filter 0.16s;
+    }
+    .wa-luxury:hover { transform: translateY(-2px); filter: brightness(1.06); }
+
+    /* 3D CRIMSON & CHAMPAGNE AI ORB + CHAT */
+    .ai-orb {
+      width: 32px; height: 32px; border-radius: 50%; flex-shrink: 0;
+      background: conic-gradient(from 0deg, #e7d8b8, #cf2e2e, #6f0f14, #cbb68a, #e7d8b8);
+      animation: spinOrb 5s linear infinite;
+      box-shadow: 0 0 18px rgba(173, 31, 31, 0.45); position: relative;
+    }
+    .ai-orb::after {
+      content: ""; position: absolute; inset: 4px; border-radius: 50%;
+      background: radial-gradient(circle at 32% 32%, #fff3ec, #9e1b20);
+    }
+    @keyframes spinOrb { to { transform: rotate(360deg); } }
+
+    .chat-log {
+      background: var(--marble); border: 1px solid var(--border-light); border-radius: 16px;
+      padding: 14px; height: 335px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px;
+      margin-bottom: 12px;
+    }
+    .bubble { max-width: 88%; padding: 10px 14px; border-radius: 14px; font-size: 13.3px; line-height: 1.5; }
+    .bubble.bot { background: #fff; color: var(--ink); border: 1px solid var(--border-light); align-self: flex-start; border-bottom-left-radius: 4px; }
+    .bubble.user { background: #1a080b; color: var(--champagne-soft); font-weight: 500; align-self: flex-end; border-bottom-right-radius: 4px; }
+    .typing { display: inline-flex; gap: 4px; align-items: center; padding: 12px 15px; }
+    .typing span { width: 6px; height: 6px; border-radius: 50%; background: var(--oxblood); animation: bDot 1.1s infinite ease-in-out; }
+    .typing span:nth-child(2) { animation-delay: 0.16s; }
+    .typing span:nth-child(3) { animation-delay: 0.32s; }
+    @keyframes bDot { 0%, 80%, 100% { transform: scale(0.5); opacity: 0.35; } 40% { transform: scale(1.1); opacity: 1; } }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 11px; }
+    .chip {
+      background: var(--cream); border: 1px solid var(--border-light); color: var(--ink);
+      padding: 6px 11px; border-radius: 999px; font-size: 11.8px; font-weight: 700; cursor: pointer;
+      transition: all 0.15s; font-family: inherit;
+    }
+    .chip:hover { border-color: var(--crimson); background: #fff7f5; color: var(--oxblood); }
+    .chat-form { display: flex; gap: 8px; }
+    .chat-btn {
+      background: #18070a; color: var(--champagne-soft); border: 1px solid rgba(203, 182, 138, 0.45);
+      padding: 0 18px; border-radius: 12px; font-weight: 700; font-size: 13px; cursor: pointer; font-family: inherit;
+    }
+
+    footer {
+      max-width: 1180px; margin: 48px auto 0; padding: 24px 20px 0;
+      border-top: 1px solid var(--border-light);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+      font-size: 12.5px; color: var(--muted);
+    }
+
+    .fab {
+      position: fixed; bottom: 18px; right: 18px; z-index: 65;
+      background: #16070a; color: var(--champagne-soft); border: 1.5px solid var(--champagne);
+      padding: 12px 18px; border-radius: 999px; text-decoration: none;
+      font-weight: 700; font-size: 12.8px; display: flex; align-items: center; gap: 8px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.34);
+    }
+  </style>
+</head>
+<body>
+  <div class="preview-ribbon">
+    ✦ Bespoke 3D &amp; AI Clinic Preview Concept — Crafted Exclusively for <strong>Nhu Le Aesthetics</strong> (Manchester &amp; Birmingham)
+  </div>
+
+  <nav>
+    <div class="nav-inner">
+      <a class="nav-logo" href="#top">
+        <img src="./assets/logo.webp" alt="Nhu Le Aesthetics" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-block';" />
+        <span class="nav-logo-fallback">Nhu Le Aesthetics</span>
+      </a>
+      <div class="nav-links">
+        <a href="#treatments">Treatments</a>
+        <a href="#clinics">Clinics</a>
+        <a href="#planner">Consultation Planner</a>
+        <a href="#ai-concierge">24/7 AI Concierge</a>
+      </div>
+      <div class="nav-right">
+        <span class="nav-cities">📍 Manchester &amp; Birmingham · @nhu.le.aesthetics</span>
+        <a class="btn-champagne" href="#planner">Reserve Appointment</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- LUXURY EDITORIAL HERO -->
+  <section class="hero" id="top">
+    <img class="hero-bg" src="./assets/hero.jpg" alt="Nhu Le Aesthetics Natural Lip Blush & Radiant Skin" onerror="this.style.display='none';" />
+    <div class="hero-overlay"></div>
+    <div class="hero-inner">
+      <div>
+        <div class="brand-pill">✦ Consultation-Led Aesthetics · Manchester &amp; Birmingham</div>
+        <h1>In Expert, Careful Hands for <em>Natural-Looking Results</em></h1>
+        <p class="hero-p">Personalised, consultation-led skin treatments and semi-permanent lip blush with Nhu Le—offering microneedling, Hydrafacial, Lumi Pro &amp; 70 Hyal skin boosters, Vitaran polynucleotides, anti-wrinkle consultations &amp; full aftercare across two city-centre clinics.</p>
+        <div class="hero-actions">
+          <a class="btn-crimson" href="#planner">✦ Plan Your Clinic Visit</a>
+          <a class="btn-ghost" href="#ai-concierge">Ask 24/7 Skin AI Concierge</a>
+        </div>
+        <div class="cred-row">
+          <div class="cred-item"><span class="cred-num">2</span> City-Centre Clinics</div>
+          <div class="cred-item"><span class="cred-num">1:1</span> Bespoke Skin Plans</div>
+          <div class="cred-item"><span class="cred-num">100%</span> Tailored Aftercare</div>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE 3D PERSPECTIVE CLINIC SHOWCASE CARD -->
+      <div class="stage-3d">
+        <div class="tilt-card" id="tilt-card">
+          <div class="z-pill z-top"><span class="pulse"></span> Manchester &amp; Birmingham Clinics</div>
+          <div class="tilt-frame">
+            <img class="tilt-img" src="./assets/photo1.webp" alt="Nhu Le Aesthetics 1-on-1 Consultation Suite" onerror="this.src='./assets/hero.jpg';this.onerror=null;" />
+            <div class="tilt-sheen" id="tilt-sheen"></div>
+            <div class="tilt-caption">
+              <div>
+                <div class="cap-title">Nhu Le Aesthetics</div>
+                <div class="cap-sub">The Trend Salon (M3 1EY) · AG Clinic (Jewellery Quarter)</div>
+              </div>
+              <span class="cap-badge">By Appointment</span>
+            </div>
+          </div>
+          <div class="z-pill z-bot">✦ 24/7 Skin &amp; Policy AI Concierge</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SIGNATURE TREATMENTS GALLERY -->
+  <section class="section" id="treatments">
+    <div class="sec-head">
+      <div class="sec-kicker">Consultation-Led Treatment Menu</div>
+      <h2 class="sec-title">Skin Revision, Boosters &amp; Semi-Permanent Lip Blush</h2>
+      <p class="sec-sub">Every appointment begins with an honest individual assessment tailored to your skin, medical history and goals. Tap any treatment below to pre-select it in the clinic planner.</p>
+    </div>
+
+    <div class="treat-grid">
+      <div class="treat-card" onclick="pickTreatment(1)">
+        <div class="treat-img-wrap">
+          <img src="./assets/hero.jpg" alt="Lip Blush & Dark Lip Neutralisation" onerror="this.style.display='none';" />
+          <span class="treat-tag">Lasts 1–3 Years</span>
+        </div>
+        <div class="treat-body">
+          <div>
+            <div class="treat-name">Lip Blush &amp; Dark Lip Neutralisation</div>
+            <p class="treat-desc">Soft, natural semi-permanent lip enhancement, bespoke dark lip neutralisation and returning-client colour refresh reviews.</p>
+          </div>
+          <div class="treat-foot"><span>Pre-select in Planner</span><span>→</span></div>
+        </div>
+      </div>
+
+      <div class="treat-card" onclick="pickTreatment(2)">
+        <div class="treat-img-wrap">
+          <img src="./assets/photo4.webp" alt="Microneedling & Hydrafacial Duo" onerror="this.style.display='none';" />
+          <span class="treat-tag">Skin Revision</span>
+        </div>
+        <div class="treat-body">
+          <div>
+            <div class="treat-name">Microneedling &amp; Hydrafacial</div>
+            <p class="treat-desc">Consultation-led microneedling for texture, tone &amp; fine lines, alongside Express Hydrafacial through to the Microneedling Duo.</p>
+          </div>
+          <div class="treat-foot"><span>Pre-select in Planner</span><span>→</span></div>
+        </div>
+      </div>
+
+      <div class="treat-card" onclick="pickTreatment(4)">
+        <div class="treat-img-wrap">
+          <img src="./assets/photo3.webp" alt="Lumi Pro, 70 Hyal Skin Boosters & Vitaran Polynucleotides" onerror="this.style.display='none';" />
+          <span class="treat-tag">Regenerative Glow</span>
+        </div>
+        <div class="treat-body">
+          <div>
+            <div class="treat-name">Skin Boosters &amp; Polynucleotides</div>
+            <p class="treat-desc">Lumi Pro and 70 Hyal skin boosters plus separate Vitaran full-face and under-eye polynucleotide protocols, single or structured courses.</p>
+          </div>
+          <div class="treat-foot"><span>Pre-select in Planner</span><span>→</span></div>
+        </div>
+      </div>
+
+      <div class="treat-card" onclick="pickTreatment(6)">
+        <div class="treat-img-wrap">
+          <img src="./assets/photo2.webp" alt="Anti-Wrinkle Assessment & Facial Treatments" onerror="this.style.display='none';" />
+          <span class="treat-tag">Assessment-Led</span>
+        </div>
+        <div class="treat-body">
+          <div>
+            <div class="treat-name">Anti-Wrinkle Treatments</div>
+            <p class="treat-desc">Choose your area of concern with an individual assessment and prescriber consultation before any prescription treatment is agreed.</p>
+          </div>
+          <div class="treat-foot"><span>Pre-select in Planner</span><span>→</span></div>
+        </div>
+      </div>
+
+      <div class="treat-card" onclick="pickTreatment(0)">
+        <div class="treat-img-wrap">
+          <img src="./assets/photo1.webp" alt="1-on-1 In-Person Skin Consultation" onerror="this.style.display='none';" />
+          <span class="treat-tag">Unsure Where to Start?</span>
+        </div>
+        <div class="treat-body">
+          <div>
+            <div class="treat-name">In-Person Skin Consultation</div>
+            <p class="treat-desc">Meet Nhu in Manchester or Birmingham to review your current skincare, medical history and realistic options with zero pressure.</p>
+          </div>
+          <div class="treat-foot"><span>Book Consultation</span><span>→</span></div>
+        </div>
+      </div>
+
+      <div class="treat-card" onclick="pickTreatment(7)">
+        <div class="treat-img-wrap">
+          <img src="./assets/photo3.webp" style="object-position:center 60%;" alt="Vitamin Injections & Signature Facials" onerror="this.style.display='none';" />
+          <span class="treat-tag">Wellness &amp; Facials</span>
+        </div>
+        <div class="treat-body">
+          <div>
+            <div class="treat-name">Vitamin Injections &amp; Signature Facials</div>
+            <p class="treat-desc">Tailored vitamin injections alongside Nhu’s wider menu of restorative signature facials, brow treatments and gift vouchers.</p>
+          </div>
+          <div class="treat-foot"><span>Pre-select in Planner</span><span>→</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TWO CITY-CENTRE CLINICS SPOTLIGHT -->
+    <div class="clinics-banner" id="clinics">
+      <div class="clinics-top">
+        <div>
+          <div class="brand-pill" style="margin-bottom:10px;">✦ Two City-Centre Locations · By Appointment</div>
+          <h2>Visit Nhu Le in <em>Manchester</em> or <em>Birmingham</em></h2>
+        </div>
+        <a class="btn-champagne" href="#planner">Select Clinic in Planner ↓</a>
+      </div>
+      <div class="clinics-grid">
+        <div class="clinic-loc">
+          <div>
+            <div class="clinic-num">01 · Manchester City Centre</div>
+            <div class="clinic-city">The Trend Salon</div>
+            <p class="clinic-addr">Unit 3, 8 Robert Street, Manchester, M3 1EY</p>
+            <p class="clinic-meta">By appointment · Full treatment &amp; consultation menu available</p>
+          </div>
+          <div>
+            <button type="button" class="btn-champagne" onclick="pickClinic(0)">Choose Manchester Clinic →</button>
+          </div>
+        </div>
+        <div class="clinic-loc">
+          <div>
+            <div class="clinic-num">02 · Birmingham Jewellery Quarter</div>
+            <div class="clinic-city">AG Clinic</div>
+            <p class="clinic-addr">Jewellery Quarter, Birmingham</p>
+            <p class="clinic-meta">By appointment · Check current clinic dates directly on WhatsApp</p>
+          </div>
+          <div>
+            <button type="button" class="btn-champagne" onclick="pickClinic(1)">Choose Birmingham Clinic →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE CONSULTATION PLANNER & 24/7 AI CONCIERGE -->
+  <section class="section" id="planner">
+    <div class="booking-grid">
+      <div class="lux-card">
+        <div class="lux-head">
+          <div class="lux-title">✦ Clinic Consultation &amp; Treatment Planner</div>
+          <span class="lux-badge">Direct to Nhu Le</span>
+        </div>
+        <p class="lux-sub">Pick your city clinic and treatment focus below to send a clear, pre-filled appointment request straight to Nhu’s clinic WhatsApp.</p>
+
+        <div class="step-kicker">1. Choose Your Clinic Location</div>
+        <div class="loc-row" id="loc-row"></div>
+
+        <div class="step-kicker">2. Appointment Type</div>
+        <div class="plan-row" id="plan-row"></div>
+
+        <div class="step-kicker">3. Choose Your Treatment or Consultation Focus</div>
+        <div class="opt-list" id="opt-list"></div>
+
+        <div class="step-kicker">4. Discussion Topic &amp; Preferred Timing</div>
+        <div class="form-2">
+          <select id="consult-topic">
+            <option value="Skincare & non-prescription options">Skincare &amp; non-prescription options</option>
+            <option value="Anti-wrinkle & prescription treatment options">Anti-wrinkle &amp; prescription options</option>
+            <option value="Not sure yet — Nhu to recommend">Not sure yet — guide me</option>
+            <option value="Gift a treatment voucher">Gift a treatment voucher</option>
+          </select>
+          <input type="text" id="client-note" placeholder="Preferred day/time or skin goals (optional)" />
+        </div>
+
+        <div class="summary-box">
+          <div>
+            <div class="sum-lbl" id="sum-clinic">Manchester · 8 Robert Street, M3 1EY</div>
+            <div class="sum-val" id="sum-treat">In-Person Skin Consultation</div>
+          </div>
+          <div class="sum-note">
+            <div id="sum-downtime"><strong>Downtime:</strong> Zero downtime · 1:1 skin plan</div>
+            <div style="opacity:0.84;margin-top:3px;">Exact live diary dates &amp; fee confirmed directly by Nhu</div>
+          </div>
+        </div>
+
+        <div class="policy-note">
+          <strong>Booking Policy:</strong> Card details are secured via Stripe. Non-refundable deposit secures your slot—<strong>transfers free if rescheduled with 48+ hours’ notice</strong>. Cancellations within 24 hours &amp; no-shows are charged 100%.
+        </div>
+
+        <a id="wa-btn" class="wa-luxury" href="#" target="_blank" rel="noopener">
+          💬 Send Appointment Request on WhatsApp (+44 7517 832844) →
+        </a>
+      </div>
+
+      <!-- 24/7 PROJECT-TRAINED AI SKIN CONCIERGE -->
+      <div class="lux-card" id="ai-concierge">
+        <div class="lux-head">
+          <div class="lux-title"><span class="ai-orb"></span> 24/7 Skin &amp; Clinic AI</div>
+          <span class="lux-badge">● Trained on Nhu’s Clinic</span>
+        </div>
+        <p class="lux-sub">Honest answers on pain comfort, downtime, pregnancy suitability, lip blush longevity, Manchester &amp; Birmingham clinics, and deposit rules.</p>
+
+        <div class="chat-log" id="chat-log"></div>
+        <div class="chips" id="faq-chips"></div>
+        <form class="chat-form" id="chat-form">
+          <input type="text" id="chat-in" placeholder="Ask about downtime, lip blush, Vitaran, clinics, deposits..." />
+          <button type="submit" class="chat-btn">Ask</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div><strong>Nhu Le Aesthetics</strong> · Manchester (The Trend Salon, Unit 3, 8 Robert St, M3 1EY) &amp; Birmingham (AG Clinic, Jewellery Quarter)</div>
+    <div>WhatsApp: <strong>+44 7517 832844</strong> · Instagram: <strong>@nhu.le.aesthetics</strong></div>
+  </footer>
+
+  <a class="fab" href="#planner">✦ Book Clinic &amp; 24/7 AI</a>
+
+  <script>
+    const CLINICS = [
+      {
+        name: "Manchester — Robert St",
+        short: "Manchester · The Trend Salon, Unit 3, 8 Robert St, M3 1EY",
+        sub: "The Trend Salon, Unit 3, 8 Robert St, M3 1EY"
+      },
+      {
+        name: "Birmingham — Jewellery Quarter",
+        short: "Birmingham · AG Clinic, Jewellery Quarter",
+        sub: "AG Clinic, Jewellery Quarter · By appointment"
+      }
+    ];
+
+    const FORMATS = [
+      { label: "In-Person Consultation" },
+      { label: "Single Appointment" },
+      { label: "Structured Course" }
+    ];
+
+    const TREATMENTS = [
+      {
+        name: "In-Person Skin Consultation",
+        meta: "1:1 assessment of your skin, routine & options — zero pressure to book",
+        tag: "Start Here",
+        downtime: "Zero downtime · 1:1 bespoke skin roadmap"
+      },
+      {
+        name: "Lip Blush & Dark Lip Neutralisation",
+        meta: "First appointment, dark lip neutralisation or returning-client colour review",
+        tag: "Lasts 1–3 Yrs",
+        downtime: "Mild initial richness · Full tailored aftercare included"
+      },
+      {
+        name: "Microneedling",
+        meta: "Consultation-led treatment for skin texture, tone & fine lines",
+        tag: "Course Ideal",
+        downtime: "Skin looks pink & sensitive for 24–48 hrs"
+      },
+      {
+        name: "Hydrafacial (Express to Microneedling Duo)",
+        meta: "Deep cleansing & clinical hydration — standalone or paired with microneedling",
+        tag: "Instant Glow",
+        downtime: "Minimal to zero downtime · Fresh hydrated finish"
+      },
+      {
+        name: "Skin Boosters (Lumi Pro / 70 Hyal)",
+        meta: "Deep injectable hydration available as single sessions or structured courses",
+        tag: "Lumi Pro · 70 Hyal",
+        downtime: "Minimal downtime (occasional mild swelling/bruising)"
+      },
+      {
+        name: "Polynucleotides (Vitaran Full-Face / Under-Eye)",
+        meta: "Separate Vitaran full-face & under-eye protocols for cellular skin revision",
+        tag: "Vitaran Course",
+        downtime: "Minimal downtime · Best results as a structured course"
+      },
+      {
+        name: "Anti-Wrinkle Treatments",
+        meta: "Choose your area — individual assessment & prescription required beforehand",
+        tag: "Prescriber Led",
+        downtime: "Minimal downtime · Full clinical assessment first"
+      },
+      {
+        name: "Vitamin Injections & Signature Facials",
+        meta: "Targeted wellness vitamin shots, signature facials & brow treatments",
+        tag: "Wellness",
+        downtime: "Zero downtime · Quick clinic appointment"
+      }
+    ];
+
+    const FAQS = [
+      {
+        q: "Where are the Manchester & Birmingham clinics?",
+        a: "Nhu practises at two city-centre clinics by appointment: (1) Manchester — The Trend Salon, Unit 3, 8 Robert Street, Manchester, M3 1EY, and (2) Birmingham — AG Clinic in the Jewellery Quarter. Pick your city in the planner to check current diary dates!"
+      },
+      {
+        q: "Is treatment painful & what is the downtime?",
+        a: "Most clients find needling very manageable—a light scratchy warmth, with numbing used where required and paced for comfort. Skin boosters involve minimal downtime (occasional mild swelling/bruising), while microneedling leaves skin pink and sensitive for 24–48 hours."
+      },
+      {
+        q: "How long does lip blush last?",
+        a: "Semi-permanent lip blush typically lasts 1 to 3 years depending on your skin, lifestyle and aftercare. Nhu also offers dark lip neutralisation and returning-client colour review top-ups to keep colour fresh."
+      },
+      {
+        q: "What is your deposit & 48h cancellation policy?",
+        a: "A non-refundable deposit (secured via Stripe) holds your slot. Reschedule with at least 48 hours' notice and your deposit transfers! Cancellations within 24 hours and no-shows are charged 100% of the booked service."
+      }
+    ];
+
+    let selClinic = 0, selFormat = 0, selTreat = 0;
+
+    function pickClinic(idx) {
+      selClinic = idx;
+      renderPlanner();
+      document.getElementById("planner").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function pickTreatment(idx) {
+      selTreat = idx;
+      selFormat = idx === 0 ? 0 : 1;
+      renderPlanner();
+      document.getElementById("planner").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function renderPlanner() {
+      const lr = document.getElementById("loc-row");
+      lr.innerHTML = "";
+      CLINICS.forEach((c, i) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "loc-btn" + (i === selClinic ? " active" : "");
+        b.innerHTML = `<div class="loc-btn-title">📍 ${c.name}</div><div class="loc-btn-sub">${c.sub}</div>`;
+        b.onclick = () => { selClinic = i; renderPlanner(); };
+        lr.appendChild(b);
+      });
+
+      const pr = document.getElementById("plan-row");
+      pr.innerHTML = "";
+      FORMATS.forEach((f, i) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "plan-btn" + (i === selFormat ? " active" : "");
+        b.textContent = f.label;
+        b.onclick = () => { selFormat = i; renderPlanner(); };
+        pr.appendChild(b);
+      });
+
+      const ol = document.getElementById("opt-list");
+      ol.innerHTML = "";
+      TREATMENTS.forEach((tr, i) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "opt-btn" + (i === selTreat ? " active" : "");
+        b.innerHTML = `
+          <div>
+            <div class="opt-name">${tr.name}</div>
+            <div class="opt-meta">${tr.meta}</div>
+          </div>
+          <span class="opt-badge">${tr.tag}</span>
+        `;
+        b.onclick = () => { selTreat = i; renderPlanner(); };
+        ol.appendChild(b);
+      });
+
+      updateBooking();
+    }
+
+    function updateBooking() {
+      const cl = CLINICS[selClinic];
+      const fm = FORMATS[selFormat];
+      const tr = TREATMENTS[selTreat];
+      const topic = document.getElementById("consult-topic").value;
+      const note = document.getElementById("client-note").value.trim();
+
+      document.getElementById("sum-clinic").textContent = cl.short;
+      document.getElementById("sum-treat").textContent = tr.name;
+      document.getElementById("sum-downtime").innerHTML = `<strong>Expect:</strong> ${tr.downtime}`;
+
+      const msg =
+        `Hi Nhu, I'd like to enquire about booking at Nhu Le Aesthetics:\n` +
+        `• Clinic: ${cl.short}\n` +
+        `• Appointment Type: ${fm.label}\n` +
+        `• Treatment Focus: ${tr.name}\n` +
+        `• Discussion Topic: ${topic}` +
+        (note ? `\n• Timing / Skin Goals: ${note}` : "");
+
+      document.getElementById("wa-btn").href = `https://wa.me/447517832844?text=${encodeURIComponent(msg)}`;
+    }
+
+    document.getElementById("consult-topic").onchange = updateBooking;
+    document.getElementById("client-note").oninput = updateBooking;
+
+    // 3D Perspective Tilt Physics (Mouse + Touch)
+    const card = document.getElementById("tilt-card");
+    const sheen = document.getElementById("tilt-sheen");
+    function tilt(cx, cy) {
+      const r = card.getBoundingClientRect();
+      const x = (cx - r.left) / r.width;
+      const y = (cy - r.top) / r.height;
+      card.classList.add("active");
+      card.style.transform = `rotateX(${((0.5 - y) * 16).toFixed(1)}deg) rotateY(${((x - 0.5) * 18).toFixed(1)}deg) scale(1.02)`;
+      sheen.style.setProperty("--mx", `${(x * 100).toFixed(0)}%`);
+      sheen.style.setProperty("--my", `${(y * 100).toFixed(0)}%`);
+    }
+    function untilt() { card.classList.remove("active"); card.style.transform = ""; }
+    card.addEventListener("mousemove", e => tilt(e.clientX, e.clientY));
+    card.addEventListener("mouseleave", untilt);
+    card.addEventListener("touchmove", e => { if (e.touches[0]) tilt(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+    card.addEventListener("touchend", untilt);
+
+    // Deeply Project-Trained 24/7 AI Concierge
+    const log = document.getElementById("chat-log");
+    function addMsg(txt, who) {
+      const d = document.createElement("div");
+      d.className = "bubble " + who;
+      d.textContent = txt;
+      log.appendChild(d);
+      log.scrollTop = log.scrollHeight;
+    }
+    function replyAi(txt) {
+      const t = document.createElement("div");
+      t.className = "bubble bot typing";
+      t.innerHTML = "<span></span><span></span><span></span>";
+      log.appendChild(t);
+      log.scrollTop = log.scrollHeight;
+      setTimeout(() => { t.remove(); addMsg(txt, "bot"); }, 460);
+    }
+
+    addMsg("Welcome to Nhu Le Aesthetics ✦ I'm trained on Nhu's Manchester & Birmingham clinics. Ask me about microneedling, Hydrafacial, Lumi Pro / 70 Hyal skin boosters, Vitaran polynucleotides, lip blush, pregnancy suitability, or our 48h deposit policy.", "bot");
+
+    const chips = document.getElementById("faq-chips");
+    FAQS.forEach(f => {
+      const c = document.createElement("button");
+      c.type = "button"; c.className = "chip"; c.textContent = f.q;
+      c.onclick = () => { addMsg(f.q, "user"); replyAi(f.a); };
+      chips.appendChild(c);
+    });
+
+    function answerIntent(q) {
+      const s = q.toLowerCase();
+      if (/(pregnan|breastfeed|nursing|suitable|medical|medic)/.test(s)) {
+        return "Suitability is assessed individually at consultation based on your skin, medical history and medications. As a general rule, we do not perform these treatments during pregnancy or while breastfeeding—message Nhu on WhatsApp (+44 7517 832844) if you're unsure and she'll advise honestly.";
+      }
+      if (/(manchester|birmingham|address|where|location|clinic|robert|jewellery|trend|ag clinic)/.test(s)) {
+        return FAQS[0].a;
+      }
+      if (/(pain|hurt|numb|comfort|downtime|swell|bruis|red|pink|recover|heal)/.test(s)) {
+        return FAQS[1].a;
+      }
+      if (/(lip|blush|neutralis|colour|color|top.?up|last)/.test(s)) {
+        return FAQS[2].a;
+      }
+      if (/(deposit|cancel|reschedul|48|24|refund|stripe|no.?show|policy|package)/.test(s)) {
+        return "A non-refundable deposit secures your appointment via Stripe. Reschedule with 48+ hours' notice and your deposit transfers. Cancellations within 24 hours & no-shows are charged 100% of the booked service. Package refunds are calculated on the full pay-as-you-go rate for completed sessions.";
+      }
+      if (/(poly|vitaran|under.?eye|booster|lumi|70 hyal|hyal)/.test(s)) {
+        return "Nhu offers Lumi Pro and 70 Hyal skin boosters (single sessions & courses, minimal downtime) plus separate Vitaran full-face and under-eye polynucleotide appointments—best taken as a structured course for deep skin revision.";
+      }
+      if (/(hydra|micro|needl|duo|facial|brow|vitamin)/.test(s)) {
+        return "You can choose standalone Microneedling (24–48h light pinkness), Hydrafacial (from Express up to the Microneedling Duo), Vitamin Injections, signature facials or brow treatments. Select your favourite in the planner on the left to check live clinic dates!";
+      }
+      if (/(botox|wrinkle|prescri|consult)/.test(s)) {
+        return "Anti-wrinkle (botulinum toxin) is a prescription-only medicine requiring an individual assessment with a qualified prescriber first. You can book an In-Person Consultation in Manchester or Birmingham with zero obligation to proceed.";
+      }
+      if (/(session|how many|course|aftercare)/.test(s)) {
+        return "Some results show after a single session, while skin revision like microneedling and Vitaran polynucleotides works best as a structured course. Every appointment includes clear, tailored aftercare and ongoing support.";
+      }
+      if (/(gift|voucher|price|cost|book|date|availab|instagram|whatsapp|phone)/.test(s)) {
+        return "Live dates, durations and fees are confirmed directly from Nhu's clinic diary (and gift treatments are available too!). Choose your clinic and treatment in the planner on the left to message Nhu straight on WhatsApp (+44 7517 832844), or follow @nhu.le.aesthetics.";
+      }
+      return "Great question—Nhu handles every plan individually so you always get honest advice. Choose Manchester (Robert St) or Birmingham (Jewellery Quarter) in the planner on the left and tap the WhatsApp button (+44 7517 832844) to message Nhu directly!";
+    }
+
+    document.getElementById("chat-form").onsubmit = e => {
+      e.preventDefault();
+      const inp = document.getElementById("chat-in");
+      const q = inp.value.trim();
+      if (!q) return;
+      inp.value = "";
+      addMsg(q, "user");
+      replyAi(answerIntent(q));
+    };
+
+    renderPlanner();
+  </script>
+</body>
+</html>

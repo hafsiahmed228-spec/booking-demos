@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Washy Washy — Luxury Mobile Dog Grooming Trailer, London</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --nav-bg: #151515;
+      --obsidian: #11100e;
+      --espresso: #211a12;
+      --gold: #d4af37;
+      --gold-soft: #ecd282;
+      --gold-deep: #9c751e;
+      --ivory: #fbf7ef;
+      --cream: #f3eadb;
+      --white: #ffffff;
+      --ink: #1e1811;
+      --muted: #65594c;
+      --border-light: rgba(182, 141, 46, 0.24);
+      --border-dark: rgba(212, 175, 55, 0.34);
+      --grad-gold: linear-gradient(135deg, #f0d788 0%, #d4af37 52%, #a67d22 100%);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--ivory);
+      color: var(--ink);
+      line-height: 1.6;
+      overflow-x: hidden;
+      padding-bottom: 84px;
+    }
+
+    /* Editorial Preview Strip */
+    .preview-ribbon {
+      background: #0c0b09;
+      color: #d9cbb7;
+      font-size: 11.5px;
+      letter-spacing: 0.35px;
+      text-align: center;
+      padding: 8px 14px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+    }
+    .preview-ribbon strong { color: var(--gold-soft); font-weight: 700; }
+
+    /* Seamless #151515 Luxury Navbar matching Washy Washy logo.jpg corner pixels identically */
+    nav {
+      position: sticky; top: 0; z-index: 60;
+      background: var(--nav-bg);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.28);
+    }
+    .nav-inner {
+      max-width: 1180px; margin: 0 auto; padding: 8px 20px;
+      display: flex; justify-content: space-between; align-items: center; gap: 14px;
+    }
+    .nav-logo {
+      display: inline-flex; align-items: center; gap: 10px; text-decoration: none;
+    }
+    .nav-logo img {
+      height: 50px; width: auto; display: block; object-fit: contain;
+    }
+    .nav-links { display: flex; align-items: center; gap: 22px; }
+    .nav-links a {
+      color: #e8dfd2; text-decoration: none; font-size: 13px; font-weight: 600;
+      letter-spacing: 0.3px; transition: color 0.16s;
+    }
+    .nav-links a:hover { color: var(--gold-soft); }
+    @media (max-width: 820px) { .nav-links { display: none; } }
+
+    .nav-right { display: flex; align-items: center; gap: 14px; }
+    .nav-phone { font-size: 12.2px; color: #c7baa7; display: flex; align-items: center; gap: 6px; font-weight: 600; }
+    @media (max-width: 580px) { .nav-phone { display: none; } }
+    .btn-gold {
+      background: var(--grad-gold); color: #161108; text-decoration: none;
+      font-weight: 800; font-size: 12.6px; letter-spacing: 0.3px;
+      padding: 10px 18px; border-radius: 999px; border: none; cursor: pointer;
+      box-shadow: 0 8px 22px rgba(212, 175, 55, 0.3);
+      transition: transform 0.16s ease, filter 0.16s ease;
+      display: inline-flex; align-items: center; gap: 7px;
+    }
+    .btn-gold:hover { transform: translateY(-1px); filter: brightness(1.06); }
+
+    /* WARM GOLD & OBSIDIAN LUXURY HERO WITH 3D PERSPECTIVE SHOWCASE */
+    .hero {
+      position: relative; overflow: hidden;
+      background: #151515;
+      color: #fff;
+    }
+    .hero-bg {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+      object-position: center 22%; opacity: 0.22; filter: saturate(0.92) contrast(1.06);
+    }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(circle at 76% 32%, rgba(212, 175, 55, 0.24), transparent 52%),
+        linear-gradient(110deg, rgba(16, 14, 11, 0.97) 0%, rgba(26, 20, 14, 0.86) 55%, rgba(19, 16, 12, 0.68) 100%);
+    }
+    .hero-inner {
+      position: relative; z-index: 2; max-width: 1180px; margin: 0 auto;
+      padding: 52px 20px 76px;
+      display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 40px; align-items: center;
+    }
+    @media (max-width: 900px) {
+      .hero-inner { grid-template-columns: 1fr; padding: 36px 18px 56px; gap: 32px; }
+    }
+
+    .lux-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      border: 1px solid var(--border-dark);
+      background: rgba(212, 175, 55, 0.12);
+      color: var(--gold-soft);
+      padding: 6px 14px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+      letter-spacing: 0.9px; text-transform: uppercase; margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(36px, 5.2vw, 58px);
+      font-weight: 600; line-height: 1.07; letter-spacing: -0.4px;
+      color: #fff; margin-bottom: 16px;
+    }
+    .hero h1 em { font-style: italic; color: var(--gold-soft); font-weight: 500; }
+    .hero-p {
+      font-size: 15.5px; color: #e2d7c8; max-width: 560px; margin-bottom: 24px; font-weight: 400;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 26px; }
+    .btn-ghost {
+      background: rgba(255,255,255,0.06); color: #f8f1e6; border: 1px solid rgba(255,255,255,0.22);
+      padding: 11px 20px; border-radius: 999px; text-decoration: none; font-size: 13px; font-weight: 700;
+      backdrop-filter: blur(8px); transition: all 0.16s;
+    }
+    .btn-ghost:hover { border-color: var(--gold-soft); color: var(--gold-soft); }
+
+    .cred-row {
+      display: flex; flex-wrap: wrap; gap: 16px; align-items: center;
+      padding-top: 18px; border-top: 1px solid rgba(212, 175, 55, 0.22);
+      font-size: 12.8px; color: #e6dccf;
+    }
+    .cred-item { display: flex; align-items: center; gap: 6px; font-weight: 600; }
+    .stars { color: var(--gold); letter-spacing: 1px; }
+
+    /* INTERACTIVE 3D PERSPECTIVE TILT CARD */
+    .stage-3d { perspective: 1200px; display: flex; justify-content: center; }
+    .tilt-card {
+      width: 100%; max-width: 440px; position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.15s ease-out;
+      animation: luxuryFloat 6.2s ease-in-out infinite;
+      cursor: grab;
+    }
+    .tilt-card.active { animation: none; }
+    @keyframes luxuryFloat {
+      0%, 100% { transform: rotateY(-6deg) rotateX(3deg) translateY(0px); }
+      50% { transform: rotateY(5deg) rotateX(-3deg) translateY(-8px); }
+    }
+    .tilt-frame {
+      border-radius: 26px; overflow: hidden; position: relative;
+      border: 1.5px solid rgba(212, 175, 55, 0.48);
+      background: #171410;
+      box-shadow: 0 34px 72px rgba(0, 0, 0, 0.65), 0 0 46px rgba(212, 175, 55, 0.18);
+    }
+    .tilt-img {
+      width: 100%; height: 315px; object-fit: cover; object-position: center 22%; display: block;
+    }
+    .tilt-sheen {
+      position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(circle at var(--mx, 50%) var(--my, 28%), rgba(248, 226, 158, 0.3), transparent 56%);
+    }
+    .tilt-caption {
+      padding: 16px 20px; background: linear-gradient(180deg, rgba(21,18,14,0.94), #110e0a);
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    }
+    .cap-title { font-family: "Cormorant Garamond", serif; font-size: 22px; font-weight: 700; color: #fff; line-height: 1.1; }
+    .cap-sub { font-size: 12px; color: #cdc0ad; margin-top: 2px; }
+    .cap-badge {
+      background: rgba(212, 175, 55, 0.16); border: 1px solid rgba(212, 175, 55, 0.44);
+      color: var(--gold-soft); font-size: 11.5px; font-weight: 700; padding: 6px 11px; border-radius: 999px; white-space: nowrap;
+    }
+
+    /* Z-Axis Floating 3D Glass HUD Pills */
+    .z-pill {
+      position: absolute; z-index: 8; transform: translateZ(48px);
+      border-radius: 14px; padding: 9px 14px; font-size: 12px; font-weight: 700;
+      box-shadow: 0 18px 36px rgba(0,0,0,0.45); display: flex; align-items: center; gap: 8px;
+    }
+    .z-top {
+      top: -14px; left: -12px;
+      background: rgba(21, 18, 14, 0.94); color: var(--gold-soft);
+      border: 1px solid rgba(212, 175, 55, 0.46); backdrop-filter: blur(10px);
+    }
+    .z-bot {
+      bottom: 74px; right: -12px;
+      background: rgba(251, 247, 239, 0.97); color: var(--ink);
+      border: 1px solid rgba(212, 175, 55, 0.42);
+    }
+    @media (max-width: 520px) {
+      .z-top { left: 8px; top: 10px; }
+      .z-bot { right: 8px; bottom: 82px; }
+    }
+    .pulse {
+      width: 8px; height: 8px; border-radius: 50%; background: var(--gold);
+      box-shadow: 0 0 12px var(--gold); animation: pGlow 1.9s infinite;
+    }
+    @keyframes pGlow { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(1.4); } }
+
+    /* SECTION WRAPPER */
+    .section { max-width: 1180px; margin: 0 auto; padding: 56px 18px 0; }
+    .sec-head { text-align: center; max-width: 700px; margin: 0 auto 30px; }
+    .sec-kicker {
+      font-size: 11.5px; text-transform: uppercase; letter-spacing: 1.6px;
+      color: var(--gold-deep); font-weight: 800; margin-bottom: 6px;
+    }
+    .sec-title {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(29px, 4vw, 43px); font-weight: 700; color: var(--ink); line-height: 1.14; margin-bottom: 8px;
+    }
+    .sec-sub { font-size: 14.5px; color: var(--muted); }
+
+    /* SIGNATURE GROOMING SERVICES GALLERY */
+    .svc-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    @media (max-width: 720px) { .svc-grid { grid-template-columns: 1fr; } }
+
+    .svc-card {
+      background: var(--white); border: 1px solid var(--border-light); border-radius: 22px;
+      overflow: hidden; transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      cursor: pointer; display: flex; flex-direction: column;
+      box-shadow: 0 12px 30px rgba(30, 24, 17, 0.05);
+    }
+    .svc-card:hover { transform: translateY(-4px); border-color: var(--gold); box-shadow: 0 22px 46px rgba(156, 117, 30, 0.15); }
+    .svc-img-wrap { height: 235px; overflow: hidden; position: relative; background: var(--cream); }
+    .svc-img-wrap img { width: 100%; height: 100%; object-fit: cover; object-position: center 22%; display: block; transition: transform 0.35s ease; }
+    .svc-card:hover .svc-img-wrap img { transform: scale(1.04); }
+    .svc-tag {
+      position: absolute; top: 12px; left: 12px;
+      background: rgba(21, 18, 14, 0.86); color: var(--gold-soft); backdrop-filter: blur(6px);
+      font-size: 11px; font-weight: 700; padding: 5px 11px; border-radius: 999px;
+      border: 1px solid rgba(212, 175, 55, 0.4);
+    }
+    .svc-body { padding: 20px 22px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+    .svc-name { font-family: "Cormorant Garamond", serif; font-size: 25px; font-weight: 700; color: var(--ink); line-height: 1.15; margin-bottom: 7px; }
+    .svc-desc { font-size: 13.5px; color: var(--muted); margin-bottom: 14px; }
+    .svc-list { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+    .svc-chip {
+      font-size: 11.2px; font-weight: 700; color: var(--gold-deep);
+      background: var(--ivory); border: 1px solid var(--border-light);
+      padding: 4px 9px; border-radius: 999px;
+    }
+    .svc-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px solid var(--cream); font-size: 13px; font-weight: 800; color: var(--gold-deep); }
+
+    /* DOORSTEP MOBILE TRAILER SPOTLIGHT & HAPPY PUPS */
+    .spotlight {
+      margin-top: 42px; border-radius: 26px; overflow: hidden;
+      background: linear-gradient(125deg, #14120e 0%, #231b12 58%, #312516 100%);
+      border: 1px solid rgba(212, 175, 55, 0.34); color: #fff;
+      display: grid; grid-template-columns: 0.92fr 1.08fr; align-items: center;
+      box-shadow: 0 24px 54px rgba(18, 13, 9, 0.22);
+    }
+    @media (max-width: 820px) { .spotlight { grid-template-columns: 1fr; } }
+    .spot-img { width: 100%; height: 100%; min-height: 310px; max-height: 390px; object-fit: cover; object-position: center 22%; display: block; }
+    .spot-copy { padding: 34px 32px; }
+    .spot-copy h2 { font-family: "Cormorant Garamond", serif; font-size: clamp(27px, 3.6vw, 38px); font-weight: 600; line-height: 1.14; margin: 10px 0 12px; color: #fff; }
+    .spot-copy h2 em { color: var(--gold-soft); font-style: italic; }
+    .spot-copy p { font-size: 14.2px; color: #e2d7c7; margin-bottom: 16px; }
+    .pup-pills { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 20px; }
+    .pup-pill {
+      font-size: 11.5px; font-weight: 700; color: var(--gold-soft);
+      background: rgba(212, 175, 55, 0.12); border: 1px solid rgba(212, 175, 55, 0.32);
+      padding: 5px 11px; border-radius: 999px;
+    }
+
+    /* INTERACTIVE DOG-SIZE ESTIMATOR + 24/7 AI GROOMING ADVISOR */
+    .booking-grid { display: grid; grid-template-columns: 1.24fr 0.96fr; gap: 22px; align-items: start; }
+    @media (max-width: 920px) { .booking-grid { grid-template-columns: 1fr; } }
+
+    .lux-card {
+      background: var(--white); border: 1px solid var(--border-light); border-radius: 24px;
+      padding: 26px; box-shadow: 0 16px 40px rgba(30, 24, 17, 0.06);
+    }
+    .lux-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 6px; flex-wrap: wrap; }
+    .lux-title { font-family: "Cormorant Garamond", serif; font-size: 28px; font-weight: 700; color: var(--ink); display: flex; align-items: center; gap: 10px; line-height: 1.1; }
+    .lux-badge {
+      font-size: 11px; font-weight: 800; padding: 4px 11px; border-radius: 999px;
+      background: var(--ivory); color: var(--gold-deep); border: 1px solid var(--border-light);
+    }
+    .lux-sub { font-size: 13.5px; color: var(--muted); margin-bottom: 18px; }
+
+    .step-kicker { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; color: var(--gold-deep); margin: 16px 0 9px; }
+    .size-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    @media (max-width: 560px) { .size-row { grid-template-columns: repeat(2, 1fr); } }
+    .size-btn {
+      background: var(--ivory); border: 1.5px solid var(--border-light); border-radius: 13px;
+      padding: 11px 8px; font-size: 12.5px; font-weight: 700; color: var(--ink);
+      cursor: pointer; transition: all 0.16s ease; text-align: center;
+      display: flex; flex-direction: column; gap: 2px; align-items: center;
+    }
+    .size-btn small { font-size: 10.6px; font-weight: 600; color: var(--muted); }
+    .size-btn.active { background: #151515; color: var(--gold-soft); border-color: var(--gold); box-shadow: 0 8px 18px rgba(21,21,21,0.2); }
+    .size-btn.active small { color: #d7cab7; }
+
+    .opt-list { display: grid; gap: 9px; }
+    .opt-btn {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      background: var(--ivory); border: 1.5px solid var(--border-light); border-radius: 14px;
+      padding: 13px 15px; cursor: pointer; text-align: left; transition: all 0.16s ease;
+    }
+    .opt-btn:hover { border-color: var(--gold); }
+    .opt-btn.active { background: #fffbf0; border-color: var(--gold); box-shadow: 0 6px 20px rgba(212, 175, 55, 0.17); }
+    .opt-name { font-weight: 800; font-size: 14px; color: var(--ink); }
+    .opt-meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .opt-price { font-weight: 800; font-size: 16px; color: var(--gold-deep); white-space: nowrap; }
+
+    .form-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 520px) { .form-2 { grid-template-columns: 1fr; } }
+    input, select {
+      width: 100%; background: var(--ivory); border: 1.5px solid var(--border-light);
+      color: var(--ink); padding: 11px 13px; border-radius: 12px; font-size: 13.5px; font-weight: 600; outline: none;
+    }
+    input:focus, select:focus { border-color: var(--gold); background: #fff; }
+
+    .est-box {
+      margin-top: 18px; background: #151515; color: #fff; border-radius: 16px;
+      padding: 18px 20px; border: 1px solid rgba(212, 175, 55, 0.38);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+    }
+    .est-lbl { font-size: 11.2px; color: var(--gold-soft); font-weight: 700; text-transform: uppercase; letter-spacing: 0.7px; }
+    .est-val { font-family: "Cormorant Garamond", serif; font-size: 38px; font-weight: 700; line-height: 1; margin-top: 4px; color: #fff; }
+    .est-note { text-align: right; font-size: 12px; color: #d8cdbe; max-width: 240px; }
+    @media (max-width: 520px) { .est-note { text-align: left; } }
+
+    .wa-luxury {
+      width: 100%; margin-top: 14px; padding: 16px 20px; border-radius: 14px;
+      background: var(--grad-gold); color: #161108; font-weight: 800; font-size: 15px;
+      text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 9px;
+      box-shadow: 0 12px 26px rgba(212, 175, 55, 0.32); transition: transform 0.16s;
+    }
+    .wa-luxury:hover { transform: translateY(-2px); }
+
+    /* CHAMPAGNE GOLD 3D AI ORB & CHAT */
+    .gold-orb {
+      width: 30px; height: 30px; border-radius: 50%; flex-shrink: 0;
+      background: conic-gradient(from 0deg, #f3da8a, #b6882d, #fff3c9, #8d6319, #f3da8a);
+      animation: spinOrb 5s linear infinite;
+      box-shadow: 0 0 16px rgba(212, 175, 55, 0.58); position: relative;
+    }
+    .gold-orb::after {
+      content: ""; position: absolute; inset: 4px; border-radius: 50%;
+      background: radial-gradient(circle at 32% 32%, #fff8e2, #b88a2e);
+    }
+    @keyframes spinOrb { to { transform: rotate(360deg); } }
+
+    .chat-log {
+      background: var(--ivory); border: 1px solid var(--border-light); border-radius: 16px;
+      padding: 14px; height: 330px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px;
+      margin-bottom: 12px;
+    }
+    .bubble { max-width: 89%; padding: 10px 14px; border-radius: 14px; font-size: 13.3px; line-height: 1.48; }
+    .bubble.bot { background: #fff; color: var(--ink); border: 1px solid var(--border-light); align-self: flex-start; border-bottom-left-radius: 4px; }
+    .bubble.user { background: #151515; color: var(--gold-soft); font-weight: 600; align-self: flex-end; border-bottom-right-radius: 4px; }
+    .typing { display: inline-flex; gap: 4px; align-items: center; padding: 12px 15px; }
+    .typing span { width: 6px; height: 6px; border-radius: 50%; background: var(--gold-deep); animation: bDot 1.1s infinite ease-in-out; }
+    .typing span:nth-child(2) { animation-delay: 0.16s; }
+    .typing span:nth-child(3) { animation-delay: 0.32s; }
+    @keyframes bDot { 0%,80%,100% { transform: scale(0.5); opacity: 0.35; } 40% { transform: scale(1.1); opacity: 1; } }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 11px; }
+    .chip {
+      background: var(--cream); border: 1px solid var(--border-light); color: var(--ink);
+      padding: 6px 11px; border-radius: 999px; font-size: 11.8px; font-weight: 700; cursor: pointer;
+      transition: all 0.15s;
+    }
+    .chip:hover { border-color: var(--gold); background: #fffbf0; }
+    .chat-form { display: flex; gap: 8px; }
+    .chat-btn {
+      background: #151515; color: var(--gold-soft); border: 1px solid rgba(212,175,55,0.42);
+      padding: 0 18px; border-radius: 12px; font-weight: 800; font-size: 13px; cursor: pointer;
+    }
+
+    footer {
+      max-width: 1180px; margin: 48px auto 0; padding: 24px 20px 0;
+      border-top: 1px solid var(--border-light);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+      font-size: 12.5px; color: var(--muted);
+    }
+
+    .fab {
+      position: fixed; bottom: 18px; right: 18px; z-index: 65;
+      background: #151515; color: var(--gold-soft); border: 1.5px solid var(--gold);
+      padding: 12px 18px; border-radius: 999px; text-decoration: none;
+      font-weight: 800; font-size: 12.8px; display: flex; align-items: center; gap: 8px;
+      box-shadow: 0 16px 36px rgba(0,0,0,0.36);
+    }
+  </style>
+</head>
+<body>
+  <div class="preview-ribbon">
+    ✦ Bespoke 3D Luxury Mobile Pet Spa &amp; 24/7 AI Concierge Preview — Crafted Exclusively for <strong>Washy Washy London</strong>
+  </div>
+
+  <nav>
+    <div class="nav-inner">
+      <a class="nav-logo" href="#top">
+        <img src="./assets/logo.jpg" alt="Washy Washy Luxury Wash" onerror="this.style.display='none'" />
+      </a>
+      <div class="nav-links">
+        <a href="#services">Spa Menu</a>
+        <a href="#trailer">Mobile Trailer</a>
+        <a href="#estimator">Instant Quote</a>
+        <a href="#ai-advisor">24/7 AI Advisor</a>
+      </div>
+      <div class="nav-right">
+        <span class="nav-phone">🚐 London Doorstep Spa · 📞 07466 669399</span>
+        <a class="btn-gold" href="#estimator">Book on WhatsApp</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- LUXURY HERO WITH INTERACTIVE 3D TILT TRAILER CARD -->
+  <section class="hero" id="top">
+    <img class="hero-bg" src="./assets/photo2.jpg" alt="Washy Washy London Mobile Dog Grooming" onerror="this.style.display='none'" />
+    <div class="hero-overlay"></div>
+    <div class="hero-inner">
+      <div>
+        <div class="lux-pill">✦ Luxury Mobile Dog Groomer Trailer · London</div>
+        <h1>Doorstep Luxury Wash That Makes Your Pup Feel Like a <em>Superstar</em></h1>
+        <p class="hero-p">We bring the complete luxury dog spa straight to your house in London—full body massage with luxury shampoo &amp; conditioner, warm blow dry, signature perfume spritz, nails, ears, teeth &amp; deshedding with zero stressful trips to the salon.</p>
+        <div class="hero-actions">
+          <a class="btn-gold" href="#estimator">✦ Get Instant Dog Quote &amp; Book</a>
+          <a class="btn-ghost" href="#ai-advisor">Ask 24/7 Grooming AI</a>
+        </div>
+        <div class="cred-row">
+          <div class="cred-item"><span class="stars">★★★★★</span> Loved by London Dog Parents</div>
+          <div class="cred-item">✦ Private Heated Mobile Trailer</div>
+          <div class="cred-item">✦ Stress-Free 1-on-1 Care</div>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE 3D PERSPECTIVE SHOWCASE CARD -->
+      <div class="stage-3d">
+        <div class="tilt-card" id="tilt-card">
+          <div class="z-pill z-top"><span class="pulse"></span> Comes Straight to Your London Door</div>
+          <div class="tilt-frame">
+            <img class="tilt-img" src="./assets/photo3.jpg" alt="Washy Washy Groomer with Happy Boxer inside Mobile Trailer" onerror="this.src='./assets/photo1.jpg'" />
+            <div class="tilt-sheen" id="tilt-sheen"></div>
+            <div class="tilt-caption">
+              <div>
+                <div class="cap-title">Washy Washy Luxury Wash</div>
+                <div class="cap-sub">Small Puppies to Large Dogs · London Mobile Spa</div>
+              </div>
+              <span class="cap-badge">07466 669399</span>
+            </div>
+          </div>
+          <div class="z-pill z-bot">✨ Luxury Shampoo · Massage · Perfume Spritz</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SIGNATURE GROOMING SERVICES GALLERY -->
+  <section class="section" id="services">
+    <div class="sec-head">
+      <div class="sec-kicker">Signature Mobile Spa Menu</div>
+      <h2 class="sec-title">Pampering Brought Straight to Your Doorstep</h2>
+      <p class="sec-sub">Whether your dog needs a refreshing Wash &amp; Go or our full Washywashy Luxury spa ritual, tap any package below to pre-select it in the instant quote estimator.</p>
+    </div>
+
+    <div class="svc-grid">
+      <div class="svc-card" onclick="pickService(0)">
+        <div class="svc-img-wrap">
+          <img src="./assets/photo1.jpg" alt="Wash & Go Luxury Bath for Small Puppy" onerror="this.style.display='none'" />
+          <span class="svc-tag">Signature Refresh</span>
+        </div>
+        <div class="svc-body">
+          <div>
+            <div class="svc-name">Wash &amp; Go</div>
+            <p class="svc-desc">A soothing doorstep spa refresh featuring a full body massage with luxury shampoo &amp; conditioner, gentle warm blow dry, and a finishing spritz of luxury dog perfume.</p>
+            <div class="svc-list">
+              <span class="svc-chip">Full Body Massage</span>
+              <span class="svc-chip">Luxury Shampoo &amp; Conditioner</span>
+              <span class="svc-chip">Warm Blow Dry</span>
+              <span class="svc-chip">Luxury Perfume Spritz</span>
+            </div>
+          </div>
+          <div class="svc-foot"><span>Pre-select in Estimator</span><span>Guide from £45 →</span></div>
+        </div>
+      </div>
+
+      <div class="svc-card" onclick="pickService(1)">
+        <div class="svc-img-wrap">
+          <img src="./assets/photo3.jpg" alt="Washywashy Luxury Full Pamper inside Trailer" onerror="this.style.display='none'" />
+          <span class="svc-tag">Most Popular · Complete Spa</span>
+        </div>
+        <div class="svc-body">
+          <div>
+            <div class="svc-name">Washywashy Luxury</div>
+            <p class="svc-desc">Our advanced head-to-paw mobile grooming indulgence: full body massage, luxury shampoo &amp; conditioner, warm blow dry &amp; luxury perfume—plus nail clipping, ear cleaning, teeth cleaning, deshedding &amp; paw care.</p>
+            <div class="svc-list">
+              <span class="svc-chip">Nail Clipping</span>
+              <span class="svc-chip">Ear &amp; Teeth Cleaning</span>
+              <span class="svc-chip">Deshedding</span>
+              <span class="svc-chip">Pads &amp; Paw Cleaning</span>
+            </div>
+          </div>
+          <div class="svc-foot"><span>Pre-select in Estimator</span><span>Guide from £65 →</span></div>
+        </div>
+      </div>
+
+      <div class="svc-card" onclick="pickService(2)">
+        <div class="svc-img-wrap">
+          <img src="./assets/photo1.jpg" style="object-position: center 15%;" alt="First Puppy Groom Experience" onerror="this.style.display='none'" />
+          <span class="svc-tag">Puppy Specialist</span>
+        </div>
+        <div class="svc-body">
+          <div>
+            <div class="svc-name">First Puppy Groom Experience</div>
+            <p class="svc-desc">Gentle, confidence-building first grooms right outside your home—just like lovely Millie and cutie Happy! Zero noisy cages or salon stress, pure warmth and cuddles.</p>
+            <div class="svc-list">
+              <span class="svc-chip">Calm 1-on-1 Pace</span>
+              <span class="svc-chip">Gentle Puppy Wash</span>
+              <span class="svc-chip">Warm Dry &amp; Brush</span>
+              <span class="svc-chip">Paw &amp; Face Tidy</span>
+            </div>
+          </div>
+          <div class="svc-foot"><span>Pre-select in Estimator</span><span>Guide from £40 →</span></div>
+        </div>
+      </div>
+
+      <div class="svc-card" onclick="pickService(3)">
+        <div class="svc-img-wrap">
+          <img src="./assets/photo2.jpg" alt="Medium & Large Dog Luxury Care & Deshedding" onerror="this.style.display='none'" />
+          <span class="svc-tag">All Breeds &amp; Sizes</span>
+        </div>
+        <div class="svc-body">
+          <div>
+            <div class="svc-name">Luxury + Deep Deshedding &amp; Paw Spa</div>
+            <p class="svc-desc">Ideal for double coats, active pups, and medium-to-large superstars like Rico, Buster &amp; Koda. Includes complete Washywashy Luxury care plus extra undercoat deshedding &amp; soothing paw pad conditioning.</p>
+            <div class="svc-list">
+              <span class="svc-chip">Heavy Coat Deshedding</span>
+              <span class="svc-chip">Pads &amp; Paw Spa</span>
+              <span class="svc-chip">Teeth &amp; Ear Care</span>
+              <span class="svc-chip">Luxury Finish</span>
+            </div>
+          </div>
+          <div class="svc-foot"><span>Pre-select in Estimator</span><span>Guide from £78 →</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MOBILE TRAILER SPOTLIGHT -->
+    <div class="spotlight" id="trailer">
+      <img class="spot-img" src="./assets/photo2.jpg" alt="Loving One-on-One Grooming inside Washy Washy Mobile Trailer" onerror="this.style.display='none'" />
+      <div class="spot-copy">
+        <div class="lux-pill" style="margin-bottom:8px;">✦ Zero Salon Stress · Pure Comfort</div>
+        <h2>Our Private <em>Mobile Dog Groomer Trailer</em> Comes Straight to You</h2>
+        <p>No car anxiety, no waiting in salon cages, and no rushed conveyor-belt grooms. We pull up outside your London home with a calm, spotless luxury mobile trailer designed around your dog's comfort—welcoming tiny puppies and gentle giants alike.</p>
+        <div class="pup-pills">
+          <span class="pup-pill">🐾 Cutie Happy (Small Puppy)</span>
+          <span class="pup-pill">🐾 Lovely Millie (First Groom)</span>
+          <span class="pup-pill">🐾 Lovely Tilly (Small)</span>
+          <span class="pup-pill">🐾 Funny Rico &amp; Buster (Medium)</span>
+          <span class="pup-pill">🐾 Beautiful Koda (Large)</span>
+        </div>
+        <a class="btn-gold" href="#estimator" onclick="pickService(1)">✦ Treat Your Dog Now</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE DOG-SIZE ESTIMATOR & 24/7 AI GROOMING ADVISOR -->
+  <section class="section" id="estimator">
+    <div class="booking-grid">
+      <div class="lux-card">
+        <div class="lux-head">
+          <div class="lux-title">✦ Instant Grooming Quote &amp; WhatsApp Booking</div>
+          <span class="lux-badge">London Doorstep Trailer</span>
+        </div>
+        <p class="lux-sub">Pick your dog's size and spa package below for an instant guide estimate—then send your breed &amp; postcode straight to Washy Washy on WhatsApp for exact confirmation.</p>
+
+        <div class="step-kicker">1. Select Your Dog's Size</div>
+        <div class="size-row" id="size-row"></div>
+
+        <div class="step-kicker">2. Choose Your Luxury Spa Package</div>
+        <div class="opt-list" id="opt-list"></div>
+
+        <div class="step-kicker">3. Breed, London Area &amp; Preferred Time</div>
+        <div class="form-2">
+          <input type="text" id="dog-breed" placeholder="Dog name &amp; breed (e.g. Tilly, Cockapoo)" />
+          <input type="text" id="postcode" placeholder="London postcode / area (e.g. SW11, N14)" />
+        </div>
+        <div class="form-2" style="margin-top:10px;">
+          <select id="slot-time">
+            <option value="Next Available Doorstep Slot">Next Available Doorstep Slot</option>
+            <option value="Weekday Morning">Weekday Morning</option>
+            <option value="Weekday Afternoon">Weekday Afternoon</option>
+            <option value="Weekend Slot">Weekend Slot</option>
+          </select>
+          <input type="text" id="coat-note" placeholder="Coat / temperament notes (optional)" />
+        </div>
+
+        <div class="est-box">
+          <div>
+            <div class="est-lbl">Guide Doorstep Spa Estimate</div>
+            <div class="est-val" id="est-val">£65</div>
+          </div>
+          <div class="est-note">
+            <div id="est-dur">⏱ 60–75 mins · At Your London Doorstep</div>
+            <div style="opacity:0.82; margin-top:2px;">Final price depends on breed, size &amp; coat condition—confirmed on WhatsApp</div>
+          </div>
+        </div>
+
+        <a id="wa-btn" class="wa-luxury" href="#" target="_blank" rel="noopener">
+          💬 Book Now on WhatsApp (07466 669399) →
+        </a>
+      </div>
+
+      <!-- 24/7 PROJECT-TRAINED AI GROOMING ADVISOR -->
+      <div class="lux-card" id="ai-advisor">
+        <div class="lux-head">
+          <div class="lux-title"><span class="gold-orb"></span> 24/7 Washy Washy AI Advisor</div>
+          <span class="lux-badge">● Trained on Washy Washy</span>
+        </div>
+        <p class="lux-sub">Ask anything about our Wash &amp; Go vs Washywashy Luxury packages, first puppy grooms, how our London mobile trailer works, or what's included.</p>
+
+        <div class="chat-log" id="chat-log"></div>
+        <div class="chips" id="faq-chips"></div>
+        <form class="chat-form" id="chat-form">
+          <input type="text" id="chat-in" placeholder="Ask about luxury wash, nails, teeth, puppies, London..." />
+          <button type="submit" class="chat-btn">Ask</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div><strong>Washy Washy Mobile Dog Grooming</strong> · Luxury Mobile Dog Groomer Trailer · London, UK</div>
+    <div>Book by Call or WhatsApp: <strong>07466 669399</strong></div>
+  </footer>
+
+  <a class="fab" href="#estimator">✦ Instant Quote &amp; 24/7 AI</a>
+
+  <script>
+    const SIZES = [
+      { label: "Small / Toy", hint: "e.g. Tilly / Puppy", mult: 1.0 },
+      { label: "Medium", hint: "e.g. Rico / Buster", mult: 1.18 },
+      { label: "Large", hint: "e.g. Koda", mult: 1.38 },
+      { label: "XL / Doodle", hint: "Curly / Heavy Coat", mult: 1.55 }
+    ];
+
+    const PACKAGES = [
+      { name: "Wash & Go", base: 45, dur: "40–50 mins", meta: "Full body massage, luxury shampoo & conditioner, warm blow dry & luxury perfume spritz" },
+      { name: "Washywashy Luxury (Full Spa)", base: 65, dur: "60–75 mins", meta: "Everything in Wash & Go + nail clipping, ear cleaning, teeth cleaning, deshedding & paw/pad care" },
+      { name: "First Puppy Groom", base: 40, dur: "35–45 mins", meta: "Gentle stress-free doorstep introduction for small puppies with luxury bath & warm blow dry" },
+      { name: "Washywashy Luxury + Heavy Deshedding", base: 78, dur: "75–90 mins", meta: "Complete Washywashy Luxury ritual + intensive undercoat deshedding & paw pad conditioning" }
+    ];
+
+    const FAQS = [
+      {
+        q: "What's in Washywashy Luxury vs Wash & Go?",
+        a: "Wash & Go includes a full body massage with luxury shampoo & conditioner, warm blow dry, and a spritz of luxury perfume. Washywashy Luxury includes all of that PLUS nail clipping, ear cleaning, teeth cleaning, deshedding, and pads & paw cleaning!"
+      },
+      {
+        q: "How does the mobile grooming trailer work?",
+        a: "We are based in London and bring our spotless mobile dog groomer trailer straight to your house—so your pup gets calm, superstar 1-on-1 pampering right outside your door with zero stressful trips to a salon."
+      },
+      {
+        q: "Do you groom nervous dogs & first-time puppies?",
+        a: "Yes! We love pampering gentle puppies (just like Millie on her first puppy groom and cutie Happy) as well as small, medium and large dogs like Tilly, Rico, Buster & Koda—all one-on-one in a calm trailer."
+      },
+      {
+        q: "How are final grooming prices confirmed?",
+        a: "Prices depend on your dog's breed, size, coat condition and other factors. Pick your size & package in the estimator on the left for a quick guide price, then tap Book on WhatsApp (07466 669399) for your exact quote!"
+      }
+    ];
+
+    let selSize = 0, selPkg = 1, currentPrice = 65;
+
+    function pickService(idx) {
+      selPkg = idx;
+      renderEstimator();
+      document.getElementById("estimator").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function animatePrice(target) {
+      const el = document.getElementById("est-val");
+      const start = currentPrice;
+      const diff = target - start;
+      const t0 = performance.now();
+      function frame(now) {
+        const p = Math.min(1, (now - t0) / 240);
+        const ease = 1 - Math.pow(1 - p, 3);
+        el.textContent = "£" + Math.round(start + diff * ease).toLocaleString();
+        if (p < 1) requestAnimationFrame(frame);
+        else currentPrice = target;
+      }
+      requestAnimationFrame(frame);
+    }
+
+    function renderEstimator() {
+      const sr = document.getElementById("size-row");
+      sr.innerHTML = "";
+      SIZES.forEach((s, i) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "size-btn" + (i === selSize ? " active" : "");
+        b.innerHTML = `<span>${s.label}</span><small>${s.hint}</small>`;
+        b.onclick = () => { selSize = i; renderEstimator(); };
+        sr.appendChild(b);
+      });
+
+      const ol = document.getElementById("opt-list");
+      ol.innerHTML = "";
+      const mult = SIZES[selSize].mult;
+      PACKAGES.forEach((pk, i) => {
+        const price = Math.round(pk.base * mult);
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "opt-btn" + (i === selPkg ? " active" : "");
+        b.innerHTML = `
+          <div>
+            <div class="opt-name">${pk.name}</div>
+            <div class="opt-meta">${pk.meta} · ⏱ ${pk.dur}</div>
+          </div>
+          <div class="opt-price">£${price}</div>
+        `;
+        b.onclick = () => { selPkg = i; renderEstimator(); };
+        ol.appendChild(b);
+      });
+
+      updateBooking();
+    }
+
+    function updateBooking() {
+      const sz = SIZES[selSize];
+      const pk = PACKAGES[selPkg];
+      const price = Math.round(pk.base * sz.mult);
+      animatePrice(price);
+      document.getElementById("est-dur").textContent = `⏱ ${pk.dur} · Mobile Trailer at Your Door`;
+
+      const breed = document.getElementById("dog-breed").value.trim();
+      const pc = document.getElementById("postcode").value.trim();
+      const slot = document.getElementById("slot-time").value;
+      const note = document.getElementById("coat-note").value.trim();
+
+      const msg = [
+        "Hi Washy Washy! I'd love to book a mobile dog grooming appointment:",
+        `• Dog Size: ${sz.label}`,
+        `• Package: ${pk.name}`,
+        `• Guide Estimate: ~£${price}`,
+        breed ? `• Dog Name / Breed: ${breed}` : null,
+        pc ? `• London Postcode / Area: ${pc}` : null,
+        `• Preferred Time: ${slot}`,
+        note ? `• Notes: ${note}` : null
+      ].filter(Boolean).join("\n");
+
+      document.getElementById("wa-btn").href = `https://wa.me/447466669399?text=${encodeURIComponent(msg)}`;
+    }
+
+    ["dog-breed", "postcode", "coat-note"].forEach(id => {
+      document.getElementById(id).addEventListener("input", updateBooking);
+    });
+    document.getElementById("slot-time").addEventListener("change", updateBooking);
+
+    // Interactive 3D Tilt Physics (Mouse + Touch)
+    const card = document.getElementById("tilt-card");
+    const sheen = document.getElementById("tilt-sheen");
+    function tilt(cx, cy) {
+      const r = card.getBoundingClientRect();
+      const x = (cx - r.left) / r.width;
+      const y = (cy - r.top) / r.height;
+      card.classList.add("active");
+      card.style.transform = `rotateX(${((0.5 - y) * 16).toFixed(1)}deg) rotateY(${((x - 0.5) * 18).toFixed(1)}deg) scale(1.02)`;
+      sheen.style.setProperty("--mx", `${(x * 100).toFixed(0)}%`);
+      sheen.style.setProperty("--my", `${(y * 100).toFixed(0)}%`);
+    }
+    function untilt() { card.classList.remove("active"); card.style.transform = ""; }
+    card.addEventListener("mousemove", e => tilt(e.clientX, e.clientY));
+    card.addEventListener("mouseleave", untilt);
+    card.addEventListener("touchmove", e => { if (e.touches[0]) tilt(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+    card.addEventListener("touchend", untilt);
+
+    // 24/7 Project-Trained AI Grooming Advisor
+    const log = document.getElementById("chat-log");
+    function addMsg(txt, who) {
+      const d = document.createElement("div");
+      d.className = "bubble " + who;
+      d.textContent = txt;
+      log.appendChild(d);
+      log.scrollTop = log.scrollHeight;
+    }
+    function replyAi(txt) {
+      const t = document.createElement("div");
+      t.className = "bubble bot typing";
+      t.innerHTML = "<span></span><span></span><span></span>";
+      log.appendChild(t);
+      log.scrollTop = log.scrollHeight;
+      setTimeout(() => { t.remove(); addMsg(txt, "bot"); }, 450);
+    }
+
+    addMsg("Welcome to Washy Washy London ✦ I'm your 24/7 mobile grooming concierge! Ask me about Wash & Go, Washywashy Luxury, teeth/nail/paw care, first puppy grooms, or booking our mobile trailer to your doorstep.", "bot");
+
+    const chips = document.getElementById("faq-chips");
+    FAQS.forEach(f => {
+      const c = document.createElement("button");
+      c.type = "button"; c.className = "chip"; c.textContent = f.q;
+      c.onclick = () => { addMsg(f.q, "user"); replyAi(f.a); };
+      chips.appendChild(c);
+    });
+
+    function answerWashy(q) {
+      const ql = q.toLowerCase();
+      if (ql.includes("luxury") || ql.includes("wash & go") || ql.includes("wash and go") || ql.includes("difference") || ql.includes("include")) {
+        return FAQS[0].a;
+      }
+      if (ql.includes("nail") || ql.includes("ear") || ql.includes("teeth") || ql.includes("tooth") || ql.includes("deshed") || ql.includes("paw") || ql.includes("pad")) {
+        return "Our Washywashy Luxury package includes nail clipping, ear cleaning, teeth cleaning, deshedding, and pads & paw cleaning—alongside a full body massage with luxury shampoo & conditioner, warm blow dry, and a spritz of luxury perfume!";
+      }
+      if (ql.includes("shampoo") || ql.includes("perfume") || ql.includes("massage") || ql.includes("blow") || ql.includes("bath")) {
+        return "Every session uses luxury shampoo & conditioner paired with a relaxing full body massage, a warm blow dry, and a finishing spritz of luxury perfume so your pup steps out smelling amazing!";
+      }
+      if (ql.includes("puppy") || ql.includes("millie") || ql.includes("nervous") || ql.includes("first") || ql.includes("anxious")) {
+        return FAQS[2].a;
+      }
+      if (ql.includes("trailer") || ql.includes("van") || ql.includes("mobile") || ql.includes("london") || ql.includes("area") || ql.includes("where") || ql.includes("door")) {
+        return FAQS[1].a;
+      }
+      if (ql.includes("price") || ql.includes("cost") || ql.includes("how much") || ql.includes("quote") || ql.includes("breed")) {
+        return FAQS[3].a;
+      }
+      if (ql.includes("book") || ql.includes("whatsapp") || ql.includes("phone") || ql.includes("call") || ql.includes("contact")) {
+        return "You can book straight on WhatsApp or call 07466 669399! Just choose your dog's size and spa package on the left and tap the gold WhatsApp button—it pre-fills all your details automatically.";
+      }
+      return "We'd love to pamper your pup right at your London doorstep! Select your dog's size & package in the estimator on the left and tap 'Book Now on WhatsApp (07466 669399)' for your exact breed quote and next available slot.";
+    }
+
+    document.getElementById("chat-form").onsubmit = e => {
+      e.preventDefault();
+      const inp = document.getElementById("chat-in");
+      const q = inp.value.trim();
+      if (!q) return;
+      inp.value = "";
+      addMsg(q, "user");
+      replyAi(answerWashy(q));
+    };
+
+    renderEstimator();
+  </script>
+</body>
+</html>
