@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Man & Van Services — Kent, Surrey & Sussex · Est. 2000</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --accent: #0f766e;
+      --dark: #0f172a;
+      --bg: #ffffff;
+      --soft: #f8fafc;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+
+    nav {
+      position: sticky; top: 0; z-index: 40; background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(8px); border-bottom: 1px solid var(--border);
+    }
+    .nav-in {
+      max-width: 1080px; margin: 0 auto; padding: 13px 18px;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-weight: 800; font-size: 17px; letter-spacing: -0.3px; }
+    .brand img { height: 34px; max-width: 140px; object-fit: contain; display: block; border-radius: 4px; }
+    .brand-mark { width: 32px; height: 32px; border-radius: 8px; background: var(--accent); color: #fff; font-weight: 800; font-size: 14px; display: flex; align-items: center; justify-content: center; }
+    .nav-r { display: flex; align-items: center; gap: 12px; }
+    .nav-tel { font-weight: 700; font-size: 14px; color: var(--text); text-decoration: none; }
+    @media (max-width: 540px) { .nav-tel { display: none; } }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      background: var(--accent); color: #fff; text-decoration: none; border: none; cursor: pointer;
+      padding: 10px 18px; border-radius: 9px; font-weight: 700; font-size: 13.5px;
+      transition: opacity 0.15s;
+    }
+    .btn:hover { opacity: 0.92; }
+    .btn-outline { background: #fff; color: var(--text); border: 1.5px solid var(--border); }
+    .btn-outline:hover { border-color: var(--accent); }
+
+    .hero {
+      background: var(--soft); border-bottom: 1px solid var(--border);
+      padding: 48px 18px 54px;
+    }
+    .hero-in {
+      max-width: 1080px; margin: 0 auto;
+      display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 36px; align-items: center;
+    }
+    @media (max-width: 820px) { .hero-in { grid-template-columns: 1fr; gap: 26px; } }
+    .badge {
+      display: inline-block; background: #fff; border: 1px solid var(--border);
+      color: var(--accent); font-size: 12.5px; font-weight: 700; padding: 5px 12px; border-radius: 999px; margin-bottom: 14px;
+    }
+    h1 { font-size: clamp(27px, 4.2vw, 42px); font-weight: 800; line-height: 1.15; letter-spacing: -0.8px; color: var(--dark); margin-bottom: 14px; }
+    .hero-sub { font-size: 16px; color: var(--muted); margin-bottom: 22px; max-width: 560px; }
+    .hero-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 22px; }
+    .trust-row { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; font-weight: 600; color: var(--text); }
+    .trust-row span { display: inline-flex; align-items: center; gap: 6px; }
+    .chk { color: var(--accent); font-weight: 800; }
+
+    .hero-media {
+      border-radius: 16px; overflow: hidden; border: 1px solid var(--border);
+      background: #fff; box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+    }
+    .hero-media img { width: 100%; height: 290px; object-fit: cover; display: block; }
+    .hero-card-fallback {
+      padding: 28px; background: var(--dark); color: #fff;
+    }
+    .hero-card-fallback h3 { font-size: 20px; margin-bottom: 8px; }
+    .hero-card-fallback p { font-size: 14px; color: #cbd5e1; margin-bottom: 16px; }
+    .hero-bar { padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 600; background: #fff; color: var(--text); border-top: 1px solid var(--border); }
+
+    .sec { max-width: 1080px; margin: 0 auto; padding: 52px 18px; }
+    .sec-h { font-size: 26px; font-weight: 800; letter-spacing: -0.5px; color: var(--dark); margin-bottom: 6px; }
+    .sec-p { font-size: 15px; color: var(--muted); margin-bottom: 24px; }
+
+    .svc-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    @media (max-width: 680px) { .svc-grid { grid-template-columns: 1fr; } }
+    .svc {
+      border: 1.5px solid var(--border); border-radius: 14px; padding: 20px; background: #fff;
+      cursor: pointer; transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .svc:hover, .svc.sel { border-color: var(--accent); box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06); }
+    .svc-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 7px; }
+    .svc-name { font-weight: 700; font-size: 16px; color: var(--dark); }
+    .svc-price { font-weight: 700; font-size: 13px; color: var(--accent); background: var(--soft); padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border); white-space: nowrap; }
+    .svc-desc { font-size: 13.8px; color: var(--muted); }
+
+    .quote-wrap {
+      background: var(--soft); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      padding: 52px 18px;
+    }
+    .quote-grid { max-width: 1080px; margin: 0 auto; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 28px; align-items: start; }
+    @media (max-width: 820px) { .quote-grid { grid-template-columns: 1fr; } }
+    .box { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 24px; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04); }
+    .f-lbl { display: block; font-size: 13px; font-weight: 700; color: var(--dark); margin: 12px 0 5px; }
+    input, select, textarea {
+      width: 100%; border: 1.5px solid var(--border); border-radius: 9px; padding: 11px 12px;
+      font-size: 14px; color: var(--text); background: #fff; outline: none;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+    textarea { min-height: 82px; resize: vertical; }
+    .wa-go { width: 100%; margin-top: 16px; padding: 14px; font-size: 15px; background: #16a34a; }
+
+    .faq-item { border-bottom: 1px solid var(--border); padding: 14px 0; }
+    .faq-item:last-child { border-bottom: none; }
+    .faq-q { font-weight: 700; font-size: 14.5px; color: var(--dark); margin-bottom: 4px; }
+    .faq-a { font-size: 13.8px; color: var(--muted); }
+
+    footer {
+      max-width: 1080px; margin: 0 auto; padding: 26px 18px;
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+      font-size: 13px; color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-in">
+      <a class="brand" href="#top" id="brand-slot"></a>
+      <div class="nav-r">
+        <a class="nav-tel" id="nav-tel" href="#"></a>
+        <a class="btn" href="#quote">Get Free Quote</a>
+      </div>
+    </div>
+  </nav>
+
+  <section class="hero" id="top">
+    <div class="hero-in">
+      <div>
+        <div class="badge" id="h-badge"></div>
+        <h1 id="h-title"></h1>
+        <p class="hero-sub" id="h-sub"></p>
+        <div class="hero-btns">
+          <a class="btn" href="#quote">Request a Free Quote</a>
+          <a class="btn btn-outline" id="call-btn" href="#">Call Direct</a>
+        </div>
+        <div class="trust-row" id="trust-row"></div>
+      </div>
+      <div class="hero-media" id="hero-media"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="services">
+    <h2 class="sec-h">Services</h2>
+    <p class="sec-p">Tap any service below to pre-fill your quote request.</p>
+    <div class="svc-grid" id="svc-grid"></div>
+  </section>
+
+  <section class="quote-wrap" id="quote">
+    <div class="quote-grid">
+      <div class="box">
+        <h2 class="sec-h" style="font-size:22px;">Quick WhatsApp Quote</h2>
+        <p class="sec-p" style="margin-bottom:10px;font-size:13.8px;">Fill in the basics below—it opens WhatsApp ready to send (you can also attach photos of the job).</p>
+
+        <label class="f-lbl">1. Service Needed</label>
+        <select id="q-svc"></select>
+
+        <label class="f-lbl">2. Your Postcode / Area</label>
+        <input type="text" id="q-pc" placeholder="e.g. GU1 / SW6 / BR1" />
+
+        <label class="f-lbl">3. When Do You Need This Done?</label>
+        <select id="q-when">
+          <option value="As soon as possible">As soon as possible</option>
+          <option value="This week">This week</option>
+          <option value="Next week">Next week</option>
+          <option value="Flexible">Flexible</option>
+        </select>
+
+        <label class="f-lbl">4. Brief Job Details (Optional)</label>
+        <textarea id="q-note" placeholder="Tell us briefly what needs doing..."></textarea>
+
+        <a id="wa-send" class="btn wa-go" href="#" target="_blank" rel="noopener">Send Quote Request on WhatsApp →</a>
+      </div>
+
+      <div class="box">
+        <h2 class="sec-h" style="font-size:22px;margin-bottom:12px;">Common Questions</h2>
+        <div id="faq-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div><strong id="f-name"></strong> · <span id="f-area"></span></div>
+    <div>Phone / WhatsApp: <strong id="f-phone"></strong></div>
+  </footer>
+
+  <script>
+    const D = {"slug": "manandvan", "name": "Man & Van Services", "owner": "there", "site": "https://manandvanservices.biz", "wa": "447850329492", "phone": "07850 329492", "email": "", "area": "Kent, Surrey & Sussex · Est. 2000", "accent": "#0f766e", "dark": "#0f172a", "badge": "Established 2000 · Kent, Surrey & Sussex", "headline": "Trusted Man & Van Removals Across Kent, Surrey & Sussex Since 2000", "sub": "25+ years of careful house moves, single-item pickups, student moves, and local clearances. Open Sat–Wed 8am–7pm (Closed Thu & Fri).", "trust": ["Established Since 2000 (25+ Years)", "Open Sat–Wed 8am–7pm", "Direct Driver WhatsApp Quotes"], "services": [{"name": "Single Item / Marketplace Pickup", "price": "From £45", "desc": "Sofas, wardrobes, appliances, eBay/Facebook Marketplace collections delivered safely."}, {"name": "Flat & Studio Move", "price": "From £95", "desc": "1 or 2-man loading, transit blankets, straps & careful doorstep-to-room placement."}, {"name": "Full House & Office Removals", "price": "Custom Quote", "desc": "Reliable local and long-distance moves across Kent, Surrey, Sussex & UK-wide."}, {"name": "Student Moves & Storage Runs", "price": "From £70", "desc": "Flexible pickup slots to and from storage units or university halls."}], "faqs": [{"q": "What days and hours are you open?", "a": "Open Saturday, Sunday, Monday, Tuesday & Wednesday from 8am to 7pm (closed Thursdays & Fridays)."}, {"q": "What details help you quote fastest?", "a": "Just send your pickup postcode, drop-off postcode, main items, and stairs/lift info via the WhatsApp form below."}], "logo": "./assets/logo.png", "hero": "./assets/hero.png"};
+    document.title = D.name + " — " + D.area;
+
+    const bs = document.getElementById("brand-slot");
+    const init = D.name.split(" ").map(w=>w[0]).join("").slice(0,2).toUpperCase();
+    bs.innerHTML = D.logo
+      ? `<img src="${D.logo}" alt="${D.name}" onerror="this.outerHTML='<span class=brand-mark>${init}</span>'" /><span>${D.name}</span>`
+      : `<span class="brand-mark">${init}</span><span>${D.name}</span>`;
+
+    document.getElementById("nav-tel").textContent = D.phone;
+    document.getElementById("nav-tel").href = "tel:+" + D.wa;
+    document.getElementById("call-btn").textContent = "Call " + D.phone;
+    document.getElementById("call-btn").href = "tel:+" + D.wa;
+    document.getElementById("h-badge").textContent = D.badge;
+    document.getElementById("h-title").textContent = D.headline;
+    document.getElementById("h-sub").textContent = D.sub;
+    document.getElementById("f-name").textContent = D.name;
+    document.getElementById("f-area").textContent = D.area;
+    document.getElementById("f-phone").textContent = D.phone;
+
+    const tr = document.getElementById("trust-row");
+    D.trust.forEach(t => {
+      const s = document.createElement("span");
+      s.innerHTML = `<span class="chk">✓</span> ${t}`;
+      tr.appendChild(s);
+    });
+
+    const hm = document.getElementById("hero-media");
+    if (D.hero) {
+      hm.innerHTML = `<img src="${D.hero}" alt="${D.name}" onerror="this.remove()" /><div class="hero-bar"><span>${D.area}</span><span style="color:var(--accent);">${D.phone}</span></div>`;
+    } else {
+      hm.innerHTML = `<div class="hero-card-fallback"><h3>Direct Local Service</h3><p>Speak directly with ${D.name} on WhatsApp for a fast, straightforward quote with no hidden fees.</p><a class="btn" href="#quote" style="width:100%;">Get a Free Quote</a></div><div class="hero-bar"><span>${D.area}</span><span style="color:var(--accent);">${D.phone}</span></div>`;
+    }
+
+    const sg = document.getElementById("svc-grid");
+    const sel = document.getElementById("q-svc");
+    D.services.forEach((s, i) => {
+      const o = document.createElement("option");
+      o.value = s.name; o.textContent = s.name + " (" + s.price + ")";
+      sel.appendChild(o);
+
+      const card = document.createElement("div");
+      card.className = "svc" + (i === 0 ? " sel" : "");
+      card.innerHTML = `<div class="svc-top"><span class="svc-name">${s.name}</span><span class="svc-price">${s.price}</span></div><p class="svc-desc">${s.desc}</p>`;
+      card.onclick = () => {
+        document.querySelectorAll(".svc").forEach(el => el.classList.remove("sel"));
+        card.classList.add("sel");
+        sel.value = s.name;
+        updateWa();
+        document.getElementById("quote").scrollIntoView({ behavior: "smooth" });
+      };
+      sg.appendChild(card);
+    });
+
+    const fl = document.getElementById("faq-list");
+    D.faqs.forEach(f => {
+      const d = document.createElement("div");
+      d.className = "faq-item";
+      d.innerHTML = `<div class="faq-q">${f.q}</div><div class="faq-a">${f.a}</div>`;
+      fl.appendChild(d);
+    });
+
+    function updateWa() {
+      const s = sel.value;
+      const pc = document.getElementById("q-pc").value.trim();
+      const wh = document.getElementById("q-when").value;
+      const nt = document.getElementById("q-note").value.trim();
+      const txt = `Hi ${D.name}, I'd like a quote for:\n- Service: ${s}\n- Postcode: ${pc || "Not entered"}\n- Timing: ${wh}${nt ? "\n- Details: " + nt : ""}`;
+      document.getElementById("wa-send").href = `https://wa.me/${D.wa}?text=${encodeURIComponent(txt)}`;
+    }
+    sel.onchange = updateWa;
+    document.getElementById("q-pc").oninput = updateWa;
+    document.getElementById("q-when").onchange = updateWa;
+    document.getElementById("q-note").oninput = updateWa;
+    updateWa();
+  </script>
+</body>
+</html>
