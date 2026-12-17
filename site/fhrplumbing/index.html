@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FHR Plumbing & Heating — Croydon (CR0) & South London</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root { --accent:#0369a1; --dark:#0c192c; --bg:#ffffff; --soft:#f8fafc; --text:#0f172a; --muted:#475569; --border:#e2e8f0; }
+    * { box-sizing:border-box; margin:0; padding:0; font-family:"Inter",-apple-system,BlinkMacSystemFont,sans-serif; }
+    html { scroll-behavior:smooth; }
+    body { background:var(--bg); color:var(--text); line-height:1.6; }
+    nav { position:sticky; top:0; z-index:40; background:rgba(255,255,255,0.96); backdrop-filter:blur(8px); border-bottom:1px solid var(--border); }
+    .nav-in { max-width:1060px; margin:0 auto; padding:13px 18px; display:flex; justify-content:space-between; align-items:center; gap:12px; }
+    .brand { display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--dark); font-weight:800; font-size:17px; letter-spacing:-0.3px; }
+    .brand img { height:34px; max-width:140px; object-fit:contain; display:block; border-radius:5px; }
+    .mark { width:32px; height:32px; border-radius:8px; background:var(--accent); color:#fff; font-weight:800; font-size:13px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+    .nav-r { display:flex; align-items:center; gap:14px; }
+    .nav-tel { font-weight:700; font-size:14px; color:var(--dark); text-decoration:none; }
+    @media (max-width:540px) { .nav-tel { display:none; } }
+    .btn { display:inline-flex; align-items:center; justify-content:center; background:var(--accent); color:#fff; text-decoration:none; border:none; cursor:pointer; padding:10px 18px; border-radius:9px; font-weight:700; font-size:13.5px; }
+    .btn:hover { opacity:0.92; }
+    .btn-out { background:#fff; color:var(--dark); border:1.5px solid var(--border); }
+    .hero { background:var(--soft); border-bottom:1px solid var(--border); padding:44px 18px 50px; }
+    .hero-in { max-width:1060px; margin:0 auto; display:grid; grid-template-columns:1.15fr 0.85fr; gap:32px; align-items:center; }
+    @media (max-width:820px) { .hero-in { grid-template-columns:1fr; gap:24px; } }
+    .badge { display:inline-block; background:#fff; border:1px solid var(--border); color:var(--accent); font-size:12.5px; font-weight:700; padding:5px 12px; border-radius:999px; margin-bottom:13px; }
+    h1 { font-size:clamp(26px,4vw,41px); font-weight:800; line-height:1.15; letter-spacing:-0.8px; color:var(--dark); margin-bottom:13px; }
+    .hero-sub { font-size:15.5px; color:var(--muted); margin-bottom:20px; max-width:550px; }
+    .hero-btns { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:20px; }
+    .trust { display:flex; flex-wrap:wrap; gap:14px; font-size:13px; font-weight:600; color:var(--dark); }
+    .trust span::before { content:"✓ "; color:var(--accent); font-weight:800; }
+    .media { border-radius:15px; overflow:hidden; border:1px solid var(--border); background:#fff; box-shadow:0 12px 30px rgba(15,23,42,0.07); }
+    .media img { width:100%; height:270px; object-fit:cover; display:block; }
+    .media-dark { padding:28px; background:var(--dark); color:#fff; }
+    .media-dark h3 { font-size:20px; margin-bottom:8px; }
+    .media-dark p { font-size:14px; color:#cbd5e1; margin-bottom:16px; }
+    .media-bar { padding:13px 16px; display:flex; justify-content:space-between; align-items:center; font-size:13px; font-weight:700; color:var(--dark); background:#fff; border-top:1px solid var(--border); }
+    .sec { max-width:1060px; margin:0 auto; padding:48px 18px; }
+    .sec-h { font-size:25px; font-weight:800; letter-spacing:-0.5px; color:var(--dark); margin-bottom:5px; }
+    .sec-p { font-size:14.5px; color:var(--muted); margin-bottom:22px; }
+    .svc-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:15px; }
+    @media (max-width:680px) { .svc-grid { grid-template-columns:1fr; } }
+    .svc { border:1.5px solid var(--border); border-radius:13px; padding:19px; background:#fff; cursor:pointer; }
+    .svc:hover, .svc.sel { border-color:var(--accent); box-shadow:0 6px 20px rgba(15,23,42,0.05); }
+    .svc-top { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:6px; }
+    .svc-n { font-weight:700; font-size:15.5px; color:var(--dark); }
+    .svc-p { font-weight:700; font-size:12.5px; color:var(--accent); background:var(--soft); padding:4px 10px; border-radius:999px; border:1px solid var(--border); white-space:nowrap; }
+    .svc-d { font-size:13.5px; color:var(--muted); }
+    .q-wrap { background:var(--soft); border-top:1px solid var(--border); border-bottom:1px solid var(--border); padding:48px 18px; }
+    .q-grid { max-width:1060px; margin:0 auto; display:grid; grid-template-columns:1.1fr 0.9fr; gap:24px; align-items:start; }
+    @media (max-width:820px) { .q-grid { grid-template-columns:1fr; } }
+    .box { background:#fff; border:1px solid var(--border); border-radius:15px; padding:22px; box-shadow:0 6px 20px rgba(15,23,42,0.04); }
+    .lbl { display:block; font-size:13px; font-weight:700; color:var(--dark); margin:12px 0 5px; }
+    input, select, textarea { width:100%; border:1.5px solid var(--border); border-radius:9px; padding:10px 12px; font-size:14px; color:var(--dark); background:#fff; outline:none; }
+    input:focus, select:focus, textarea:focus { border-color:var(--accent); }
+    textarea { min-height:78px; resize:vertical; }
+    .wa-go { width:100%; margin-top:15px; padding:14px; font-size:15px; background:#16a34a; }
+    .faq { border-bottom:1px solid var(--border); padding:13px 0; }
+    .faq:last-child { border-bottom:none; }
+    .faq-q { font-weight:700; font-size:14px; color:var(--dark); margin-bottom:4px; }
+    .faq-a { font-size:13.5px; color:var(--muted); }
+    footer { max-width:1060px; margin:0 auto; padding:24px 18px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; font-size:13px; color:var(--muted); }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-in">
+      <a class="brand" href="#top" id="brand"></a>
+      <div class="nav-r">
+        <a class="nav-tel" id="tel-top" href="#"></a>
+        <a class="btn" href="#quote">Get Free Quote</a>
+      </div>
+    </div>
+  </nav>
+  <section class="hero" id="top">
+    <div class="hero-in">
+      <div>
+        <div class="badge" id="h-badge"></div>
+        <h1 id="h-title"></h1>
+        <p class="hero-sub" id="h-sub"></p>
+        <div class="hero-btns">
+          <a class="btn" href="#quote">Request a Quote</a>
+          <a class="btn btn-out" id="call-btn" href="#"></a>
+        </div>
+        <div class="trust" id="trust"></div>
+      </div>
+      <div class="media" id="media"></div>
+    </div>
+  </section>
+  <section class="sec">
+    <h2 class="sec-h">Services</h2>
+    <p class="sec-p">Tap any service to select it in the quote form below.</p>
+    <div class="svc-grid" id="svc-grid"></div>
+  </section>
+  <section class="q-wrap" id="quote">
+    <div class="q-grid">
+      <div class="box">
+        <h2 class="sec-h" style="font-size:21px;">Quick WhatsApp Quote</h2>
+        <p class="sec-p" style="margin-bottom:8px;font-size:13.5px;">Fill in the quick details below—opens WhatsApp ready to send (you can attach photos straight after).</p>
+        <label class="lbl">1. Service Needed</label>
+        <select id="q-svc"></select>
+        <label class="lbl">2. Your Postcode</label>
+        <input type="text" id="q-pc" placeholder="e.g. NW2 / CR0 / BR1" />
+        <label class="lbl">3. When Do You Need This?</label>
+        <select id="q-when">
+          <option value="Urgent / Today">Urgent / Today</option>
+          <option value="This week">This week</option>
+          <option value="Flexible">Flexible</option>
+        </select>
+        <label class="lbl">4. Short Note (Optional)</label>
+        <textarea id="q-note" placeholder="Briefly describe what you need..."></textarea>
+        <a id="wa-send" class="btn wa-go" href="#" target="_blank" rel="noopener">Message on WhatsApp →</a>
+      </div>
+      <div class="box">
+        <h2 class="sec-h" style="font-size:21px;margin-bottom:10px;">Common Questions</h2>
+        <div id="faqs"></div>
+      </div>
+    </div>
+  </section>
+  <footer>
+    <div><strong id="f-name"></strong> · <span id="f-city"></span></div>
+    <div>Phone / WhatsApp: <strong id="f-phone"></strong></div>
+  </footer>
+  <script>
+    const D = {"slug": "fhrplumbing", "name": "FHR Plumbing & Heating", "city": "Croydon (CR0) & South London", "wa": "447818483520", "phone": "07818 483520", "needType": "none", "needBadge": "ماعندوش سيت!", "siteNote": "مسجّل Gas Safe #549590 بلا سيت", "auditAr": "شركة حقيقية مسجّلة في Gas Safe (#549590) و Companies House في Croydon وما عندهاش موقع ويب أصلاً!", "scrapeSite": "", "accent": "#0369a1", "dark": "#0c192c", "badge": "Gas Safe Registered (#549590) · Croydon CR0", "headline": "Gas Safe Heating & Plumbing Engineer in Croydon & South London", "sub": "Local plumbing repairs, boiler work, gas safety checks and emergency call-outs in Croydon (CR0) and surrounding South London postcodes.", "trust": ["Gas Safe Registered (#549590)", "Based in Croydon, CR0", "Direct WhatsApp & Call Quotes"], "services": [{"name": "Emergency Leak & Pipe Repair", "price": "Fast Call-Out", "desc": "Burst pipes, leaking taps, toilets, valves and urgent household plumbing fixes."}, {"name": "Boiler Repairs & Annual Servicing", "price": "Gas Safe", "desc": "Fault diagnostics, servicing and Landlords Gas Safety Certificates (CP12)."}, {"name": "Heating, Radiators & Cylinders", "price": "Free Estimate", "desc": "Radiator replacements, powerflushing, valves, thermostats and hot water issues."}, {"name": "Bathroom Plumbing & Installations", "price": "Free Estimate", "desc": "Showers, sinks, taps, waste pipes and full bathroom first & second fix."}], "faqs": [{"q": "Are you Gas Safe registered?", "a": "Yes—FHR Plumbing & Heating Limited is active on the Gas Safe Register (Reg No. 549590)."}, {"q": "How do I get a quick price or book a call-out?", "a": "Pick the issue below, enter your postcode and send it straight to WhatsApp (07818 483520)—you can attach a quick photo of the leak or boiler."}], "logo": null, "hero": null};
+    document.title = D.name + " — " + D.city;
+    const init = D.name.split(" ").map(w=>w[0]).join("").slice(0,2).toUpperCase();
+    document.getElementById("brand").innerHTML = D.logo
+      ? `<img src="${D.logo}" alt="${D.name}" onerror="this.outerHTML='<span class=mark>${init}</span>'" /><span>${D.name}</span>`
+      : `<span class="mark">${init}</span><span>${D.name}</span>`;
+    document.getElementById("tel-top").textContent = D.phone;
+    document.getElementById("tel-top").href = "tel:+" + D.wa;
+    document.getElementById("call-btn").textContent = "Call " + D.phone;
+    document.getElementById("call-btn").href = "tel:+" + D.wa;
+    document.getElementById("h-badge").textContent = D.badge;
+    document.getElementById("h-title").textContent = D.headline;
+    document.getElementById("h-sub").textContent = D.sub;
+    document.getElementById("f-name").textContent = D.name;
+    document.getElementById("f-city").textContent = D.city;
+    document.getElementById("f-phone").textContent = D.phone;
+    const tr = document.getElementById("trust");
+    D.trust.forEach(t => { const s=document.createElement("span"); s.textContent=t; tr.appendChild(s); });
+    const md = document.getElementById("media");
+    md.innerHTML = D.hero
+      ? `<img src="${D.hero}" alt="${D.name}" onerror="this.remove()" /><div class="media-bar"><span>${D.city}</span><span style="color:var(--accent);">${D.phone}</span></div>`
+      : `<div class="media-dark"><h3>Direct Local Service</h3><p>Speak directly with ${D.name} on WhatsApp for clear pricing and fast availability.</p><a class="btn" href="#quote" style="width:100%;">Request Quote</a></div><div class="media-bar"><span>${D.city}</span><span style="color:var(--accent);">${D.phone}</span></div>`;
+    const sg = document.getElementById("svc-grid"), sel = document.getElementById("q-svc");
+    D.services.forEach((s,i)=>{
+      const o=document.createElement("option"); o.value=s.name; o.textContent=`${s.name} (${s.price})`; sel.appendChild(o);
+      const card=document.createElement("div"); card.className="svc"+(i===0?" sel":"");
+      card.innerHTML=`<div class="svc-top"><span class="svc-n">${s.name}</span><span class="svc-p">${s.price}</span></div><p class="svc-d">${s.desc}</p>`;
+      card.onclick=()=>{ document.querySelectorAll(".svc").forEach(x=>x.classList.remove("sel")); card.classList.add("sel"); sel.value=s.name; upd(); document.getElementById("quote").scrollIntoView({behavior:"smooth"}); };
+      sg.appendChild(card);
+    });
+    const fq = document.getElementById("faqs");
+    D.faqs.forEach(f=>{ const d=document.createElement("div"); d.className="faq"; d.innerHTML=`<div class="faq-q">${f.q}</div><div class="faq-a">${f.a}</div>`; fq.appendChild(d); });
+    function upd(){
+      const msg=`Hi ${D.name}, I'd like a quote:
+- Service: ${sel.value}
+- Postcode: ${document.getElementById("q-pc").value.trim()||"Not entered"}
+- Timing: ${document.getElementById("q-when").value}${document.getElementById("q-note").value.trim()?"
+- Note: "+document.getElementById("q-note").value.trim():""}`;
+      document.getElementById("wa-send").href=`https://wa.me/${D.wa}?text=${encodeURIComponent(msg)}`;
+    }
+    sel.onchange=upd; document.getElementById("q-pc").oninput=upd; document.getElementById("q-when").onchange=upd; document.getElementById("q-note").oninput=upd; upd();
+  </script>
+</body>
+</html>
